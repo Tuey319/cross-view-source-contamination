@@ -1,0 +1,3 @@
+[run] 20261113T062635Z_train-prototype_66e305
+train specimens 24, val specimens 6
+prototypes (2048, 768) from 409600 normal training tokens

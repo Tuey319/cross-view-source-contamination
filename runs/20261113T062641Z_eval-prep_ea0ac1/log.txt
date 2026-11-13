@@ -1,0 +1,10 @@
+[run] 20261113T062641Z_eval-prep_ea0ac1
+masks 505; empty 0; median area fraction 0.00085
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|##########| 223/223 [00:00<00:00, 3183.87it/s]
+unrelated sources: ['bottle', 'cable', 'capsule', 'carpet', 'grid', 'hazelnut', 'leather', 'metal_nut']
+synth 640 / 3350
+synth 1280 / 3350
+synth 1920 / 3350
+synth 2560 / 3350
+synth 3200 / 3350
+[run] 20261113T062641Z_eval-prep_ea0ac1 completed in 610.1s

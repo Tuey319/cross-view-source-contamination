@@ -1,0 +1,11 @@
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index a93d0c9..9869c93 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -1,2 +1,4 @@
+ {"run_id": "20261113T062049Z_extract_45fbe0", "utc": "2026-11-13T06:20:56.226799+00:00", "name": "extract", "command": "src/extract_features.py --category Tube --encoder dinov2 --res 448", "git_commit": "95964c3fee54d35f859ab35b80ac93fd60905fb6", "git_dirty": false, "status": "started"}
+ {"run_id": "20261113T062049Z_extract_45fbe0", "utc": "2026-11-13T06:25:38.830357+00:00", "name": "extract", "command": "src/extract_features.py --category Tube --encoder dinov2 --res 448", "git_commit": "95964c3fee54d35f859ab35b80ac93fd60905fb6", "git_dirty": false, "status": "completed", "seconds": 289.1, "peak_gpu_mb": 890, "error": null}
++{"run_id": "20261113T062555Z_train-unrestricted_c7b188", "utc": "2026-11-13T06:26:01.471050+00:00", "name": "train-unrestricted", "command": "src/train_predictor.py --mode unrestricted --max_steps 30 --epochs 1", "git_commit": "c169e2d39f2d7d0b2c269ba3def54757bc974695", "git_dirty": false, "status": "started"}
++{"run_id": "20261113T062555Z_train-unrestricted_c7b188", "utc": "2026-11-13T06:26:22.993550+00:00", "name": "train-unrestricted", "command": "src/train_predictor.py --mode unrestricted --max_steps 30 --epochs 1", "git_commit": "c169e2d39f2d7d0b2c269ba3def54757bc974695", "git_dirty": false, "status": "completed", "seconds": 27.7, "peak_gpu_mb": 2436, "error": null}
+ M runs/ledger.jsonl
+?? runs/20261113T062555Z_train-unrestricted_c7b188/

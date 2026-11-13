@@ -128,8 +128,10 @@ def main():
         torch.manual_seed(cfg["seed"]); np.random.seed(cfg["seed"])
         fdir = FEAT / cfg["feat"]
         meta = json.loads((fdir / "meta.json").read_text())
-        mm = np.load(fdir / "tokens.f16", mmap_mode="r")
         rows = load_manifest(meta["category"])
+        n_train = sum(r["split"] == "train" for r in rows)  # train rows come first in the manifest
+        assert all(r["split"] == "train" for r in rows[:n_train])
+        mm = np.array(np.load(fdir / "tokens.f16", mmap_mode="r")[:n_train])  # normal training tokens in RAM (5.6 GB): disk reads were the bottleneck
         val = val_specimens(rows, seed=0)  # fixed across seeds so runs are comparable
         tr = {r["specimen"] for r in rows if r["split"] == "train"} - val
         run.save_json("split.json", dict(train=sorted(tr), val=sorted(val)))

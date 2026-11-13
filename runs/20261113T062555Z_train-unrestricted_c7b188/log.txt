@@ -1,0 +1,4 @@
+[run] 20261113T062555Z_train-unrestricted_c7b188
+train specimens 24, val specimens 6
+{"epoch": 0, "train_loss": 0.6330223937829336, "val_loss": 0.5013315459092458}
+[run] 20261113T062555Z_train-unrestricted_c7b188 completed in 27.7s

@@ -1,0 +1,5 @@
+{
+ "status": "killed",
+ "error": "manually killed: 3 parallel runs saturated 8 GB VRAM, <1 epoch per 3 min; see DECISION_LOG D007",
+ "end_utc": "2026-11-13T06:37:32.802460+00:00"
+}
