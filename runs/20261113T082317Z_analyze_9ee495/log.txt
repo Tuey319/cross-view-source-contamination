@@ -1,0 +1,98 @@
+[run] 20261113T082317Z_analyze_9ee495
+== knn 0
+== knn avg
+== nosource 0
+== nosource avg
+== prototype 0
+== prototype avg
+== unrestricted 0
+== unrestricted avg
+
+## swap_summary
+       model seed            exp                          tgt    measure  n_spec  n_pairs  delta_raw  ctrl_mean  ctrl_spec_sd  effect   ci_lo   ci_hi  wilcoxon_p  frac_spec_negative  ratio_median  a_clean_mean  a_clean_min  inmask_delta_raw
+   prototype    0        E1_view                          def DSS=-ratio      27      329     0.0036    -0.0000        0.0015  0.0005 -0.0078  0.0091      0.6446              0.6667        0.0001        0.7351       0.5696           -0.0017
+   prototype    0        E1_view                       normal  FAS=ratio      23      275     0.0044     0.0007        0.0020 -0.0014 -0.0113  0.0072      0.8697              0.5217        0.0024        0.7152       0.5486               NaN
+   prototype    0       E2_illum                          def DSS=-ratio      36     1380    -0.0002    -0.0000        0.0005 -0.0007 -0.0033  0.0016      0.6357              0.5556        0.0002        0.7224       0.5463            0.0009
+   prototype    0       E2_illum                       normal  FAS=ratio      22      300    -0.0018    -0.0007        0.0009 -0.0025 -0.0076  0.0022      0.4245              0.5909       -0.0002        0.7361       0.5799               NaN
+   prototype    0       E3_xspec                          def DSS=-ratio      50     7704    -0.0877    -0.1268        0.0185  0.0390  0.0278  0.0505      0.0000              0.1000       -0.1020        0.8079       0.5454           -0.0346
+   prototype    0       E3_xspec                       normal  FAS=ratio      27      341    -0.0866    -0.1222        0.0184  0.0393  0.0225  0.0560      0.0001              0.2222       -0.0989        0.8122       0.5857               NaN
+   prototype    0 E3ref_cleanown                          def DSS=-ratio      27      341    -0.0858    -0.1195        0.0207  0.0376  0.0194  0.0582      0.0001              0.1852       -0.1002        0.8218       0.5701           -0.0419
+   prototype    0 E3ref_cleanown                       normal  FAS=ratio      26     1300    -0.0796    -0.1275        0.0173  0.0381  0.0218  0.0549      0.0000              0.1154       -0.0900        0.8251       0.5518               NaN
+   prototype    0       E4_synth                          def DSS=-ratio      27      341     0.0015        NaN           NaN  0.0017 -0.0001  0.0035      0.1056              0.4444        0.0002        0.7360       0.5696            0.0003
+   prototype    0       E4_synth                       normal  FAS=ratio      20     4800     0.0018        NaN           NaN  0.0018  0.0013  0.0023      0.0000              0.0500        0.0010        0.6533       0.4862               NaN
+   prototype    0       E4_synth normal_in_defective_specimen  FAS=ratio      26     1300     0.0015        NaN           NaN  0.0021  0.0010  0.0034      0.0005              0.2692        0.0008        0.7455       0.5330               NaN
+   prototype  avg        E1_view                          def DSS=-ratio      27      329     0.0036    -0.0000        0.0015  0.0005 -0.0078  0.0082      0.6446              0.6667        0.0001        0.7351       0.5696           -0.0017
+   prototype  avg        E1_view                       normal  FAS=ratio      23      275     0.0044     0.0007        0.0020 -0.0014 -0.0103  0.0071      0.8697              0.5217        0.0024        0.7152       0.5486               NaN
+   prototype  avg       E2_illum                          def DSS=-ratio      36     1380    -0.0002    -0.0000        0.0005 -0.0007 -0.0033  0.0015      0.6357              0.5556        0.0002        0.7224       0.5463            0.0009
+   prototype  avg       E2_illum                       normal  FAS=ratio      22      300    -0.0018    -0.0007        0.0009 -0.0025 -0.0079  0.0018      0.4245              0.5909       -0.0002        0.7361       0.5799               NaN
+   prototype  avg       E3_xspec                          def DSS=-ratio      50     7704    -0.0877    -0.1268        0.0185  0.0390  0.0274  0.0511      0.0000              0.1000       -0.1020        0.8079       0.5454           -0.0346
+   prototype  avg       E3_xspec                       normal  FAS=ratio      27      341    -0.0866    -0.1222        0.0184  0.0393  0.0217  0.0566      0.0001              0.2222       -0.0989        0.8122       0.5857               NaN
+   prototype  avg E3ref_cleanown                          def DSS=-ratio      27      341    -0.0858    -0.1195        0.0207  0.0376  0.0187  0.0577      0.0001              0.1852       -0.1002        0.8218       0.5701           -0.0419
+   prototype  avg E3ref_cleanown                       normal  FAS=ratio      26     1300    -0.0796    -0.1275        0.0173  0.0381  0.0217  0.0548      0.0000              0.1154       -0.0900        0.8251       0.5518               NaN
+   prototype  avg       E4_synth                          def DSS=-ratio      27      341     0.0015        NaN           NaN  0.0017 -0.0001  0.0036      0.1056              0.4444        0.0002        0.7360       0.5696            0.0003
+   prototype  avg       E4_synth                       normal  FAS=ratio      20     4800     0.0018        NaN           NaN  0.0018  0.0013  0.0023      0.0000              0.0500        0.0010        0.6533       0.4862               NaN
+   prototype  avg       E4_synth normal_in_defective_specimen  FAS=ratio      26     1300     0.0015        NaN           NaN  0.0021  0.0011  0.0035      0.0005              0.2692        0.0008        0.7455       0.5330               NaN
+unrestricted    0        E1_view                          def DSS=-ratio      27      329     0.0062     0.0001        0.0027  0.0020 -0.0104  0.0134      0.6109              0.4815        0.0014        0.6822       0.5084           -0.0041
+unrestricted    0        E1_view                       normal  FAS=ratio      23      275    -0.0101    -0.0000        0.0030 -0.0156 -0.0310 -0.0016      0.0918              0.6087       -0.0024        0.6785       0.4710               NaN
+unrestricted    0       E2_illum                          def DSS=-ratio      36     1380     0.0011     0.0001        0.0009  0.0003 -0.0030  0.0039      0.6694              0.6389        0.0002        0.6665       0.4622            0.0013
+unrestricted    0       E2_illum                       normal  FAS=ratio      22      300    -0.0011     0.0002        0.0016 -0.0017 -0.0047  0.0012      0.2615              0.5909       -0.0003        0.6744       0.4713               NaN
+unrestricted    0       E3_xspec                          def DSS=-ratio      50     7704    -0.1244    -0.2068        0.0274  0.0815  0.0621  0.1001      0.0000              0.0000       -0.1611        0.7947       0.4654           -0.0602
+unrestricted    0       E3_xspec                       normal  FAS=ratio      27      341    -0.1321    -0.2074        0.0294  0.0813  0.0558  0.1059      0.0000              0.0370       -0.1594        0.8027       0.5238               NaN
+unrestricted    0 E3ref_cleanown                          def DSS=-ratio      27      341    -0.1276    -0.2070        0.0246  0.0826  0.0552  0.1095      0.0000              0.0370       -0.1578        0.8114       0.5342           -0.0906
+unrestricted    0 E3ref_cleanown                       normal  FAS=ratio      26     1300    -0.1005    -0.2079        0.0291  0.0899  0.0631  0.1178      0.0000              0.0769       -0.1240        0.8129       0.4771               NaN
+unrestricted    0       E4_synth                          def DSS=-ratio      27      341     0.0020        NaN           NaN  0.0013 -0.0004  0.0029      0.1111              0.2963        0.0010        0.6838       0.5084            0.0013
+unrestricted    0       E4_synth                       normal  FAS=ratio      20     4800     0.0016        NaN           NaN  0.0016  0.0008  0.0025      0.0003              0.0500        0.0005        0.5291       0.3882               NaN
+unrestricted    0       E4_synth normal_in_defective_specimen  FAS=ratio      26     1300     0.0012        NaN           NaN  0.0014  0.0003  0.0024      0.0013              0.2308        0.0005        0.7124       0.4710               NaN
+unrestricted  avg        E1_view                          def DSS=-ratio      27      329     0.0062     0.0001        0.0027  0.0020 -0.0093  0.0149      0.6109              0.4815        0.0014        0.6822       0.5084           -0.0041
+unrestricted  avg        E1_view                       normal  FAS=ratio      23      275    -0.0101    -0.0000        0.0030 -0.0156 -0.0302 -0.0021      0.0918              0.6087       -0.0024        0.6785       0.4710               NaN
+unrestricted  avg       E2_illum                          def DSS=-ratio      36     1380     0.0011     0.0001        0.0009  0.0003 -0.0031  0.0041      0.6694              0.6389        0.0002        0.6665       0.4622            0.0013
+unrestricted  avg       E2_illum                       normal  FAS=ratio      22      300    -0.0011     0.0002        0.0016 -0.0017 -0.0046  0.0013      0.2615              0.5909       -0.0003        0.6744       0.4713               NaN
+unrestricted  avg       E3_xspec                          def DSS=-ratio      50     7704    -0.1244    -0.2068        0.0274  0.0815  0.0634  0.1009      0.0000              0.0000       -0.1611        0.7947       0.4654           -0.0602
+unrestricted  avg       E3_xspec                       normal  FAS=ratio      27      341    -0.1321    -0.2074        0.0294  0.0813  0.0551  0.1066      0.0000              0.0370       -0.1594        0.8027       0.5238               NaN
+unrestricted  avg E3ref_cleanown                          def DSS=-ratio      27      341    -0.1276    -0.2070        0.0246  0.0826  0.0552  0.1102      0.0000              0.0370       -0.1578        0.8114       0.5342           -0.0906
+unrestricted  avg E3ref_cleanown                       normal  FAS=ratio      26     1300    -0.1005    -0.2079        0.0291  0.0899  0.0635  0.1176      0.0000              0.0769       -0.1240        0.8129       0.4771               NaN
+unrestricted  avg       E4_synth                          def DSS=-ratio      27      341     0.0020        NaN           NaN  0.0013 -0.0005  0.0029      0.1111              0.2963        0.0010        0.6838       0.5084            0.0013
+unrestricted  avg       E4_synth                       normal  FAS=ratio      20     4800     0.0016        NaN           NaN  0.0016  0.0008  0.0025      0.0003              0.0500        0.0005        0.5291       0.3882               NaN
+unrestricted  avg       E4_synth normal_in_defective_specimen  FAS=ratio      26     1300     0.0012        NaN           NaN  0.0014  0.0003  0.0024      0.0013              0.2308        0.0005        0.7124       0.4710               NaN
+
+## noise_proxies
+       model seed  illum_swap_abs_mean  illum_swap_sd  illum_swap_spec_abs_mean  xspec_swap_mean  xspec_swap_abs_mean  xspec_swap_sd  score_normal_mean  score_normal_sd
+   prototype    0               0.0064         0.0116                    0.0064           0.1260               0.1270         0.0761             0.6533           0.0695
+   prototype  avg               0.0064         0.0116                    0.0064           0.1260               0.1270         0.0761             0.6533           0.0695
+unrestricted    0               0.0073         0.0185                    0.0073           0.2064               0.2080         0.1102             0.5291           0.0804
+unrestricted  avg               0.0073         0.0185                    0.0073           0.2064               0.2080         0.1102             0.5291           0.0804
+
+## image_auroc
+       model seed         source  auroc  ci_lo  ci_hi
+         knn    0      no source 0.8483 0.7997 0.8909
+         knn  avg      no source 0.8483 0.8027 0.8917
+    nosource    0      no source 0.7359 0.6498 0.8070
+    nosource  avg      no source 0.7359 0.6554 0.8071
+   prototype    0        own -30 0.6451 0.5760 0.7100
+   prototype    0        own +30 0.6516 0.5810 0.7176
+   prototype    0 other specimen 0.5748 0.5240 0.6228
+   prototype    0      unrelated 0.5568 0.4671 0.6349
+   prototype    0      no source 0.5843 0.4945 0.6602
+   prototype  avg        own -30 0.6451 0.5726 0.7092
+   prototype  avg        own +30 0.6516 0.5779 0.7191
+   prototype  avg other specimen 0.5748 0.5205 0.6225
+   prototype  avg      unrelated 0.5568 0.4576 0.6507
+   prototype  avg      no source 0.5843 0.4918 0.6651
+unrestricted    0        own -30 0.7573 0.6607 0.8402
+unrestricted    0        own +30 0.7550 0.6641 0.8248
+unrestricted    0 other specimen 0.6221 0.5636 0.6716
+unrestricted    0      unrelated 0.5963 0.4855 0.6917
+unrestricted    0      no source 0.6851 0.6121 0.7561
+unrestricted  avg        own -30 0.7573 0.6664 0.8248
+unrestricted  avg        own +30 0.7550 0.6662 0.8326
+unrestricted  avg other specimen 0.6221 0.5585 0.6755
+unrestricted  avg      unrelated 0.5963 0.4903 0.6973
+unrestricted  avg      no source 0.6851 0.6050 0.7570
+
+## pixel_metrics
+       model seed                    setting  pixel_auroc  aupro_fpr30  n_regions                                run
+         knn    0                  no source       0.8635       0.7973       8330   20261113T063828Z_eval-knn_628aa0
+    nosource    0                  no source       0.8612       0.6562       8330 20261113T073423Z_eval-score_939eb9
+   prototype    0 own -30, same illumination       0.8267       0.6229       8330 20261113T080851Z_eval-score_23ab99
+unrestricted    0 own -30, same illumination       0.8331       0.6438       8330 20261113T073605Z_eval-score_d33796
+[run] 20261113T082317Z_analyze_9ee495 completed in 538.1s

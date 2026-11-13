@@ -1,0 +1,13 @@
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 9bbd841..418140d 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -32,3 +32,5 @@ ed"}
+ {"run_id": "20261113T080035Z_analyze_419b02", "utc": "2026-11-13T08:08:21.619921+00:00", "name": "analyze", "command": "src/analyze.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796", "git_commit": "f0d17a93905e80eeb2e3b042d9e0d3e3ff706d24", "git_dirty": true, "status": "completed", "seconds": 466.5, "peak_gpu_mb": 0, "error": null}
+ {"run_id": "20261113T080851Z_eval-score_23ab99", "utc": "2026-11-13T08:08:54.114426+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T073423Z_train-prototype_ef2633", "git_commit": "f0d17a93905e80eeb2e3b042d9e0d3e3ff706d24", "git_dirty": true, "status": "started"}
+ {"run_id": "20261113T080851Z_eval-score_23ab99", "utc": "2026-11-13T08:22:52.014395+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T073423Z_train-prototype_ef2633", "git_commit": "f0d17a93905e80eeb2e3b042d9e0d3e3ff706d24", "git_dirty": true, "status": "completed", "seconds": 840.1, "peak_gpu_mb": 2406, "error": null}
++{"run_id": "20261113T082317Z_analyze_9ee495", "utc": "2026-11-13T08:23:20.315540+00:00", "name": "analyze", "command": "src/analyze.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99", "git_commit": "4f565724d41b42e8f629f568a1ae9eee2ebd09e1", "git_dirty": false, "status": "started"}
++{"run_id": "20261113T082317Z_analyze_9ee495", "utc": "2026-11-13T08:32:15.315690+00:00", "name": "analyze", "command": "src/analyze.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99", "git_commit": "4f565724d41b42e8f629f568a1ae9eee2ebd09e1", "git_dirty": false, "status": "completed", "seconds": 538.1, "peak_gpu_mb": 0, "error": null}
+ M runs/ledger.jsonl
+?? results/20261113T082317Z_analyze_9ee495/
+?? runs/20261113T082317Z_analyze_9ee495/
