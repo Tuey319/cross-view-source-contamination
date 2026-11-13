@@ -25,7 +25,7 @@ Search log (queries and outcome) is at the bottom. This is a focused screen, not
 | Key | Citation | ID | Status | Relevance | Limitation of this check |
 |---|---|---|---|---|---|
 | MVAD | He, H., Zhang, J., Tian, G., Wang, C., Xie, L. "Learning Multi-view Anomaly Detection." 2024-07-16. | arXiv:2407.11935 | Preprint (no venue found) | Early multi-view attention fusion on Real-IAD; cited by GLAD as a baseline. | Search-result summary only. |
-| PAR | Son, Y., Yun, J., Hong, J. H. "Perturb, Aggregate then Reconstruct: Consensus Aggregation and Fourier-Attended Multi-Decoders for Reconstruction-based Multi-View Anomaly Detection." 2026-11-09. | arXiv:2611.12477; DOI 10.1145/3767308.3836311 | PR-claimed (comment: ACM MM 2026) | Very recent reconstruction-based multi-view AD; "view-inconsistent anomalies" and consensus aggregation. **Must be read before any novelty claim.** | Abstract only; full text downloaded but not yet screened. |
+| PAR | Son, Y., Yun, J., Hong, J. H. "Perturb, Aggregate then Reconstruct: Consensus Aggregation and Fourier-Attended Multi-Decoders for Reconstruction-based Multi-View Anomaly Detection." 2026-11-09. | arXiv:2611.12477; DOI 10.1145/3767308.3836311 | PR-claimed (comment: ACM MM 2026) | Very recent reconstruction-based multi-view AD; "view-inconsistent anomalies" and consensus aggregation. **Must be read before any novelty claim.** | Abstract read; arXiv HTML full text keyword-screened (leak, swap, contaminat, defective/anomalous/normal view: 0 hits each). No source-swap or contamination analysis found. Not read end to end. |
 | VSAD | Chen, X., Xu, X., Zheng, B., Liu, Y., Wu, Y. "Unsupervised Multi-View Visual Anomaly Detection via Progressive Homography-Guided Alignment." 2025-11-24. | arXiv:2511.18766; AAAI OJS article 37299 | PR (AAAI OJS page exists per search result; not opened) | Homography-guided cross-view alignment on Real-IAD and MANTA. | Abstract only. |
 | MATCH | Kruse, M., et al. "MATCH: Flow Matching for Multi-View Anomaly Detection." | arXiv:2606.24375 | PR-claimed (ECCV 2026 poster page in search results) | Multi-view AD on Real-IAD. | Search-result only; author list not verified. |
 | Multi-Flow | Kruse, M., Rosenhahn, B. "Multi-Flow: Multi-View-Enriched Normalizing Flows for Industrial Anomaly Detection." 2025-04-04. | arXiv:2504.03306 | PR-claimed (comment: VAND 3.0 workshop, CVPR 2025) | Cross-view message passing between neighbouring views. | Abstract only. |
@@ -36,7 +36,7 @@ Search log (queries and outcome) is at the bottom. This is a focused screen, not
 ## C. Novelty position after this screen
 
 - Nothing found so far performs the thesis's central measurement: fixed target, clean-vs-defective source swap, paired score change. GLAD (the closest work) studies the opposite direction of flow (normal cues suppressing the target's anomaly signal) and does not run a source swap.
-- This is **absence of evidence in a limited screen** (4 search queries, 1 full text read). PAR (arXiv:2611.12477, four days old at access) and the few-shot "support-set contamination" literature have not been read. The claim "no prior source-swap study" must stay hedged exactly as the proposal already hedges it.
+- This is **absence of evidence in a limited screen** (4 search queries, 1 full text read). PAR (arXiv:2611.12477, four days old at access, keyword-screened only) and the few-shot "support-set contamination" literature have not been read. The claim "no prior source-swap study" must stay hedged exactly as the proposal already hedges it.
 - Reference-based / few-shot AD with a defective reference: one query found no paper testing it directly (closest: adversarial robustness of the support set, arXiv:2510.13643; anomalous samples used deliberately, arXiv:2507.23712). Not conclusive.
 
 ## D. Search log
@@ -48,7 +48,7 @@ Search log (queries and outcome) is at the bottom. This is a focused screen, not
 | 3 | Web search (extended): "See More, Detect Less" GLAD | arXiv:2608.25168 confirmed |
 | 4 | Web search (extended): defective reference view / source swap / fixed target sensitivity | No direct match; surfaced PAR, VSAD, Multi-Flow, MVMCAD, Real-IAD MVN |
 | 5 | arXiv API: 14 IDs | Metadata for sections A and B |
-| 6 | arXiv HTML full text: 2608.25168 (read), 2608.26724 and 2611.12477 (downloaded, not screened) | GLAD leakage definition and experiment list |
+| 6 | arXiv HTML full text: 2608.25168 (read); 2608.26724 and 2611.12477 keyword-screened for leak / swap / contaminat / defective view / anomalous view / normal view / propagat | GLAD leakage definition and experiment list; 0 relevant hits in GeoMAD and PAR |
 | 7 | Web search (extended): defective / contaminated reference in few-shot AD | No direct test found |
 | 8 | Web search (extended): anomaly propagation between views, counterfactual view replacement | No direct match; surfaced MATCH |
 | 9 | Web search: MVAD venue, MANTA | MVAD arXiv only; MANTA not resolved |

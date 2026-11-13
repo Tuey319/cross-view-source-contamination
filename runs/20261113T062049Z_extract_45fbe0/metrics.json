@@ -1,0 +1,15 @@
+{
+ "category": "Tube",
+ "encoder": "dinov2",
+ "res": 448,
+ "batch": 32,
+ "workers": 6,
+ "n": 12000,
+ "tokens": 1024,
+ "dim": 768,
+ "hf_id": "facebook/dinov2-base",
+ "zip_sha256": "2cee61f6f72e24c9968995a657a76f0c2de525f854a7a48fb089c517513a1c9b",
+ "layer": "last_hidden_state (post final norm), CLS dropped",
+ "dtype": "float16",
+ "run_id": "20261113T062049Z_extract_45fbe0"
+}
