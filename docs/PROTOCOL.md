@@ -66,3 +66,36 @@ Visibility strata (from per-view labels): target defective + source defective (*
 - One category, 24 normal training specimens: predictors may underfit or memorise.
 - 448 px input on a small object: fine scratches may not survive the encoder.
 - Physical swaps are quasi-experimental. Only E4 is an exact swap and it is synthetic.
+
+---
+
+# Protocol version 2 — measurement-validity fix
+
+Written 2026-11-13 **before any version-2 feature, model or score existed**. Motivation: version-1 predictors did not respond to the target's own defect (`DECISION_LOG.md` D016). Everything not listed here is unchanged from version 1. Version-1 results stay as recorded.
+
+## V2.1 Changes
+
+1. **Object crop.** For each (specimen, view), a square crop box is computed from the union over the 10 illuminations of pixels with grey level > 40, enlarged by 15% and centred on the object. The crop is resized to 448 px. Masks and synthetic-defect images use the same box. Feature directory: `Tube_dinov2_448crop`. Purpose: about three times more pixels per defect.
+2. **Foreground-only training loss.** The predictor loss is the mean cosine distance over the target's object patches only (patch foreground fraction > 0.5).
+3. **Foreground-only image score (primary).** Image score = mean of the top 1% of the target's object-patch scores (at least 3 patches). Background patches never enter the score. The kNN baseline uses the same rule.
+4. Secondary scores kept: maximum object-patch score; mean in-mask patch score.
+
+## V2.2 Validity gate (must pass before a swap result is interpreted)
+
+For each method, on the standard setting (own neighbour source at -30 degrees, same illumination):
+
+- **Gate statistic:** within each defective specimen, mean image score of views that show a detectable defect minus mean image score of defect-free views. Report the specimen-level mean with a 95% bootstrap interval, and the AUROC of defect views vs defect-free views pooled within defective specimens.
+- **Pass:** the interval of the within-specimen difference lies above zero.
+- A method that fails the gate is reported as "not a valid instrument for these defects"; its swap deltas are still tabulated but are not interpreted as evidence for or against contamination.
+
+## V2.3 Order of work and stopping rule
+
+1. Features, masks, kNN baseline; check the gate for kNN (the baseline must pass, otherwise the crop itself is at fault).
+2. Train no-source, unrestricted and prototype (temperature 1.0) predictors, seed 0; check the gate.
+3. Only for methods that pass: swap scoring, paired analysis, then seeds 1 and 2.
+4. If no cross-view predictor passes, stop, record the negative result, and do not tune further on the test specimens. Any further change to the method must be chosen on the validation normals plus synthetic defects, not on test labels.
+
+## V2.4 Known remaining limits
+
+- The crop box depends on a brightness threshold; a defect that removes material could change the box slightly.
+- The specimen-population shift between normal and defective specimens (D016) is not removed by this fix; all contamination contrasts stay within-specimen (E1, E2, E4). E3 is dropped as a contamination test and kept only with its reference stratum.
