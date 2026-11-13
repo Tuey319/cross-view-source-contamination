@@ -1,0 +1,28 @@
+{
+ "run_id": "20261113T083527Z_explore-sensitivity_1d08c2",
+ "name": "explore-sensitivity",
+ "command": "src/explore_sensitivity.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T08:35:27.271292+00:00",
+ "git_commit": "39a528a4e8fbe5346a391f42e9eaedc87560b4e1",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "e3a44ad6f05f8725ff1bebf793c9b7e24d281ff8681b65d443304c812868b8cc",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "feat": "Tube_dinov2_448",
+  "runs": [
+   "runs/20261113T063828Z_eval-knn_628aa0",
+   "runs/20261113T073423Z_eval-score_939eb9",
+   "runs/20261113T073605Z_eval-score_d33796",
+   "runs/20261113T080851Z_eval-score_23ab99"
+  ]
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}

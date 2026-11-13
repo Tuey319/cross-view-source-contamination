@@ -1,0 +1,46 @@
+diff --git a/runs/20261113T083235Z_train-unrestricted_2727c0/history.json b/runs/20261113T083235Z_train-unrestricted_2727c0/history.json
+index 319e454..631b4b3 100644
+--- a/runs/20261113T083235Z_train-unrestricted_2727c0/history.json
++++ b/runs/20261113T083235Z_train-unrestricted_2727c0/history.json
+@@ -3,5 +3,25 @@
+   "epoch": 0,
+   "train_loss": 0.6805355742573738,
+   "val_loss": 0.5004970510800679
++ },
++ {
++  "epoch": 1,
++  "train_loss": 0.4967611360053221,
++  "val_loss": 0.4953064113855362
++ },
++ {
++  "epoch": 2,
++  "train_loss": 0.49099928587675096,
++  "val_loss": 0.4904294967651367
++ },
++ {
++  "epoch": 3,
++  "train_loss": 0.48658208375175793,
++  "val_loss": 0.4766164014736811
++ },
++ {
++  "epoch": 4,
++  "train_loss": 0.3389283603678147,
++  "val_loss": 0.24829752643903097
+  }
+ ]
+\ No newline at end of file
+diff --git a/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt b/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
+index fa0b877..cb93465 100644
+--- a/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
++++ b/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
+@@ -1 +1,7 @@
+ [run] 20261113T083235Z_train-unrestricted_2727c0
++train specimens 24, val specimens 6
++{"epoch": 0, "train_loss": 0.6805355742573738, "val_loss": 0.5004970510800679}
++{"epoch": 1, "train_loss": 0.4967611360053221, "val_loss": 0.4953064113855362}
++{"epoch": 2, "train_loss": 0.49099928587675096, "val_loss": 0.4904294967651367}
++{"epoch": 3, "train_loss": 0.48658208375175793, "val_loss": 0.4766164014736811}
++{"epoch": 4, "train_loss": 0.3389283603678147, "val_loss": 0.24829752643903097}
+ M runs/20261113T083235Z_train-unrestricted_2727c0/history.json
+ M runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
+?? src/explore_sensitivity.py
