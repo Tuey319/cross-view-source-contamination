@@ -1,0 +1,338 @@
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 4adb405..f76e219 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -59,3 +59,4 @@
+ {"run_id": "20261113T125549Z_analyze_e51630", "utc": "2026-11-13T13:35:33.448584+00:00", "name": "analyze", "command": "src/analyze.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99 runs/20261113T085128Z_eval-score_10cdab runs/20261113T092449Z_eval-score_b828f1 runs/20261113T095748Z_eval-score_6c8f73 runs/20261113T103111Z_eval-score_44cb82", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "completed", "seconds": 2384.4, "peak_gpu_mb": 0, "error": null}
+ {"run_id": "20261113T134620Z_realiad-identity_033161", "utc": "2026-11-13T13:46:27.586792+00:00", "name": "realiad-identity", "command": "src/realiad_identity_check.py --category audiojack", "git_commit": "112fff91102bb513106f2058f3f7fbaf6b388565", "git_dirty": true, "status": "started"}
+ {"run_id": "20261113T134620Z_realiad-identity_033161", "utc": "2026-11-13T13:47:36.687813+00:00", "name": "realiad-identity", "command": "src/realiad_identity_check.py --category audiojack", "git_commit": "112fff91102bb513106f2058f3f7fbaf6b388565", "git_dirty": true, "status": "completed", "seconds": 76.7, "peak_gpu_mb": 960, "error": null}
++{"run_id": "20261113T140544Z_extract_286fb1", "utc": "2026-11-13T14:06:07.288146+00:00", "name": "extract", "command": "src/extract_features.py --category Tube --encoder dinov2 --res 448 --crop", "git_commit": "e6318c4718cb4fdc0d6ce9c09bbea0badc3f86fd", "git_dirty": true, "status": "started"}
+diff --git a/src/eval_swap.py b/src/eval_swap.py
+index 078e4f3..fb275a6 100644
+--- a/src/eval_swap.py
++++ b/src/eval_swap.py
+@@ -53,12 +53,18 @@ def prep(cfg, run):
+     meta = json.loads((fdir / "meta.json").read_text())
+     rows = load_manifest(meta["category"])
+     z, g, res = ZipImages(meta["category"]), int(meta["tokens"] ** 0.5), meta["res"]
++    boxes = np.load(fdir / "boxes.npy") if meta.get("crop") else None  # protocol v2: same object crop as the features
++    box_of = (lambda idx: None) if boxes is None else (lambda idx: tuple(int(b) for b in boxes[idx]))
++    mask_row = {r["mask_path"]: r["idx"] for r in rows if r["mask_path"]}
+ 
+     # --- masks: one per (specimen, view); identical across illuminations in M2AD
+     mpaths = sorted({r["mask_path"] for r in rows if r["mask_path"]})
+     m256 = np.zeros((len(mpaths), 256, 256), np.uint8); mpatch = np.zeros((len(mpaths), g * g), np.float32)
+     for k, p in enumerate(mpaths):
+-        m = (np.asarray(z.open(p).convert("L")) > 0).astype(np.float32)
++        mi = z.open(p).convert("L")
++        if boxes is not None:
++            mi = mi.crop(box_of(mask_row[p]))
++        m = (np.asarray(mi) > 0).astype(np.float32)
+         t = torch.from_numpy(m)[None, None]
+         m256[k] = (F.adaptive_max_pool2d(t, 256)[0, 0] > 0).numpy()
+         mpatch[k] = F.adaptive_avg_pool2d(t, g)[0, 0].flatten().numpy()  # fraction of each patch that is defect
+@@ -67,8 +73,9 @@ def prep(cfg, run):
+     print(f"masks {len(mpaths)}; empty {(area == 0).sum()}; median area fraction {np.median(area):.5f}")
+ 
+     model = load_encoder(meta["encoder"])
+-    def enc(imgs):
+-        out = [encode(model, meta["encoder"], torch.stack([preprocess(im, res) for im in imgs[i:i + 32]])) for i in range(0, len(imgs), 32)]
++    def enc(imgs, bx=None):
++        bx = bx or [None] * len(imgs)
++        out = [encode(model, meta["encoder"], torch.stack([preprocess(im, res, b) for im, b in zip(imgs[i:i + 32], bx[i:i + 32])])) for i in range(0, len(imgs), 32)]
+         return torch.cat(out).float().cpu().numpy().astype(np.float16)
+ 
+     # --- unrelated sources: first training image of N_UNREL MVTec categories (fixed, sorted)
+@@ -78,21 +85,21 @@ def prep(cfg, run):
+ 
+     # --- synthetic defective sources: every defect-free test image, one seeded defect each
+     clean = [r for r in rows if r["split"] == "test" and r["image_anomaly"] == 0]
+-    idx, boxes, buf = [], [], []
++    idx, sboxes, buf, bbuf = [], [], [], []
+     mm = np.lib.format.open_memmap(fdir / "synth.f16", mode="w+", dtype=np.float16, shape=(len(clean), meta["tokens"], meta["dim"]))
+     for r in clean:
+         im, box = synth_defect(z.open(r["img_path"]), np.random.default_rng((cfg["seed"], r["idx"])))
+         if im is None:
+             continue
+-        idx.append(r["idx"]); boxes.append(box); buf.append(im)
++        idx.append(r["idx"]); sboxes.append(box); buf.append(im); bbuf.append(box_of(r["idx"]))
++        if len(idx) == 3: (im.crop(bbuf[-1]) if bbuf[-1] else im).resize((448, 448)).save(run.dir / "synth_example.png")
+         if len(buf) == 64:
+-            mm[len(idx) - 64:len(idx)] = enc(buf); buf = []
++            mm[len(idx) - 64:len(idx)] = enc(buf, bbuf); buf, bbuf = [], []
+             if len(idx) % 640 == 0: print("synth", len(idx), "/", len(clean))
+-        if len(idx) == 3: im.resize((448, 448)).save(run.dir / "synth_example.png")
+     if buf:
+-        mm[len(idx) - len(buf):len(idx)] = enc(buf)
++        mm[len(idx) - len(buf):len(idx)] = enc(buf, bbuf)
+     mm.flush()
+-    np.savez(fdir / "synth_index.npz", idx=np.array(idx), boxes=np.array(boxes), seed=cfg["seed"])
++    np.savez(fdir / "synth_index.npz", idx=np.array(idx), boxes=np.array(sboxes), seed=cfg["seed"])
+     run.save_json("metrics.json", dict(masks=len(mpaths), synth=len(idx), synth_skipped=len(clean) - len(idx), unrel=cats))
+ 
+ 
+@@ -119,12 +126,20 @@ def build_evals(rows, seed):
+     return ev
+ 
+ 
+-def aggregate(s, mp):
+-    """s [B,T] patch scores, mp [B,T] defect fraction per patch (zeros if none) -> dict of image-level scores."""
+-    k = max(1, int(TOPFRAC * s.shape[1]))
++def aggregate(s, mp, fg=None):
++    """s [B,T] patch scores, mp [B,T] defect fraction per patch (zeros if none), fg [B,T] bool object patches or None.
++    Protocol v1 (fg None): score = mean of the top 1% of all patches.
++    Protocol v2 (fg given): score = mean of the top 1% of the object patches of the target (at least 3); background ignored."""
+     w = mp / mp.sum(1, keepdim=True).clamp_min(1e-9)
+-    return dict(score=s.topk(k, 1).values.mean(1), score_max=s.max(1).values, score_mean=s.mean(1),
+-                score_inmask=torch.where(mp.sum(1) > 0, (s * w).sum(1), torch.full_like(s[:, 0], float("nan"))))
++    inmask = torch.where(mp.sum(1) > 0, (s * w).sum(1), torch.full_like(s[:, 0], float("nan")))
++    if fg is None:
++        k = max(1, int(TOPFRAC * s.shape[1]))
++        return dict(score=s.topk(k, 1).values.mean(1), score_max=s.max(1).values, score_mean=s.mean(1), score_inmask=inmask)
++    n = fg.sum(1)
++    srt = s.masked_fill(~fg, -1.0).sort(1, descending=True).values
++    k = (TOPFRAC * n).long().clamp_min(3).clamp_max(n.clamp_min(1))
++    keep = torch.arange(s.shape[1], device=s.device)[None] < k[:, None]
++    return dict(score=(srt * keep).sum(1) / k, score_max=srt[:, 0], score_mean=(s * fg).sum(1) / n.clamp_min(1), score_inmask=inmask)
+ 
+ 
+ class Store:
+@@ -142,6 +157,11 @@ class Store:
+         self.mpatch = torch.from_numpy(m["mpatch"])
+         self.m256 = m["m256"]
+         self.mask_id = np.array([mrow.get(r["mask_path"], -1) if r["image_anomaly"] else -1 for r in rows])
++        v2 = json.loads((fdir / "meta.json").read_text()).get("crop", False)
++        self.fg = torch.from_numpy(np.load(fdir / "fg_patch.npy") > 127) if v2 else None  # protocol v2: object-only scoring
++
++    def fg_mask(self, tgt):
++        return None if self.fg is None else self.fg[tgt].cuda()
+ 
+     def tokens(self, arr, idx):
+         u, inv = np.unique(idx, return_inverse=True)
+@@ -189,7 +209,7 @@ def score(cfg, run):
+                 with torch.autocast("cuda", dtype=torch.bfloat16):
+                     pred = model(zs, sv[e].cuda(), si[e].cuda(), tv[e].cuda(), ti[e].cuda())
+                 s = patch_score(pred, zt)
+-                for k, v in aggregate(s, st.patch_mask(tgt[e])).items():
++                for k, v in aggregate(s, st.patch_mask(tgt[e]), st.fg_mask(tgt[e])).items():
+                     out[k][e] = v.cpu().numpy()
+                 for q, ee in enumerate(e):
+                     if int(ee) in std_pos: maps[std_pos[int(ee)]] = s[q].cpu().numpy()
+@@ -226,7 +246,7 @@ def knn(cfg, run):
+             e = np.arange(b, min(b + 16, len(tgt)))
+             zt = st.tokens(st.mm, tgt[e]).half()
+             s = (1 - torch.cat([(zt[q] @ bank.T).max(1).values[None] for q in range(len(e))])).float()
+-            for k, v in aggregate(s, st.patch_mask(tgt[e])).items():
++            for k, v in aggregate(s, st.patch_mask(tgt[e]), st.fg_mask(tgt[e])).items():
+                 out[k][e] = v.cpu().numpy()
+             maps[e] = s.cpu().numpy()
+     pred_dir = run.dir / "predictions"; pred_dir.mkdir()
+diff --git a/src/extract_features.py b/src/extract_features.py
+index 0cea630..48ea225 100644
+--- a/src/extract_features.py
++++ b/src/extract_features.py
+@@ -1,9 +1,14 @@
+ """Cache frozen-encoder patch tokens for every image of one M2AD category.
+ 
+-Output: data/features/<category>_<encoder>_<res>/tokens.f16 (memmap [N, T, D] float16, row = manifest idx)
+-        + meta.json. Resumable: finished rows are tracked in done.npy.
+-
+-    python src/extract_features.py --category Tube --encoder dinov2 --res 448
++Output: data/features/<category>_<encoder>_<res>[crop]/
++          tokens.f16    memmap [N, T, D] float16, row = manifest idx
++          fg_patch.npy  [N, T] uint8, fraction (0-255) of each patch covered by the object (grey > 40)
++          boxes.npy     [N, 4] crop box (left, top, right, bottom) in source pixels (only with --crop)
++          meta.json
++Resumable: finished rows are tracked in done.npy.
++
++    python src/extract_features.py --category Tube --encoder dinov2 --res 448           # protocol v1: full frame
++    python src/extract_features.py --category Tube --encoder dinov2 --res 448 --crop    # protocol v2: object crop
+ """
+ import argparse, json
+ 
+@@ -17,6 +22,7 @@ ENCODERS = {  # name -> (hf id, patch size)
+     "ijepa": ("facebook/ijepa_vith14_1k", 14),
+ }
+ MEAN, STD = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
++FG_THRESH, MARGIN = 40, 1.15
+ 
+ 
+ def load_encoder(name, device="cuda"):
+@@ -25,24 +31,56 @@ def load_encoder(name, device="cuda"):
+     return model
+ 
+ 
+-def preprocess(img, res):
+-    """PIL -> normalized float tensor [3, res, res]. Bicubic resize of the full frame, no crop."""
++def preprocess(img, res, box=None, with_fg=False):
++    """PIL -> normalized float tensor [3, res, res]. Optional square crop (may extend past the frame: padded black).
++    with_fg: also return the per-patch object fraction [T] uint8 computed on the same resized image."""
+     from PIL import Image
+-    a = np.asarray(img.convert("RGB").resize((res, res), Image.BICUBIC), dtype=np.float32) / 255.0
+-    return torch.from_numpy((a - MEAN) / STD).permute(2, 0, 1).float()
+-
+-
+-@torch.no_grad()
+-def encode(model, name, x):
+-    """x [B,3,R,R] -> patch tokens [B, T, D] (last layer, after final norm, CLS removed)."""
+-    kw = dict(interpolate_pos_encoding=True) if name == "ijepa" else {}
+-    h = model(pixel_values=x.half().cuda(), **kw).last_hidden_state
+-    return h[:, 1:] if name == "dinov2" else h  # I-JEPA has no CLS token
++    img = img.convert("RGB")
++    if box is not None:
++        img = img.crop(tuple(int(b) for b in box))
++    img = img.resize((res, res), Image.BICUBIC)
++    a = np.asarray(img, dtype=np.float32)
++    x = torch.from_numpy((a / 255.0 - MEAN) / STD).permute(2, 0, 1).float()
++    if not with_fg:
++        return x
++    g = res // 14
++    fg = (a.mean(2) > FG_THRESH).reshape(g, 14, g, 14).mean((1, 3))
++    return x, torch.from_numpy((fg * 255).astype(np.uint8).ravel())
++
++
++def crop_boxes(rows, category):
++    """One square box per (specimen, view): bounding box of the union over illuminations of grey > FG_THRESH,
++    enlarged by MARGIN. Returns [N, 4] int (same box for all illuminations of a view)."""
++    import io, threading, zipfile
++    from concurrent.futures import ThreadPoolExecutor
++    from PIL import Image
++    tl = threading.local()
++
++    def mask(r):  # object mask at 256 px
++        if not hasattr(tl, "z"):
++            tl.z = zipfile.ZipFile(RAW / f"{category}.zip")
++        im = Image.open(io.BytesIO(tl.z.read(r["img_path"])))
++        return np.asarray(im.convert("L").resize((256, 256), Image.BILINEAR)) > FG_THRESH, im.size[0]
++
++    with ThreadPoolExecutor(8) as ex:
++        res = list(ex.map(mask, rows))
++    union = {}
++    for r, (m, _) in zip(rows, res):
++        k = (r["specimen"], r["view"])
++        union[k] = m if k not in union else union[k] | m
++    boxes = np.zeros((len(rows), 4), np.int32)
++    for n, (r, (_, size)) in enumerate(zip(rows, res)):
++        ys, xs = np.nonzero(union[(r["specimen"], r["view"])])
++        s = size / 256
++        cy, cx = (ys.min() + ys.max() + 1) / 2 * s, (xs.min() + xs.max() + 1) / 2 * s
++        half = max(ys.max() - ys.min() + 1, xs.max() - xs.min() + 1) * s * MARGIN / 2
++        boxes[n] = [round(cx - half), round(cy - half), round(cx + half), round(cy + half)]
++    return boxes
+ 
+ 
+ class DS(torch.utils.data.Dataset):  # module level so Windows worker processes can pickle it
+-    def __init__(self, rows, todo, category, res):
+-        self.rows, self.todo, self.category, self.res, self.z = rows, todo, category, res, None
++    def __init__(self, rows, todo, category, res, boxes):
++        self.rows, self.todo, self.category, self.res, self.boxes, self.z = rows, todo, category, res, boxes, None
+ 
+     def __len__(self):
+         return len(self.todo)
+@@ -51,7 +89,17 @@ class DS(torch.utils.data.Dataset):  # module level so Windows worker processes
+         if self.z is None:
+             self.z = ZipImages(self.category)  # one zip handle per worker
+         idx = int(self.todo[i])
+-        return idx, preprocess(self.z.open(self.rows[idx]["img_path"]), self.res)
++        box = None if self.boxes is None else self.boxes[idx]
++        x, fg = preprocess(self.z.open(self.rows[idx]["img_path"]), self.res, box, with_fg=True)
++        return idx, x, fg
++
++
++@torch.no_grad()
++def encode(model, name, x):
++    """x [B,3,R,R] -> patch tokens [B, T, D] (last layer, after final norm, CLS removed)."""
++    kw = dict(interpolate_pos_encoding=True) if name == "ijepa" else {}
++    h = model(pixel_values=x.half().cuda(), **kw).last_hidden_state
++    return h[:, 1:] if name == "dinov2" else h  # I-JEPA has no CLS token
+ 
+ 
+ def main():
+@@ -59,35 +107,47 @@ def main():
+     ap.add_argument("--category", default="Tube")
+     ap.add_argument("--encoder", default="dinov2", choices=list(ENCODERS))
+     ap.add_argument("--res", type=int, default=448)
++    ap.add_argument("--crop", action="store_true", help="protocol v2: square object crop before resizing")
+     ap.add_argument("--batch", type=int, default=32)
+     ap.add_argument("--workers", type=int, default=6)
+     cfg = vars(ap.parse_args())
+-    out = FEAT / f"{cfg['category']}_{cfg['encoder']}_{cfg['res']}"
++    out = FEAT / f"{cfg['category']}_{cfg['encoder']}_{cfg['res']}{'crop' if cfg['crop'] else ''}"
+     out.mkdir(parents=True, exist_ok=True)
+ 
+     with Run("extract", cfg) as run:
+         rows = load_manifest(cfg["category"])
++        boxes = None
++        if cfg["crop"]:
++            if not (out / "boxes.npy").exists():
++                np.save(out / "boxes.npy", crop_boxes(rows, cfg["category"]))
++            boxes = np.load(out / "boxes.npy")
++            side = boxes[:, 2] - boxes[:, 0]
++            print(f"crop side px: median {np.median(side):.0f}, min {side.min()}, max {side.max()}")
+         model = load_encoder(cfg["encoder"])
+         T = (cfg["res"] // ENCODERS[cfg["encoder"]][1]) ** 2
+         D = model.config.hidden_size
+         zip_sha = sha256_file(RAW / f"{cfg['category']}.zip")
+         print("zip sha256", zip_sha)
+-        path, done_path = out / "tokens.f16", out / "done.npy"
++        path, done_path, fg_path = out / "tokens.f16", out / "done.npy", out / "fg_patch.npy"
+         mm = np.lib.format.open_memmap(path, mode="r+" if path.exists() else "w+", dtype=np.float16, shape=(len(rows), T, D))
+         done = np.load(done_path) if done_path.exists() else np.zeros(len(rows), bool)
++        fg_all = np.load(fg_path) if fg_path.exists() and done.any() else np.zeros((len(rows), T), np.uint8)
+ 
+-        ds = DS(rows, np.flatnonzero(~done), cfg["category"], cfg["res"])
++        ds = DS(rows, np.flatnonzero(~done), cfg["category"], cfg["res"], boxes)
+         dl = torch.utils.data.DataLoader(ds, batch_size=cfg["batch"], num_workers=cfg["workers"])
+-        for b, (idx, x) in enumerate(dl):
++        for b, (idx, x, fg) in enumerate(dl):
+             mm[idx.numpy()] = encode(model, cfg["encoder"], x).float().cpu().numpy().astype(np.float16)
++            fg_all[idx.numpy()] = fg.numpy()
+             done[idx.numpy()] = True
+             if b % 25 == 0:
+-                mm.flush(); np.save(done_path, done)
++                mm.flush(); np.save(fg_path, fg_all); np.save(done_path, done)
+                 print(f"{done.sum()}/{len(rows)}")
+-        mm.flush(); np.save(done_path, done)
++        mm.flush(); np.save(fg_path, fg_all); np.save(done_path, done)
+         assert done.all()
++        nfg = (fg_all > 127).sum(1)
+         meta = dict(cfg, n=len(rows), tokens=T, dim=D, hf_id=ENCODERS[cfg["encoder"]][0], zip_sha256=zip_sha,
+-                    layer="last_hidden_state (post final norm), CLS dropped", dtype="float16", run_id=run.id)
++                    layer="last_hidden_state (post final norm), CLS dropped", dtype="float16", run_id=run.id,
++                    fg_patches_median=float(np.median(nfg)), fg_patches_min=int(nfg.min()))
+         (out / "meta.json").write_text(json.dumps(meta, indent=1))
+         run.save_json("metrics.json", meta)
+ 
+diff --git a/src/train_predictor.py b/src/train_predictor.py
+index f0c1373..809ea8e 100644
+--- a/src/train_predictor.py
++++ b/src/train_predictor.py
+@@ -137,6 +137,9 @@ def main():
+         run.save_json("split.json", dict(train=sorted(tr), val=sorted(val)))
+         print(f"train specimens {len(tr)}, val specimens {len(val)}")
+ 
++        # protocol v2 (cropped features): loss over the object patches of the target only
++        fgw = torch.from_numpy(np.load(fdir / "fg_patch.npy")[:n_train] > 127).cuda() if meta.get("crop") else None
++
+         def get(idx):  # sorted unique read from memmap, then un-sort
+             u, inv = np.unique(idx.numpy(), return_inverse=True)
+             return F.normalize(torch.from_numpy(mm[u]).cuda().float(), dim=-1)[torch.from_numpy(inv).cuda()]
+@@ -170,7 +173,11 @@ def main():
+             drop = (torch.rand(len(s)) < cfg["src_drop"]).cuda() if train else None
+             with torch.autocast("cuda", dtype=torch.bfloat16):
+                 pred = model(get(s), sv.cuda(), si.cuda(), tv.cuda(), ti_.cuda(), drop)
+-            return patch_score(pred, get(t)).mean()
++            ps = patch_score(pred, get(t))
++            if fgw is None:
++                return ps.mean()
++            w = fgw[t.cuda()].float()
++            return (ps * w).sum() / w.sum()
+ 
+         n = 0
+         for ep in range(ep0, cfg["epochs"]):
+ M runs/ledger.jsonl
+ M src/eval_swap.py
+ M src/extract_features.py
+ M src/train_predictor.py
+?? runs/20261113T140544Z_extract_286fb1/
+?? src/validity_gate.py

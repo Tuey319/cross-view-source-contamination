@@ -137,6 +137,9 @@ def main():
         run.save_json("split.json", dict(train=sorted(tr), val=sorted(val)))
         print(f"train specimens {len(tr)}, val specimens {len(val)}")
 
+        # protocol v2 (cropped features): loss over the object patches of the target only
+        fgw = torch.from_numpy(np.load(fdir / "fg_patch.npy")[:n_train] > 127).cuda() if meta.get("crop") else None
+
         def get(idx):  # sorted unique read from memmap, then un-sort
             u, inv = np.unique(idx.numpy(), return_inverse=True)
             return F.normalize(torch.from_numpy(mm[u]).cuda().float(), dim=-1)[torch.from_numpy(inv).cuda()]
@@ -170,7 +173,11 @@ def main():
             drop = (torch.rand(len(s)) < cfg["src_drop"]).cuda() if train else None
             with torch.autocast("cuda", dtype=torch.bfloat16):
                 pred = model(get(s), sv.cuda(), si.cuda(), tv.cuda(), ti_.cuda(), drop)
-            return patch_score(pred, get(t)).mean()
+            ps = patch_score(pred, get(t))
+            if fgw is None:
+                return ps.mean()
+            w = fgw[t.cuda()].float()
+            return (ps * w).sum() / w.sum()
 
         n = 0
         for ep in range(ep0, cfg["epochs"]):

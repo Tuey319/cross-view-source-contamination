@@ -1,0 +1,9 @@
+{
+ "out": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)\\results\\20261113T140737Z_validity-gate_213572",
+ "gates": {
+  "knn_seed0": "PASS",
+  "nosource_seed0": "FAIL",
+  "unrestricted_seed0": "FAIL",
+  "prototype_seed0": "FAIL"
+ }
+}

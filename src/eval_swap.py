@@ -53,12 +53,18 @@ def prep(cfg, run):
     meta = json.loads((fdir / "meta.json").read_text())
     rows = load_manifest(meta["category"])
     z, g, res = ZipImages(meta["category"]), int(meta["tokens"] ** 0.5), meta["res"]
+    boxes = np.load(fdir / "boxes.npy") if meta.get("crop") else None  # protocol v2: same object crop as the features
+    box_of = (lambda idx: None) if boxes is None else (lambda idx: tuple(int(b) for b in boxes[idx]))
+    mask_row = {r["mask_path"]: r["idx"] for r in rows if r["mask_path"]}
 
     # --- masks: one per (specimen, view); identical across illuminations in M2AD
     mpaths = sorted({r["mask_path"] for r in rows if r["mask_path"]})
     m256 = np.zeros((len(mpaths), 256, 256), np.uint8); mpatch = np.zeros((len(mpaths), g * g), np.float32)
     for k, p in enumerate(mpaths):
-        m = (np.asarray(z.open(p).convert("L")) > 0).astype(np.float32)
+        mi = z.open(p).convert("L")
+        if boxes is not None:
+            mi = mi.crop(box_of(mask_row[p]))
+        m = (np.asarray(mi) > 0).astype(np.float32)
         t = torch.from_numpy(m)[None, None]
         m256[k] = (F.adaptive_max_pool2d(t, 256)[0, 0] > 0).numpy()
         mpatch[k] = F.adaptive_avg_pool2d(t, g)[0, 0].flatten().numpy()  # fraction of each patch that is defect
@@ -67,8 +73,9 @@ def prep(cfg, run):
     print(f"masks {len(mpaths)}; empty {(area == 0).sum()}; median area fraction {np.median(area):.5f}")
 
     model = load_encoder(meta["encoder"])
-    def enc(imgs):
-        out = [encode(model, meta["encoder"], torch.stack([preprocess(im, res) for im in imgs[i:i + 32]])) for i in range(0, len(imgs), 32)]
+    def enc(imgs, bx=None):
+        bx = bx or [None] * len(imgs)
+        out = [encode(model, meta["encoder"], torch.stack([preprocess(im, res, b) for im, b in zip(imgs[i:i + 32], bx[i:i + 32])])) for i in range(0, len(imgs), 32)]
         return torch.cat(out).float().cpu().numpy().astype(np.float16)
 
     # --- unrelated sources: first training image of N_UNREL MVTec categories (fixed, sorted)
@@ -78,21 +85,21 @@ def prep(cfg, run):
 
     # --- synthetic defective sources: every defect-free test image, one seeded defect each
     clean = [r for r in rows if r["split"] == "test" and r["image_anomaly"] == 0]
-    idx, boxes, buf = [], [], []
+    idx, sboxes, buf, bbuf = [], [], [], []
     mm = np.lib.format.open_memmap(fdir / "synth.f16", mode="w+", dtype=np.float16, shape=(len(clean), meta["tokens"], meta["dim"]))
     for r in clean:
         im, box = synth_defect(z.open(r["img_path"]), np.random.default_rng((cfg["seed"], r["idx"])))
         if im is None:
             continue
-        idx.append(r["idx"]); boxes.append(box); buf.append(im)
+        idx.append(r["idx"]); sboxes.append(box); buf.append(im); bbuf.append(box_of(r["idx"]))
+        if len(idx) == 3: (im.crop(bbuf[-1]) if bbuf[-1] else im).resize((448, 448)).save(run.dir / "synth_example.png")
         if len(buf) == 64:
-            mm[len(idx) - 64:len(idx)] = enc(buf); buf = []
+            mm[len(idx) - 64:len(idx)] = enc(buf, bbuf); buf, bbuf = [], []
             if len(idx) % 640 == 0: print("synth", len(idx), "/", len(clean))
-        if len(idx) == 3: im.resize((448, 448)).save(run.dir / "synth_example.png")
     if buf:
-        mm[len(idx) - len(buf):len(idx)] = enc(buf)
+        mm[len(idx) - len(buf):len(idx)] = enc(buf, bbuf)
     mm.flush()
-    np.savez(fdir / "synth_index.npz", idx=np.array(idx), boxes=np.array(boxes), seed=cfg["seed"])
+    np.savez(fdir / "synth_index.npz", idx=np.array(idx), boxes=np.array(sboxes), seed=cfg["seed"])
     run.save_json("metrics.json", dict(masks=len(mpaths), synth=len(idx), synth_skipped=len(clean) - len(idx), unrel=cats))
 
 
@@ -119,12 +126,20 @@ def build_evals(rows, seed):
     return ev
 
 
-def aggregate(s, mp):
-    """s [B,T] patch scores, mp [B,T] defect fraction per patch (zeros if none) -> dict of image-level scores."""
-    k = max(1, int(TOPFRAC * s.shape[1]))
+def aggregate(s, mp, fg=None):
+    """s [B,T] patch scores, mp [B,T] defect fraction per patch (zeros if none), fg [B,T] bool object patches or None.
+    Protocol v1 (fg None): score = mean of the top 1% of all patches.
+    Protocol v2 (fg given): score = mean of the top 1% of the object patches of the target (at least 3); background ignored."""
     w = mp / mp.sum(1, keepdim=True).clamp_min(1e-9)
-    return dict(score=s.topk(k, 1).values.mean(1), score_max=s.max(1).values, score_mean=s.mean(1),
-                score_inmask=torch.where(mp.sum(1) > 0, (s * w).sum(1), torch.full_like(s[:, 0], float("nan"))))
+    inmask = torch.where(mp.sum(1) > 0, (s * w).sum(1), torch.full_like(s[:, 0], float("nan")))
+    if fg is None:
+        k = max(1, int(TOPFRAC * s.shape[1]))
+        return dict(score=s.topk(k, 1).values.mean(1), score_max=s.max(1).values, score_mean=s.mean(1), score_inmask=inmask)
+    n = fg.sum(1)
+    srt = s.masked_fill(~fg, -1.0).sort(1, descending=True).values
+    k = (TOPFRAC * n).long().clamp_min(3).clamp_max(n.clamp_min(1))
+    keep = torch.arange(s.shape[1], device=s.device)[None] < k[:, None]
+    return dict(score=(srt * keep).sum(1) / k, score_max=srt[:, 0], score_mean=(s * fg).sum(1) / n.clamp_min(1), score_inmask=inmask)
 
 
 class Store:
@@ -142,6 +157,11 @@ class Store:
         self.mpatch = torch.from_numpy(m["mpatch"])
         self.m256 = m["m256"]
         self.mask_id = np.array([mrow.get(r["mask_path"], -1) if r["image_anomaly"] else -1 for r in rows])
+        v2 = json.loads((fdir / "meta.json").read_text()).get("crop", False)
+        self.fg = torch.from_numpy(np.load(fdir / "fg_patch.npy") > 127) if v2 else None  # protocol v2: object-only scoring
+
+    def fg_mask(self, tgt):
+        return None if self.fg is None else self.fg[tgt].cuda()
 
     def tokens(self, arr, idx):
         u, inv = np.unique(idx, return_inverse=True)
@@ -189,7 +209,7 @@ def score(cfg, run):
                 with torch.autocast("cuda", dtype=torch.bfloat16):
                     pred = model(zs, sv[e].cuda(), si[e].cuda(), tv[e].cuda(), ti[e].cuda())
                 s = patch_score(pred, zt)
-                for k, v in aggregate(s, st.patch_mask(tgt[e])).items():
+                for k, v in aggregate(s, st.patch_mask(tgt[e]), st.fg_mask(tgt[e])).items():
                     out[k][e] = v.cpu().numpy()
                 for q, ee in enumerate(e):
                     if int(ee) in std_pos: maps[std_pos[int(ee)]] = s[q].cpu().numpy()
@@ -226,7 +246,7 @@ def knn(cfg, run):
             e = np.arange(b, min(b + 16, len(tgt)))
             zt = st.tokens(st.mm, tgt[e]).half()
             s = (1 - torch.cat([(zt[q] @ bank.T).max(1).values[None] for q in range(len(e))])).float()
-            for k, v in aggregate(s, st.patch_mask(tgt[e])).items():
+            for k, v in aggregate(s, st.patch_mask(tgt[e]), st.fg_mask(tgt[e])).items():
                 out[k][e] = v.cpu().numpy()
             maps[e] = s.cpu().numpy()
     pred_dir = run.dir / "predictions"; pred_dir.mkdir()

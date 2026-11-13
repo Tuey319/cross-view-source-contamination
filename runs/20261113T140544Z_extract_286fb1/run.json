@@ -1,0 +1,27 @@
+{
+ "run_id": "20261113T140544Z_extract_286fb1",
+ "name": "extract",
+ "command": "src/extract_features.py --category Tube --encoder dinov2 --res 448 --crop",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T14:05:44.319529+00:00",
+ "git_commit": "e6318c4718cb4fdc0d6ce9c09bbea0badc3f86fd",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "c0792d7cd4c920096e9e892aa601791830d343a9774bc37134b428df530d3522",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "category": "Tube",
+  "encoder": "dinov2",
+  "res": 448,
+  "crop": true,
+  "batch": 32,
+  "workers": 6
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}
