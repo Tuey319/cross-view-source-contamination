@@ -1,0 +1,5 @@
+data/
+runs/*/checkpoints/
+runs/*/predictions/*.npy
+__pycache__/
+*.pyc

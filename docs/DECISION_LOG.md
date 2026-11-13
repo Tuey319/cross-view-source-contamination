@@ -1,0 +1,45 @@
+# Decision log
+
+Chronological. Newest at bottom. Times are local (ICT) on the workstation clock.
+
+## 2026-11-13
+
+### D001 — Repository state at start
+- Directory contained only `CLAUDE.MD`, `docs/Thesis Proposal.pdf`, `docs/Formal Literature Review.pdf`. No code, no data.
+- Both PDFs were text-extracted (PyMuPDF) and read in full (proposal 11 pages, review 13 pages).
+- **Finding:** the enclosing git repository root is `C:/Users/tueyc` (the whole home directory, remote `Tuey319/-AIC-503---Transformer-Networks`). Nothing in the thesis directory is tracked by it.
+- **Decision:** do not commit thesis work into the home-directory repository. Create a nested, local-only git repository inside the thesis directory so every run can record a code revision. No remote, no push.
+- **Consequence:** the parent repository will see the thesis folder as an untracked nested repository; nothing in the parent is modified.
+
+### D002 — Environment and hardware
+- Windows 11, i9-14900HX, 31.6 GB RAM, RTX 5070 Laptop GPU with 8 GB VRAM, 122 GB free on C:.
+- Python 3.11.9 (global), torch 2.11.0+cu128, torchvision 0.26.0, transformers 5.6.2, scikit-learn 1.8.0, scipy 1.17.1, numpy 2.4.6. CUDA available.
+- **Decision:** use the existing global Python environment unchanged (no installs so far). Exact versions are captured per run in `runs/<run_id>/env.json`.
+- **Consequence:** `anomalib` is not installed, so the reference PatchCore and EfficientAD implementations are not available without modifying the global environment. See D006.
+
+### D003 — Dataset access audit (details in `DATA_AUDIT.md`)
+- **Real-IAD**: Hugging Face `Real-IAD/Real-IAD`, license CC BY-NC-SA 4.0, **gated** (access request with account). No Hugging Face token on this machine. **Blocked**: cannot download or inspect. Smallest variant is tens of GB (`realiad_1024` about 1.8 to 3.5 GB per category; `realiad_raw` 622 GB total).
+- **M2AD**: Hugging Face `ChengYuQi99/M2AD` (linked from the official project page), license Apache-2.0, not gated, 164.4 GB total, 15 to 17.6 GB per category zip, plus `jsons.zip` (1.1 MB metadata).
+- Downloaded only `jsons.zip` (1.1 MB, sha256 `bbeaa75c…5980`) and audited `meta_unsupervised.json`.
+- **Finding (M2AD):** no specimen is captured both clean and defective. Good and NG specimens are disjoint physical objects. So the proposal's exact same-specimen clean-to-defective source swap is **not available** in M2AD from physical data.
+- **Finding (M2AD):** each specimen has exactly 12 views (0 to 330 degrees in 30 degree steps) x 10 illuminations, captured as a set. Defect labels (`image_anomaly`, mask) are per view; a `detectable` flag is per image (view x illumination). In 9 of 10 categories many defective specimens have both defect-visible and defect-free views.
+- **Finding:** metadata lists 119,760 images / 998 specimens (299 train, 699 test); the paper states 119,880 / 999. One specimen (Dice train has 29, Holder test has 69) is missing from the metadata relative to the paper's round numbers. Not resolved.
+
+### D004 — What "source swap" means on M2AD (deviation from proposal)
+Because same-specimen pre/post-defect captures do not exist in M2AD, four swap designs are used, each labelled separately and never pooled:
+1. **View swap (physical, quasi-experimental):** fixed target; source is the neighbouring view at -30 degrees or +30 degrees of the same specimen, where exactly one neighbour shows the defect. Confound: source view angle changes. Control: the identical neighbour swap on normal specimens.
+2. **Illumination-detectability swap (physical, quasi-experimental):** fixed target; source view fixed and physically defective; source illumination switched between one where the defect is annotated `detectable=False` and one where it is `detectable=True`. Confound: source illumination changes. Control: same illumination pair on normal specimens.
+3. **Cross-specimen swap (physical):** clean source taken from a different normal specimen at the same view and illumination; defective source is the target specimen's own view. Confound: specimen identity.
+4. **Synthetic exact swap (synthetic, pilot only):** the same source image with and without a pasted synthetic defect. No confound, but not physical evidence.
+- **Consequence:** physical M2AD results are quasi-experimental and must be read against their control distributions. The causal same-specimen swap still requires the controlled capture dataset.
+
+### D005 — No true re-capture noise floor in M2AD
+- M2AD has one capture per (specimen, view, illumination). A true re-capture noise floor cannot be measured.
+- **Decision:** report two proxies, clearly named: (a) clean-source illumination swap on normal specimens, (b) clean cross-specimen source swap on normal specimens. Neither is called "re-capture noise".
+
+### D006 — Pilot scope
+- **Decision:** pilot on one M2AD category, **Tube**, chosen from metadata only (before any model output): it has the most `detectable=False` defective images (774) and 30 of 50 defective specimens with mixed visible/non-visible views. 16.7 GB download, about 1 hour at the measured 4.8 MB/s. Disk after download: about 105 GB free.
+- The zip is kept immutable under `data/raw/m2ad/` and read in place (no extraction); only derived features are written.
+- Encoder for the pilot: DINOv2 ViT-B/14 (already in the local Hugging Face cache). I-JEPA ViT-H/14 (`facebook/ijepa_vith14_1k`, CC BY-NC 4.0, 2.5 GB) is deferred until the DINOv2 pilot runs end to end.
+- Single-view baseline for the pilot: PatchCore-style nearest-neighbour memory bank on the same frozen encoder features. This is **not** the reference PatchCore (WideResNet-50 backbone, coreset subsampling) and will be named "kNN memory bank (PatchCore-style)". Reference PatchCore and EfficientAD via `anomalib` are not run in the pilot (requires an isolated environment; recorded as open work).
+- All pilot results are labelled PILOT. No performance claims.
