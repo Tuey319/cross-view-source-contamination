@@ -1,6 +1,6 @@
 # Status report
 
-Last updated 2026-11-13. Everything here is a **PILOT**: one M2AD category (Tube), one encoder (DINOv2 ViT-B/14 at 448 px), 24 normal training specimens, training seed 0 unless a row says otherwise. No performance claim should be made from it.
+Last updated 2026-11-13. Everything here is a **PILOT**: one M2AD category (Tube), one encoder (DINOv2 ViT-B/14 at 448 px), 24 normal training specimens, training seeds 0 to 2 for the two cross-view predictors, seed 0 for the others. No performance claim should be made from it.
 
 ## 1. Bottom line
 
@@ -21,16 +21,18 @@ Last updated 2026-11-13. Everything here is a **PILOT**: one M2AD category (Tube
 | No-source predictor | train `…071950Z_train-nosource_7cd002`, score `…073423Z_eval-score_939eb9` | 8,400 evaluations |
 | Unrestricted predictor | train `…063820Z_train-unrestricted_6ff73a`, score `…073605Z_eval-score_d33796` | 250,300 evaluations |
 | Prototype predictor (temperature 1.0) | train `…073423Z_train-prototype_ef2633`, score `…080851Z_eval-score_23ab99` | 250,300 evaluations |
-| Paired analysis | `results/20261113T082317Z_analyze_9ee495/` | tables, per-pair CSVs, 2 figures |
-| Exploratory sensitivity check | `results/20261113T083527Z_explore-sensitivity_1d08c2/` | 2 tables |
+| Seeds 1 and 2, unrestricted and prototype | 4 training + 4 scoring runs, see `LEDGER.md` | 250,300 evaluations each |
+| Paired analysis, seed 0 | `results/20261113T082317Z_analyze_9ee495/` | tables, per-pair CSVs, 2 figures |
+| **Paired analysis, 3 seeds (current)** | `results/20261113T125549Z_analyze_e51630/` | tables, per-pair CSVs, 2 figures |
+| Exploratory sensitivity check (all seeds) | `results/20261113T125740Z_explore-sensitivity_4aded7/` | 3 tables |
 
 Failed or discarded runs (all kept, see `LEDGER.md`): three parallel training runs killed for thrashing (D007); prototype predictor at temperature 0.1 collapsed, validation loss 0.619 (D010); smoke tests.
 
-## 3. Results (seed 0)
+## 3. Results
 
 Scores are cosine distances; image score = mean of the top 1% of patch scores. Intervals are 95% percentile bootstraps over specimens. "Effect" = score with defective source minus score with clean source, minus the same contrast on normal specimens (E1 to E3).
 
-### 3.1 Standard metrics (Tube test, 8,400 images, 70 specimens)
+### 3.1 Standard metrics (Tube test, 8,400 images, 70 specimens; seed 0)
 
 | Method | Source | Image AUROC [95% CI] | Pixel AUROC | AUPRO (FPR 0.3) |
 |---|---|---|---|---|
@@ -41,27 +43,31 @@ Scores are cosine distances; image score = mean of the top 1% of patch scores. I
 
 Validation loss on held-out normal specimens: unrestricted 0.113, no-source 0.147, prototype 0.196.
 
-### 3.2 Source-swap effects
+### 3.2 Source-swap effects (scores averaged over training seeds 0, 1, 2)
 
-| Design | Target | Model | Specimens | Effect [95% CI] | Wilcoxon p | Median ratio (DSS = -ratio for defective targets, FAS = ratio for normal) |
+From `results/20261113T125549Z_analyze_e51630/swap_summary.csv`, rows `seed = avg`. Per-seed rows are in the same file; the last column gives the range of the per-seed effects.
+
+| Design | Target | Model | Specimens | Effect [95% CI] | Wilcoxon p | Per-seed effect range |
 |---|---|---|---|---|---|---|
-| E1 view swap | defective | unrestricted | 27 | +0.0020 [-0.0105, +0.0138] | 0.61 | +0.0014 |
-| E1 view swap | defective | prototype | 27 | +0.0005 [-0.0078, +0.0082] | 0.64 | +0.0001 |
-| E1 view swap | normal | unrestricted | 23 | -0.0156 [-0.0311, -0.0026] | 0.09 | -0.0024 |
-| E1 view swap | normal | prototype | 23 | -0.0014 [-0.0103, +0.0071] | 0.87 | +0.0024 |
-| E2 illumination swap | defective | unrestricted | 36 | +0.0003 [-0.0030, +0.0044] | 0.67 | +0.0002 |
-| E2 illumination swap | defective | prototype | 36 | -0.0007 [-0.0033, +0.0015] | 0.64 | +0.0002 |
-| E2 illumination swap | normal | unrestricted | 22 | -0.0017 [-0.0047, +0.0012] | 0.26 | -0.0003 |
-| E2 illumination swap | normal | prototype | 22 | -0.0025 [-0.0079, +0.0018] | 0.42 | -0.0002 |
-| E4 synthetic swap | defective | unrestricted | 27 | +0.0013 [-0.0004, +0.0029] | 0.11 | +0.0010 |
-| E4 synthetic swap | defective | prototype | 27 | +0.0017 [-0.0001, +0.0036] | 0.11 | +0.0002 |
-| E4 synthetic swap | normal (normal specimens) | unrestricted | 20 | +0.0016 [+0.0008, +0.0025] | 0.0003 | +0.0005 |
-| E4 synthetic swap | normal (normal specimens) | prototype | 20 | +0.0018 [+0.0013, +0.0023] | <0.0001 | +0.0010 |
+| E1 view swap | defective | unrestricted | 27 | +0.0008 [-0.0136, +0.0150] | 0.75 | -0.0059 to +0.0063 |
+| E1 view swap | defective | prototype | 27 | +0.0013 [-0.0039, +0.0074] | 0.92 | -0.0003 to +0.0037 |
+| E1 view swap | normal | unrestricted | 23 | -0.0109 [-0.0246, +0.0024] | 0.22 | -0.0156 to -0.0024 |
+| E1 view swap | normal | prototype | 23 | -0.0025 [-0.0091, +0.0040] | 0.78 | -0.0048 to -0.0013 |
+| E2 illumination swap | defective | unrestricted | 36 | +0.0004 [-0.0020, +0.0025] | 0.25 | -0.0008 to +0.0017 |
+| E2 illumination swap | defective | prototype | 36 | +0.0007 [-0.0003, +0.0017] | 0.44 | -0.0007 to +0.0014 |
+| E2 illumination swap | normal | unrestricted | 22 | -0.0032 [-0.0085, +0.0007] | 0.29 | -0.0064 to -0.0014 |
+| E2 illumination swap | normal | prototype | 22 | -0.0015 [-0.0040, +0.0006] | 0.48 | -0.0025 to -0.0007 |
+| E4 synthetic swap | defective | unrestricted | 27 | +0.0009 [-0.0012, +0.0029] | 0.48 | +0.0006 to +0.0013 |
+| E4 synthetic swap | defective | prototype | 27 | +0.0015 [+0.0005, +0.0025] | 0.005 | +0.0011 to +0.0017 |
+| E4 synthetic swap | normal (normal specimens) | unrestricted | 20 | +0.0013 [+0.0009, +0.0020] | <0.0001 | +0.0011 to +0.0016 |
+| E4 synthetic swap | normal (normal specimens) | prototype | 20 | +0.0013 [+0.0010, +0.0015] | <0.0001 | +0.0006 to +0.0018 |
 
-- Suppression would be a **negative** effect on defective targets. None is seen; intervals exclude suppression larger than about 0.01 (E1) or 0.003 (E2) on scores near 0.68.
-- E1, normal target, unrestricted: the interval excludes zero in the direction **opposite** to a false alarm, the Wilcoxon test does not agree (p = 0.09), and no multiplicity correction was applied. Treated as inconclusive.
-- Denominators for the ratios were never near zero (minimum clean-source score 0.39), so DSS and FAS are well defined here; they are simply near zero.
-- Region-restricted (in-mask) raw deltas for defective targets: E1 -0.004 / -0.002, E2 +0.001 / +0.001, E4 +0.001 / +0.000 (unrestricted / prototype). No control adjustment is possible in-mask because normal specimens have no mask.
+- Suppression would be a **negative** effect on defective targets. None is seen; intervals exclude suppression larger than about 0.014 (E1) or 0.002 (E2) on scores near 0.68.
+- The seed-0 interval that excluded zero for E1 / normal target / unrestricted (-0.016 [-0.031, -0.003]) does not hold with three seeds (-0.011 [-0.025, +0.002]). Inconclusive.
+- Synthetic swap: a small **positive** shift for both models, on normal and (prototype) defective targets. Size about 0.001 to 0.002, below the clean illumination-swap noise proxy (0.004 to 0.008 depending on model and seed). Not substantive by the protocol's rule, and in the opposite direction to suppression.
+- Median DSS and FAS ratios are all within +-0.002 of zero in E1, E2 and E4. Denominators were never near zero (minimum clean-source score 0.39).
+- Region-restricted (in-mask) raw deltas for defective targets: E1 -0.005 / +0.001, E2 +0.001 / +0.001, E4 +0.001 / +0.000 (unrestricted / prototype). No control adjustment is possible in-mask because normal specimens have no mask.
+- Image AUROC by seed (own neighbour source): unrestricted 0.757, 0.760, 0.754; prototype 0.645, 0.631, 0.644. Validation loss: unrestricted 0.113, 0.112 (seed 1); prototype 0.196, 0.168 (seed 1).
 
 ### 3.3 E3 cross-specimen swap is confounded (negative methodological finding)
 
@@ -88,7 +94,7 @@ The shift is the same whether the own source is defective or clean. It reflects 
 
 ## 4. Why the null result is weak (exploratory, post hoc)
 
-`results/20261113T083527Z_explore-sensitivity_1d08c2/`:
+`results/20261113T125740Z_explore-sensitivity_4aded7/` (seed-0 rows shown; seeds 1 and 2 agree to within 0.02):
 
 | Method | AUROC, defect views vs defect-free views **within defective specimens** | AUROC, defect-free views of defective specimens vs normal specimens | Top-10 patches include the defect |
 |---|---|---|---|
@@ -100,6 +106,7 @@ The shift is the same whether the own source is defective or clean. It reflects 
 - The predictors' image-level AUROC comes from defective **specimens** scoring higher in every view, including views labelled defect-free. Within a defective specimen, views that show the defect do not score higher than views that do not (AUROC below 0.5).
 - The same population shift is visible, more mildly, in the kNN baseline. Possible causes not yet separated: label noise (defects visible but unlabelled), specimen placement or batch differences, or real whole-object differences. **This also means image AUROC on Tube overstates per-view defect detection for every method here.**
 - Median defect area is 0.085% of the frame, about one patch at this resolution.
+- **Where the predictors' scores come from:** 79 to 89% of their ten highest-scoring patches lie on the black background (kNN: 66%). Restricting the score to object patches does not help them: defect vs defect-free views within defective specimens stays at AUROC 0.47 to 0.50, against 0.82 for kNN with the same restriction. With object-only scores the kNN specimen shift drops from 0.77 to 0.58, so part of that shift appears to live in the background.
 
 ## 5. Answers to the research questions so far
 
@@ -115,13 +122,12 @@ The shift is the same whether the own source is defective or clean. It reflects 
 
 | Item | State | What is needed |
 |---|---|---|
-| Real-IAD audit and experiments | **Blocked**: gated dataset, no Hugging Face token on this machine | accept terms on the dataset page, `hf auth login`, download one `realiad_1024` category (2 to 3.5 GB) |
+| Real-IAD audit and experiments | **Blocked**: token now works, but the account has not accepted the dataset terms (every file returns "not in the authorized list") | open the dataset page while logged in and click the access button (auto-approved); then `realiad_jsons.zip` (3.2 MB) and a `realiad_256` or `realiad_512` category (0.1 to 0.9 GB) can be audited |
 | True clean-to-defective swap of the same specimen | **Not available** in M2AD | controlled capture dataset |
 | True re-capture noise floor | **Not available** in M2AD | repeated captures in the controlled dataset |
 | I-JEPA encoder | Not run | 2.5 GB model download (CC BY-NC 4.0), about 30 GB feature cache at 448 px or 8 GB at 224 px |
 | Reference PatchCore and EfficientAD (anomalib) | Not run | an isolated environment (global environment left untouched) |
-| Other 9 M2AD categories | Not run | 15 to 17.6 GB each; 109 GB free |
-| Seeds 1 and 2 | Running at time of writing | see section 8 when complete |
+| Other 9 M2AD categories | Not run | 15 to 17.6 GB each plus about 19 GB of features; 83 GB free |
 | Literature | Limited screen; several items verified from abstracts only; PAR, MANTA and few-shot support-set contamination not read | see `LITERATURE_LOG.md` section C |
 
 ## 7. Corrections to the proposal and review found during verification

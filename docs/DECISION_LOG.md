@@ -72,3 +72,20 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 
 ### D013 — Seeds
 - Seeds 1 and 2 for the unrestricted and prototype predictors (temperature 1.0) launched sequentially with scoring after seed-0 results were seen. Seed-0 numbers were recorded in `results/20261113T082317Z_analyze_9ee495` before these runs finished.
+
+### D014 — Hugging Face token supplied; Real-IAD still blocked
+- A user token was supplied in chat and used only through the `HF_TOKEN` environment variable (never written to disk or committed). The token authenticates (`whoami` ok, fine-grained role).
+- Real-IAD file list is visible (adds `realiad_256` 91 to 240 MB per category, `realiad_512` 290 to 906 MB, `realiad_jsons.zip` 3.2 MB), but every file download returns: "Access to dataset Real-IAD/Real-IAD is restricted and you are not in the authorized list."
+- **Cause:** the account has not accepted the dataset's terms. Accepting licence terms and sharing contact details is the account owner's decision, so it was not done programmatically.
+- **To unblock:** while logged in, open `https://huggingface.co/datasets/Real-IAD/Real-IAD` and click the access/agree button (the card says approval is automatic). Then `realiad_jsons.zip` can be audited in minutes.
+- The three error-text files saved by the failed download were deleted; `data/raw/realiad/README.md` (public dataset card) is kept.
+
+### D015 — Failed analysis run
+- `20261113T125332Z_analyze_9e935d` failed: run paths passed from a shell loop carried a trailing carriage return (`OSError: Invalid argument`). Rerun as `20261113T125549Z_analyze_e51630` with clean paths. No results were affected.
+
+### D016 — Exploratory: why the predictors miss the defects (post hoc)
+- `src/explore_sensitivity.py`, run `20261113T125740Z_explore-sensitivity_4aded7` (all seeds), using a cached object-foreground mask (`fg_patch.npy`: grey level > 40).
+- 79 to 89% of the predictors' ten highest-scoring patches lie on the black background (kNN: 66%). The protocol's image score (top 1% of all patches) is therefore mostly background prediction error for the predictors.
+- Restricting to object patches does **not** restore defect sensitivity for the predictors: defect views vs defect-free views within defective specimens, AUROC 0.47 to 0.50 (kNN 0.82).
+- With object-only scores the normal-vs-defective specimen shift shrinks for kNN (0.77 to 0.58), which suggests part of that shift lives in the background (capture-session differences between the Good and NG sets). Not yet confirmed by looking at images.
+- **Consequence:** the pilot's null swap results cannot be read as "no contamination". The cross-view predictors, as built, are not valid instruments for these defects. The protocol's image score is kept for the registered analysis; a foreground or in-mask score should be the primary quantity in the next protocol version.

@@ -1,0 +1,7 @@
+{
+ "end_utc": "2026-11-13T12:53:36.804321+00:00",
+ "status": "failed",
+ "seconds": 4.1,
+ "peak_gpu_mb": 0,
+ "error": "OSError(22, 'Invalid argument')"
+}

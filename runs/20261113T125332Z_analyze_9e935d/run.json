@@ -1,0 +1,32 @@
+{
+ "run_id": "20261113T125332Z_analyze_9e935d",
+ "name": "analyze",
+ "command": "src/analyze.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9\r runs/20261113T073605Z_eval-score_d33796\r runs/20261113T080851Z_eval-score_23ab99\r runs/20261113T085128Z_eval-score_10cdab\r runs/20261113T092449Z_eval-score_b828f1\r runs/20261113T095748Z_eval-score_6c8f73\r runs/20261113T103111Z_eval-score_44cb82\r",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T12:53:32.825144+00:00",
+ "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "6c38f6c6d065a25b33bd057cecfc268b893841f4d4e8d6293c0081cf943d529c",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "feat": "Tube_dinov2_448",
+  "runs": [
+   "runs/20261113T063828Z_eval-knn_628aa0",
+   "runs/20261113T073423Z_eval-score_939eb9\r",
+   "runs/20261113T073605Z_eval-score_d33796\r",
+   "runs/20261113T080851Z_eval-score_23ab99\r",
+   "runs/20261113T085128Z_eval-score_10cdab\r",
+   "runs/20261113T092449Z_eval-score_b828f1\r",
+   "runs/20261113T095748Z_eval-score_6c8f73\r",
+   "runs/20261113T103111Z_eval-score_44cb82\r"
+  ]
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}

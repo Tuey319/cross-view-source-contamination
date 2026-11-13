@@ -1,0 +1,13 @@
+[run] 20261113T125332Z_analyze_9e935d
+Traceback (most recent call last):
+  File "C:\Users\tueyc\CMKL\Year 3\[URD-401] - Honors Undergraduate Research Thesis (1)\src\analyze.py", line 236, in main
+    mt = json.loads((rd / "metrics.json").read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'runs\\20261113T073423Z_eval-score_939eb9\r\\metrics.json'
+[run] 20261113T125332Z_analyze_9e935d failed in 4.1s

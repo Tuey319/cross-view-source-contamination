@@ -1,0 +1,8 @@
+[run] 20261113T095748Z_eval-score_6c8f73
+model unrestricted seed 2; evaluations 250300
+none 8400 done
+own 168000 done
+synth 6700 done
+unrel 16800 done
+xspec 50400 done
+[run] 20261113T095748Z_eval-score_6c8f73 completed in 781.0s

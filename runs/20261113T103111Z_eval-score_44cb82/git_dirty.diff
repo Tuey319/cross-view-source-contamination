@@ -1,0 +1,237 @@
+diff --git a/runs/20261113T083235Z_train-unrestricted_2727c0/history.json b/runs/20261113T083235Z_train-unrestricted_2727c0/history.json
+index 2623295..f7d6e5f 100644
+--- a/runs/20261113T083235Z_train-unrestricted_2727c0/history.json
++++ b/runs/20261113T083235Z_train-unrestricted_2727c0/history.json
+@@ -48,5 +48,155 @@
+   "epoch": 9,
+   "train_loss": 0.15962071021397908,
+   "val_loss": 0.15628048926591873
++ },
++ {
++  "epoch": 10,
++  "train_loss": 0.1524093976865212,
++  "val_loss": 0.14963456888993582
++ },
++ {
++  "epoch": 11,
++  "train_loss": 0.1471258761982123,
++  "val_loss": 0.14375781764586767
++ },
++ {
++  "epoch": 12,
++  "train_loss": 0.14261650517582894,
++  "val_loss": 0.14012949814399084
++ },
++ {
++  "epoch": 13,
++  "train_loss": 0.1391344270358483,
++  "val_loss": 0.13692691226800283
++ },
++ {
++  "epoch": 14,
++  "train_loss": 0.13532573965688546,
++  "val_loss": 0.13394375319282215
++ },
++ {
++  "epoch": 15,
++  "train_loss": 0.13351562321186067,
++  "val_loss": 0.13194181447227796
++ },
++ {
++  "epoch": 16,
++  "train_loss": 0.13006938118487596,
++  "val_loss": 0.12915577118595442
++ },
++ {
++  "epoch": 17,
++  "train_loss": 0.127390755712986,
++  "val_loss": 0.12613147149483364
++ },
++ {
++  "epoch": 18,
++  "train_loss": 0.1249070817604661,
++  "val_loss": 0.12612224891781806
++ },
++ {
++  "epoch": 19,
++  "train_loss": 0.12372947620848815,
++  "val_loss": 0.12401200806101163
++ },
++ {
++  "epoch": 20,
++  "train_loss": 0.12158254273235798,
++  "val_loss": 0.12299530828992526
++ },
++ {
++  "epoch": 21,
++  "train_loss": 0.11952517951528231,
++  "val_loss": 0.12048938572406769
++ },
++ {
++  "epoch": 22,
++  "train_loss": 0.11798077914863825,
++  "val_loss": 0.12026790951689084
++ },
++ {
++  "epoch": 23,
++  "train_loss": 0.11684737087537846,
++  "val_loss": 0.11876996705929438
++ },
++ {
++  "epoch": 24,
++  "train_loss": 0.11583644337952137,
++  "val_loss": 0.11790372878313064
++ },
++ {
++  "epoch": 25,
++  "train_loss": 0.11469639713565509,
++  "val_loss": 0.11728446707129478
++ },
++ {
++  "epoch": 26,
++  "train_loss": 0.11366096989562115,
++  "val_loss": 0.11611644377311071
++ },
++ {
++  "epoch": 27,
++  "train_loss": 0.11276248302310705,
++  "val_loss": 0.11598823120196661
++ },
++ {
++  "epoch": 28,
++  "train_loss": 0.11170287393033504,
++  "val_loss": 0.11538584803541502
++ },
++ {
++  "epoch": 29,
++  "train_loss": 0.11119362693279981,
++  "val_loss": 0.11433161447445551
++ },
++ {
++  "epoch": 30,
++  "train_loss": 0.11065157105525335,
++  "val_loss": 0.11394554078578949
++ },
++ {
++  "epoch": 31,
++  "train_loss": 0.11042627642552058,
++  "val_loss": 0.11363640924294789
++ },
++ {
++  "epoch": 32,
++  "train_loss": 0.11003393065184355,
++  "val_loss": 0.11327684869368872
++ },
++ {
++  "epoch": 33,
++  "train_loss": 0.1092565073321263,
++  "val_loss": 0.11304124320546786
++ },
++ {
++  "epoch": 34,
++  "train_loss": 0.1085909607509772,
++  "val_loss": 0.1128526858985424
++ },
++ {
++  "epoch": 35,
++  "train_loss": 0.1089731128886342,
++  "val_loss": 0.11269346823294958
++ },
++ {
++  "epoch": 36,
++  "train_loss": 0.10836246802161137,
++  "val_loss": 0.11261379445592562
++ },
++ {
++  "epoch": 37,
++  "train_loss": 0.10845077708363533,
++  "val_loss": 0.11251308619976044
++ },
++ {
++  "epoch": 38,
++  "train_loss": 0.10835923409710328,
++  "val_loss": 0.11247121120492617
++ },
++ {
++  "epoch": 39,
++  "train_loss": 0.1084119314327836,
++  "val_loss": 0.11246990809837977
+  }
+ ]
+\ No newline at end of file
+diff --git a/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt b/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
+index cb93465..4c1a47c 100644
+--- a/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
++++ b/runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
+@@ -5,3 +5,39 @@ train specimens 24, val specimens 6
+ {"epoch": 2, "train_loss": 0.49099928587675096, "val_loss": 0.4904294967651367}
+ {"epoch": 3, "train_loss": 0.48658208375175793, "val_loss": 0.4766164014736811}
+ {"epoch": 4, "train_loss": 0.3389283603678147, "val_loss": 0.24829752643903097}
++{"epoch": 5, "train_loss": 0.22528271886209647, "val_loss": 0.20809627771377565}
++{"epoch": 6, "train_loss": 0.19830144941806793, "val_loss": 0.18924676428238552}
++{"epoch": 7, "train_loss": 0.18157170315583546, "val_loss": 0.17656874855359395}
++{"epoch": 8, "train_loss": 0.16949537222584088, "val_loss": 0.1649585967262586}
++{"epoch": 9, "train_loss": 0.15962071021397908, "val_loss": 0.15628048926591873}
++{"epoch": 10, "train_loss": 0.1524093976865212, "val_loss": 0.14963456888993582}
++{"epoch": 11, "train_loss": 0.1471258761982123, "val_loss": 0.14375781764586767}
++{"epoch": 12, "train_loss": 0.14261650517582894, "val_loss": 0.14012949814399084}
++{"epoch": 13, "train_loss": 0.1391344270358483, "val_loss": 0.13692691226800283}
++{"epoch": 14, "train_loss": 0.13532573965688546, "val_loss": 0.13394375319282215}
++{"epoch": 15, "train_loss": 0.13351562321186067, "val_loss": 0.13194181447227796}
++{"epoch": 16, "train_loss": 0.13006938118487596, "val_loss": 0.12915577118595442}
++{"epoch": 17, "train_loss": 0.127390755712986, "val_loss": 0.12613147149483364}
++{"epoch": 18, "train_loss": 0.1249070817604661, "val_loss": 0.12612224891781806}
++{"epoch": 19, "train_loss": 0.12372947620848815, "val_loss": 0.12401200806101163}
++{"epoch": 20, "train_loss": 0.12158254273235798, "val_loss": 0.12299530828992526}
++{"epoch": 21, "train_loss": 0.11952517951528231, "val_loss": 0.12048938572406769}
++{"epoch": 22, "train_loss": 0.11798077914863825, "val_loss": 0.12026790951689084}
++{"epoch": 23, "train_loss": 0.11684737087537846, "val_loss": 0.11876996705929438}
++{"epoch": 24, "train_loss": 0.11583644337952137, "val_loss": 0.11790372878313064}
++{"epoch": 25, "train_loss": 0.11469639713565509, "val_loss": 0.11728446707129478}
++{"epoch": 26, "train_loss": 0.11366096989562115, "val_loss": 0.11611644377311071}
++{"epoch": 27, "train_loss": 0.11276248302310705, "val_loss": 0.11598823120196661}
++{"epoch": 28, "train_loss": 0.11170287393033504, "val_loss": 0.11538584803541502}
++{"epoch": 29, "train_loss": 0.11119362693279981, "val_loss": 0.11433161447445551}
++{"epoch": 30, "train_loss": 0.11065157105525335, "val_loss": 0.11394554078578949}
++{"epoch": 31, "train_loss": 0.11042627642552058, "val_loss": 0.11363640924294789}
++{"epoch": 32, "train_loss": 0.11003393065184355, "val_loss": 0.11327684869368872}
++{"epoch": 33, "train_loss": 0.1092565073321263, "val_loss": 0.11304124320546786}
++{"epoch": 34, "train_loss": 0.1085909607509772, "val_loss": 0.1128526858985424}
++{"epoch": 35, "train_loss": 0.1089731128886342, "val_loss": 0.11269346823294958}
++{"epoch": 36, "train_loss": 0.10836246802161137, "val_loss": 0.11261379445592562}
++{"epoch": 37, "train_loss": 0.10845077708363533, "val_loss": 0.11251308619976044}
++{"epoch": 38, "train_loss": 0.10835923409710328, "val_loss": 0.11247121120492617}
++{"epoch": 39, "train_loss": 0.1084119314327836, "val_loss": 0.11246990809837977}
++[run] 20261113T083235Z_train-unrestricted_2727c0 completed in 1129.3s
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 88e1ae6..317ca5c 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -36,3 +36,16 @@
+ {"run_id": "20261113T083235Z_train-unrestricted_2727c0", "utc": "2026-11-13T08:32:37.590221+00:00", "name": "train-unrestricted", "command": "src/train_predictor.py --mode unrestricted --seed 1 --tau 1.0", "git_commit": "4f565724d41b42e8f629f568a1ae9eee2ebd09e1", "git_dirty": true, "status": "started"}
+ {"run_id": "20261113T083527Z_explore-sensitivity_1d08c2", "utc": "2026-11-13T08:35:31.322347+00:00", "name": "explore-sensitivity", "command": "src/explore_sensitivity.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99", "git_commit": "39a528a4e8fbe5346a391f42e9eaedc87560b4e1", "git_dirty": true, "status": "started"}
+ {"run_id": "20261113T083527Z_explore-sensitivity_1d08c2", "utc": "2026-11-13T08:36:25.427721+00:00", "name": "explore-sensitivity", "command": "src/explore_sensitivity.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99", "git_commit": "39a528a4e8fbe5346a391f42e9eaedc87560b4e1", "git_dirty": true, "status": "completed", "seconds": 58.2, "peak_gpu_mb": 0, "error": null}
++{"run_id": "20261113T083235Z_train-unrestricted_2727c0", "utc": "2026-11-13T08:51:24.567616+00:00", "name": "train-unrestricted", "command": "src/train_predictor.py --mode unrestricted --seed 1 --tau 1.0", "git_commit": "4f565724d41b42e8f629f568a1ae9eee2ebd09e1", "git_dirty": true, "status": "completed", "seconds": 1129.3, "peak_gpu_mb": 2436, "error": null}
++{"run_id": "20261113T085128Z_eval-score_10cdab", "utc": "2026-11-13T08:51:32.420757+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T083235Z_train-unrestricted_2727c0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "started"}
++{"run_id": "20261113T085128Z_eval-score_10cdab", "utc": "2026-11-13T09:04:31.245335+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T083235Z_train-unrestricted_2727c0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "completed", "seconds": 782.7, "peak_gpu_mb": 1531, "error": null}
++{"run_id": "20261113T090439Z_train-prototype_81a7a9", "utc": "2026-11-13T09:04:44.856403+00:00", "name": "train-prototype", "command": "src/train_predictor.py --mode prototype --seed 1 --tau 1.0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "started"}
++{"run_id": "20261113T090439Z_train-prototype_81a7a9", "utc": "2026-11-13T09:24:46.200265+00:00", "name": "train-prototype", "command": "src/train_predictor.py --mode prototype --seed 1 --tau 1.0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "completed", "seconds": 1206.2, "peak_gpu_mb": 2771, "error": null}
++{"run_id": "20261113T092449Z_eval-score_b828f1", "utc": "2026-11-13T09:24:52.782553+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T090439Z_train-prototype_81a7a9", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "started"}
++{"run_id": "20261113T092449Z_eval-score_b828f1", "utc": "2026-11-13T09:39:00.027742+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T090439Z_train-prototype_81a7a9", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "completed", "seconds": 850.1, "peak_gpu_mb": 2406, "error": null}
++{"run_id": "20261113T093907Z_train-unrestricted_d43a5b", "utc": "2026-11-13T09:39:12.365086+00:00", "name": "train-unrestricted", "command": "src/train_predictor.py --mode unrestricted --seed 2 --tau 1.0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "started"}
++{"run_id": "20261113T093907Z_train-unrestricted_d43a5b", "utc": "2026-11-13T09:57:44.892198+00:00", "name": "train-unrestricted", "command": "src/train_predictor.py --mode unrestricted --seed 2 --tau 1.0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "completed", "seconds": 1117.0, "peak_gpu_mb": 2436, "error": null}
++{"run_id": "20261113T095748Z_eval-score_6c8f73", "utc": "2026-11-13T09:57:51.853471+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T093907Z_train-unrestricted_d43a5b", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "started"}
++{"run_id": "20261113T095748Z_eval-score_6c8f73", "utc": "2026-11-13T10:10:49.445181+00:00", "name": "eval-score", "command": "src/eval_swap.py score --model runs/20261113T093907Z_train-unrestricted_d43a5b", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "completed", "seconds": 781.0, "peak_gpu_mb": 1531, "error": null}
++{"run_id": "20261113T101057Z_train-prototype_f18f7f", "utc": "2026-11-13T10:11:01.792676+00:00", "name": "train-prototype", "command": "src/train_predictor.py --mode prototype --seed 2 --tau 1.0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "started"}
++{"run_id": "20261113T101057Z_train-prototype_f18f7f", "utc": "2026-11-13T10:31:07.523746+00:00", "name": "train-prototype", "command": "src/train_predictor.py --mode prototype --seed 2 --tau 1.0", "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219", "git_dirty": true, "status": "completed", "seconds": 1210.4, "peak_gpu_mb": 2771, "error": null}
+ M runs/20261113T083235Z_train-unrestricted_2727c0/history.json
+ M runs/20261113T083235Z_train-unrestricted_2727c0/log.txt
+ M runs/ledger.jsonl
+?? runs/20261113T083235Z_train-unrestricted_2727c0/end.json
+?? runs/20261113T083235Z_train-unrestricted_2727c0/metrics.json
+?? runs/20261113T085128Z_eval-score_10cdab/
+?? runs/20261113T090439Z_train-prototype_81a7a9/
+?? runs/20261113T092449Z_eval-score_b828f1/
+?? runs/20261113T093907Z_train-unrestricted_d43a5b/
+?? runs/20261113T095748Z_eval-score_6c8f73/
+?? runs/20261113T101057Z_train-prototype_f18f7f/

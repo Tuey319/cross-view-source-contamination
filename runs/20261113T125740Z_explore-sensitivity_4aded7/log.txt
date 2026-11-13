@@ -1,0 +1,35 @@
+[run] 20261113T125740Z_explore-sensitivity_4aded7
+
+## exploratory_image_level
+             model  score_normal_specimens  score_clean_views_of_defective_specimens  score_defect_views  auroc_cleanview_defective_vs_normal_specimen  auroc_defect_vs_clean_view_within_defective_specimens  auroc_specimen_level_mean_score
+         knn_seed0                   0.121                                     0.137               0.166                                         0.771                                                  0.740                            0.985
+    nosource_seed0                   0.561                                     0.694               0.667                                         0.873                                                  0.423                            0.912
+unrestricted_seed0                   0.529                                     0.697               0.666                                         0.889                                                  0.438                            0.912
+   prototype_seed0                   0.654                                     0.739               0.717                                         0.765                                                  0.427                            0.833
+unrestricted_seed1                   0.527                                     0.698               0.667                                         0.889                                                  0.439                            0.916
+   prototype_seed1                   0.659                                     0.744               0.722                                         0.749                                                  0.425                            0.802
+unrestricted_seed2                   0.530                                     0.692               0.660                                         0.880                                                  0.438                            0.910
+   prototype_seed2                   0.653                                     0.743               0.718                                         0.777                                                  0.420                            0.843
+
+## exploratory_patch_level
+             model  within_image_patch_auroc  ci_lo  ci_hi  detectable  undetectable  top10_patches_hit_defect  n_specimens
+         knn_seed0                     0.785  0.745  0.825       0.826         0.577                     0.857           50
+    nosource_seed0                     0.793  0.771  0.814       0.814         0.712                     0.288           50
+unrestricted_seed0                     0.756  0.729  0.784       0.789         0.605                     0.293           50
+   prototype_seed0                     0.748  0.721  0.773       0.774         0.624                     0.236           50
+unrestricted_seed1                     0.750  0.723  0.777       0.784         0.593                     0.303           50
+   prototype_seed1                     0.749  0.722  0.778       0.777         0.617                     0.233           50
+unrestricted_seed2                     0.752  0.723  0.777       0.784         0.601                     0.295           50
+   prototype_seed2                     0.743  0.713  0.770       0.772         0.611                     0.278           50
+
+## exploratory_foreground
+             model  top10_patches_on_background  fg_max_auroc_all  fg_max_auroc_defect_vs_clean_view_within_defective  fg_max_auroc_cleanview_defective_vs_normal_specimen
+         knn_seed0                        0.661             0.841                                               0.819                                                0.583
+    nosource_seed0                        0.804             0.642                                               0.480                                                0.717
+unrestricted_seed0                        0.886             0.696                                               0.496                                                0.760
+   prototype_seed0                        0.842             0.595                                               0.489                                                0.644
+unrestricted_seed1                        0.885             0.694                                               0.485                                                0.763
+   prototype_seed1                        0.819             0.588                                               0.489                                                0.631
+unrestricted_seed2                        0.894             0.689                                               0.482                                                0.763
+   prototype_seed2                        0.794             0.566                                               0.470                                                0.627
+[run] 20261113T125740Z_explore-sensitivity_4aded7 completed in 264.2s

@@ -1,0 +1,7 @@
+{
+ "n_evals": 250300,
+ "mode": "prototype",
+ "train_seed": 1,
+ "score_min": 0.4875948131084442,
+ "score_max": 0.9669662714004517
+}

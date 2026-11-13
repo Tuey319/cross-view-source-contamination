@@ -1,0 +1,27 @@
+{
+ "run_id": "20261113T103111Z_eval-score_44cb82",
+ "name": "eval-score",
+ "command": "src/eval_swap.py score --model runs/20261113T101057Z_train-prototype_f18f7f",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T10:31:11.270975+00:00",
+ "git_commit": "a274d8fd0c714391ba187aa8b0dba34ff902b219",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "47bc70253bfc32fedcd96983b4a41376b42c74672d725e605f82099034f0b3eb",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "stage": "score",
+  "feat": "Tube_dinov2_448",
+  "model": "runs/20261113T101057Z_train-prototype_f18f7f",
+  "seed": 0,
+  "batch": 64,
+  "limit": 0
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}

@@ -1,0 +1,36 @@
+{
+ "train": [
+  "Tube/Good/000",
+  "Tube/Good/003",
+  "Tube/Good/009",
+  "Tube/Good/011",
+  "Tube/Good/012",
+  "Tube/Good/016",
+  "Tube/Good/018",
+  "Tube/Good/019",
+  "Tube/Good/022",
+  "Tube/Good/023",
+  "Tube/Good/024",
+  "Tube/Good/025",
+  "Tube/Good/026",
+  "Tube/Good/028",
+  "Tube/Good/029",
+  "Tube/Good/030",
+  "Tube/Good/031",
+  "Tube/Good/035",
+  "Tube/Good/038",
+  "Tube/Good/039",
+  "Tube/Good/041",
+  "Tube/Good/043",
+  "Tube/Good/045",
+  "Tube/Good/048"
+ ],
+ "val": [
+  "Tube/Good/004",
+  "Tube/Good/010",
+  "Tube/Good/020",
+  "Tube/Good/021",
+  "Tube/Good/033",
+  "Tube/Good/042"
+ ]
+}
