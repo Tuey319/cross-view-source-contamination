@@ -43,3 +43,15 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - Encoder for the pilot: DINOv2 ViT-B/14 (already in the local Hugging Face cache). I-JEPA ViT-H/14 (`facebook/ijepa_vith14_1k`, CC BY-NC 4.0, 2.5 GB) is deferred until the DINOv2 pilot runs end to end.
 - Single-view baseline for the pilot: PatchCore-style nearest-neighbour memory bank on the same frozen encoder features. This is **not** the reference PatchCore (WideResNet-50 backbone, coreset subsampling) and will be named "kNN memory bank (PatchCore-style)". Reference PatchCore and EfficientAD via `anomalib` are not run in the pilot (requires an isolated environment; recorded as open work).
 - All pilot results are labelled PILOT. No performance claims.
+
+### D007 — Killed parallel training runs (failed attempt, kept in ledger)
+- Runs `20261113T062635Z_train-{nosource,prototype,unrestricted}_*` were launched in parallel. Three processes filled the 8 GB VRAM (7.4 GB used) and competed for random reads of the 18.9 GB token file; after 10 minutes the best had finished 3 of 40 epochs.
+- **Decision:** killed all three (status `killed` in `runs/ledger.jsonl`, directories kept). Training tokens for the 30 normal training specimens are now loaded into RAM (5.6 GB) and models train one at a time. Measured: about 20 s per epoch alone.
+- Two earlier `train-unrestricted` runs (`…c7b188`, `…fbc0cf`) are 30- and 60-step smoke tests (`--max_steps`), not results.
+
+### D008 — Single-view baseline result recorded before predictors finished
+- `eval-knn_628aa0`: kNN memory bank, image AUROC 0.848 (95% specimen-bootstrap CI 0.800 to 0.891) on Tube test, all 8,400 images. Pilot sanity check only; it is in the range the M2AD leaderboard reports for Tube (78 to 97 image AUROC across five methods at their settings), which is not a like-for-like comparison.
+- Mask audit from `eval-prep_ea0ac1`: 505 defect masks, none empty, median defect area 0.085% of the frame (about one 14 px patch at 448 px). Small-defect visibility through the encoder is a live risk, as the proposal anticipated.
+
+### D009 — Timestamps
+- Run IDs use the UTC clock (`…T06xxZ`). The workstation's local clock reports +09:00. Both are recorded; no correction applied.

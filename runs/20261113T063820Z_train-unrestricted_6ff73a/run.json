@@ -1,0 +1,33 @@
+{
+ "run_id": "20261113T063820Z_train-unrestricted_6ff73a",
+ "name": "train-unrestricted",
+ "command": "src/train_predictor.py --mode unrestricted --seed 0",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T06:38:20.243893+00:00",
+ "git_commit": "f915405d406d50cc0b9ef348c8c42209647e61fb",
+ "git_dirty": false,
+ "git_dirty_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "mode": "unrestricted",
+  "feat": "Tube_dinov2_448",
+  "seed": 0,
+  "epochs": 40,
+  "batch": 24,
+  "lr": 0.0003,
+  "k": 2048,
+  "tau": 0.1,
+  "topk": 0,
+  "src_drop": 0.1,
+  "max_steps": 0,
+  "resume": null
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}

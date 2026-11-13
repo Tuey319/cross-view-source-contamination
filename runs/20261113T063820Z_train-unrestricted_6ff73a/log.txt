@@ -1,0 +1,7 @@
+[run] 20261113T063820Z_train-unrestricted_6ff73a
+train specimens 24, val specimens 6
+{"epoch": 0, "train_loss": 0.6807422036925952, "val_loss": 0.5004091958204905}
+{"epoch": 1, "train_loss": 0.4966503481070201, "val_loss": 0.49532264371713003}
+{"epoch": 2, "train_loss": 0.4910045459866524, "val_loss": 0.4907360235850016}
+{"epoch": 3, "train_loss": 0.4872358540693919, "val_loss": 0.48603060444196067}
+{"epoch": 4, "train_loss": 0.37230836898088454, "val_loss": 0.27009643614292145}
