@@ -100,6 +100,10 @@ def build_pairs(sc, mk):
                         if st[s, v, d, i] == 1:
                             add("E3_xspec", s, v, i, d, sc.xspec[s, v, i, d], O[s, v, i, d, i], O[G, v, i, d, i] - sc.xspec[G, v, i, d],
                                 mk.xspec[s, v, i, d], M[s, v, i, d, i])
+                    for d in (0, 1):  # E3 reference: own CLEAN neighbour vs other normal specimens, in a defective specimen
+                        if st[s, v, d, i] == 0:
+                            add("E3ref_cleanown", s, v, i, d, sc.xspec[s, v, i, d], O[s, v, i, d, i], O[G, v, i, d, i] - sc.xspec[G, v, i, d],
+                                mk.xspec[s, v, i, d], M[s, v, i, d, i])
                 for d in (0, 1):  # E4 synthetic exact swap on a clean real source
                     if st[s, v, d, i] == 0 and not np.isnan(sc.synth[s, v, i, d]):
                         add("E4_synth", s, v, i, d, O[s, v, i, d, i], sc.synth[s, v, i, d], nanc, M[s, v, i, d, i], mk.synth[s, v, i, d])
@@ -191,7 +195,7 @@ def figures(summ, spec_means, noise, aur, out):
         ax.axvline(0, color="#c3c2b7", lw=1)
         ax.set_yticks(range(len(sub))); ax.set_yticklabels([NAME[m] for m in sub.model] if e == "E1_view" else [])
         ax.set_ylim(-0.7, max(len(sub), 1) - 0.4)
-        ax.set_title(f"{title[e]}\ntarget {'shows defect' if t == 'def' else 'shows no defect'} (n={int(sub.n_spec.iloc[0]) if len(sub) else 0} specimens)", fontsize=9, color="#0b0b0b", loc="left")
+        ax.set_title(f"{title[e]}\ntarget {'defective' if t == 'def' else 'normal'}, n={int(sub.n_spec.iloc[0]) if len(sub) else 0} specimens", fontsize=9, color="#0b0b0b", loc="left")
         ax.grid(axis="x", color="#e1e0d9", lw=0.5)
     fig.supxlabel("Change in target anomaly score, defective minus clean source (control-adjusted for E1 to E3)\n"
                   "dot = specimen mean, large dot + bar = mean with 95% specimen-bootstrap interval, grey tick line = ± clean illumination-swap noise proxy", fontsize=8, color="#52514e")

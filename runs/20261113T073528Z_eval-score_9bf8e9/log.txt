@@ -1,0 +1,8 @@
+[run] 20261113T073528Z_eval-score_9bf8e9
+model unrestricted seed 0; evaluations 3000
+none 97 done
+own 1937 done
+synth 193 done
+unrel 194 done
+xspec 579 done
+[run] 20261113T073528Z_eval-score_9bf8e9 completed in 25.4s

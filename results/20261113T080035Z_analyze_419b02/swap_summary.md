@@ -1,0 +1,20 @@
+| model | seed | exp | tgt | measure | n_spec | n_pairs | delta_raw | ctrl_mean | ctrl_spec_sd | effect | ci_lo | ci_hi | wilcoxon_p | frac_spec_negative | ratio_median | a_clean_mean | a_clean_min | inmask_delta_raw |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| unrestricted | 0 | E1_view | def | DSS=-ratio | 27 | 329 | 0.0062 | 0.0001 | 0.0027 | 0.0020 | -0.0105 | 0.0138 | 0.6109 | 0.4815 | 0.0014 | 0.6822 | 0.5084 | -0.0041 |
+| unrestricted | 0 | E1_view | normal | FAS=ratio | 23 | 275 | -0.0101 | -0.0000 | 0.0030 | -0.0156 | -0.0311 | -0.0026 | 0.0918 | 0.6087 | -0.0024 | 0.6785 | 0.4710 | nan |
+| unrestricted | 0 | E2_illum | def | DSS=-ratio | 36 | 1380 | 0.0011 | 0.0001 | 0.0009 | 0.0003 | -0.0030 | 0.0044 | 0.6694 | 0.6389 | 0.0002 | 0.6665 | 0.4622 | 0.0013 |
+| unrestricted | 0 | E2_illum | normal | FAS=ratio | 22 | 300 | -0.0011 | 0.0002 | 0.0016 | -0.0017 | -0.0047 | 0.0012 | 0.2615 | 0.5909 | -0.0003 | 0.6744 | 0.4713 | nan |
+| unrestricted | 0 | E3_xspec | def | DSS=-ratio | 50 | 7704 | -0.1244 | -0.2068 | 0.0274 | 0.0815 | 0.0629 | 0.1000 | 0.0000 | 0.0000 | -0.1611 | 0.7947 | 0.4654 | -0.0602 |
+| unrestricted | 0 | E3_xspec | normal | FAS=ratio | 27 | 341 | -0.1321 | -0.2074 | 0.0294 | 0.0813 | 0.0542 | 0.1087 | 0.0000 | 0.0370 | -0.1594 | 0.8027 | 0.5238 | nan |
+| unrestricted | 0 | E4_synth | def | DSS=-ratio | 27 | 341 | 0.0020 | nan | nan | 0.0013 | -0.0004 | 0.0029 | 0.1111 | 0.2963 | 0.0010 | 0.6838 | 0.5084 | 0.0013 |
+| unrestricted | 0 | E4_synth | normal | FAS=ratio | 20 | 4800 | 0.0016 | nan | nan | 0.0016 | 0.0008 | 0.0025 | 0.0003 | 0.0500 | 0.0005 | 0.5291 | 0.3882 | nan |
+| unrestricted | 0 | E4_synth | normal_in_defective_specimen | FAS=ratio | 26 | 1300 | 0.0012 | nan | nan | 0.0014 | 0.0002 | 0.0024 | 0.0013 | 0.2308 | 0.0005 | 0.7124 | 0.4710 | nan |
+| unrestricted | avg | E1_view | def | DSS=-ratio | 27 | 329 | 0.0062 | 0.0001 | 0.0027 | 0.0020 | -0.0104 | 0.0147 | 0.6109 | 0.4815 | 0.0014 | 0.6822 | 0.5084 | -0.0041 |
+| unrestricted | avg | E1_view | normal | FAS=ratio | 23 | 275 | -0.0101 | -0.0000 | 0.0030 | -0.0156 | -0.0301 | -0.0019 | 0.0918 | 0.6087 | -0.0024 | 0.6785 | 0.4710 | nan |
+| unrestricted | avg | E2_illum | def | DSS=-ratio | 36 | 1380 | 0.0011 | 0.0001 | 0.0009 | 0.0003 | -0.0031 | 0.0039 | 0.6694 | 0.6389 | 0.0002 | 0.6665 | 0.4622 | 0.0013 |
+| unrestricted | avg | E2_illum | normal | FAS=ratio | 22 | 300 | -0.0011 | 0.0002 | 0.0016 | -0.0017 | -0.0048 | 0.0012 | 0.2615 | 0.5909 | -0.0003 | 0.6744 | 0.4713 | nan |
+| unrestricted | avg | E3_xspec | def | DSS=-ratio | 50 | 7704 | -0.1244 | -0.2068 | 0.0274 | 0.0815 | 0.0625 | 0.1000 | 0.0000 | 0.0000 | -0.1611 | 0.7947 | 0.4654 | -0.0602 |
+| unrestricted | avg | E3_xspec | normal | FAS=ratio | 27 | 341 | -0.1321 | -0.2074 | 0.0294 | 0.0813 | 0.0533 | 0.1071 | 0.0000 | 0.0370 | -0.1594 | 0.8027 | 0.5238 | nan |
+| unrestricted | avg | E4_synth | def | DSS=-ratio | 27 | 341 | 0.0020 | nan | nan | 0.0013 | -0.0004 | 0.0028 | 0.1111 | 0.2963 | 0.0010 | 0.6838 | 0.5084 | 0.0013 |
+| unrestricted | avg | E4_synth | normal | FAS=ratio | 20 | 4800 | 0.0016 | nan | nan | 0.0016 | 0.0008 | 0.0025 | 0.0003 | 0.0500 | 0.0005 | 0.5291 | 0.3882 | nan |
+| unrestricted | avg | E4_synth | normal_in_defective_specimen | FAS=ratio | 26 | 1300 | 0.0012 | nan | nan | 0.0014 | 0.0002 | 0.0024 | 0.0013 | 0.2308 | 0.0005 | 0.7124 | 0.4710 | nan |

@@ -129,8 +129,11 @@ def aggregate(s, mp):
 
 class Store:
     """Token access for all source kinds + per-image patch masks."""
-    def __init__(self, fdir, rows):
-        self.mm = np.load(fdir / "tokens.f16", mmap_mode="r")
+    def __init__(self, fdir, rows, ram=True):
+        mm = np.load(fdir / "tokens.f16", mmap_mode="r")
+        self.off = sum(r["split"] == "train" for r in rows)  # test rows follow train rows; keep them in RAM (12.9 GB)
+        self.mm = np.array(mm[self.off:]) if ram else mm
+        if not ram: self.off = 0
         self.synth = np.load(fdir / "synth.f16", mmap_mode="r")
         self.synth_row = {int(i): k for k, i in enumerate(np.load(fdir / "synth_index.npz")["idx"])}
         self.unrel = torch.from_numpy(np.load(fdir / "unrel.npy")).cuda().float()
@@ -142,6 +145,7 @@ class Store:
 
     def tokens(self, arr, idx):
         u, inv = np.unique(idx, return_inverse=True)
+        if arr is self.mm: u = u - self.off
         return F.normalize(torch.from_numpy(arr[u]).cuda().float(), dim=-1)[torch.from_numpy(inv).cuda()]
 
     def patch_mask(self, tgt):
@@ -204,7 +208,7 @@ def knn(cfg, run):
     fdir = FEAT / cfg["feat"]
     meta = json.loads((fdir / "meta.json").read_text())
     rows = load_manifest(meta["category"])
-    st = Store(fdir, rows)
+    st = Store(fdir, rows, ram=False)  # also reads training rows
     tr = sorted({r["specimen"] for r in rows if r["split"] == "train"} - val_specimens(rows, seed=0))
     rng = np.random.default_rng(cfg["seed"])
     bank = []

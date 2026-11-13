@@ -55,3 +55,8 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 
 ### D009 — Timestamps
 - Run IDs use the UTC clock (`…T06xxZ`). The workstation's local clock reports +09:00. Both are recorded; no correction applied.
+
+### D010 — Prototype predictor collapsed at temperature 0.1 (failed run, kept)
+- Run `20261113T065946Z_train-prototype_154449` (protocol setting: softmax temperature 0.1 over 2,048 prototypes): training loss froze at 0.6257 from epoch 4 and validation loss at 0.6290, worse than the no-source predictor (0.147). The sharpened softmax saturated to a fixed selection and gradients vanished. Run is recorded as completed-but-degenerate; it is **not** scored.
+- **Deviation from PROTOCOL.md section 3:** temperature changed to 1.0 (plain softmax; the network can still learn sharp weights through its logits). The change was made from training/validation loss on normal specimens only, before any test-set score of any cross-view model had been looked at.
+- Reference losses (validation, cosine distance, normal specimens): unrestricted 0.113 (`…6ff73a`), no-source 0.147 (`…7cd002`).

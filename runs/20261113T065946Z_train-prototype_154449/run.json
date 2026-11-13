@@ -1,0 +1,33 @@
+{
+ "run_id": "20261113T065946Z_train-prototype_154449",
+ "name": "train-prototype",
+ "command": "src/train_predictor.py --mode prototype --seed 0",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T06:59:46.570976+00:00",
+ "git_commit": "f0d17a93905e80eeb2e3b042d9e0d3e3ff706d24",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "5be6053a0670004cb954ab6bb012abec37dee522414c9ca4328611f70c1bbeaa",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "mode": "prototype",
+  "feat": "Tube_dinov2_448",
+  "seed": 0,
+  "epochs": 40,
+  "batch": 24,
+  "lr": 0.0003,
+  "k": 2048,
+  "tau": 0.1,
+  "topk": 0,
+  "src_drop": 0.1,
+  "max_steps": 0,
+  "resume": null
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}

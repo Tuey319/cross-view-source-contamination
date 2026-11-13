@@ -1,0 +1,4 @@
+[run] 20261113T073423Z_eval-score_939eb9
+model nosource seed 0; evaluations 8400
+none 8400 done
+[run] 20261113T073423Z_eval-score_939eb9 completed in 58.9s

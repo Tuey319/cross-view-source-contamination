@@ -1,0 +1,27 @@
+{
+ "run_id": "20261113T080035Z_analyze_419b02",
+ "name": "analyze",
+ "command": "src/analyze.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T08:00:35.163850+00:00",
+ "git_commit": "f0d17a93905e80eeb2e3b042d9e0d3e3ff706d24",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "a6e65ab058386e204e7b561d14b22098c23431b3edcbfe2c6101ded275f070fb",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "feat": "Tube_dinov2_448",
+  "runs": [
+   "runs/20261113T063828Z_eval-knn_628aa0",
+   "runs/20261113T073423Z_eval-score_939eb9",
+   "runs/20261113T073605Z_eval-score_d33796"
+  ]
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}
