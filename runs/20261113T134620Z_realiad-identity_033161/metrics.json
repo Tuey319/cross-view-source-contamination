@@ -1,0 +1,18 @@
+{
+ "clean view in NG session -> OK session": {
+  "queries": 1226,
+  "gallery": 493,
+  "top1": 0.00734094616639478,
+  "top5": 0.017128874388254486,
+  "median_rank": 337.0,
+  "chance_top1": 0.002028397565922921
+ },
+ "defect view in NG session -> OK session": {
+  "queries": 1259,
+  "gallery": 493,
+  "top1": 0.003177124702144559,
+  "top5": 0.014297061159650517,
+  "median_rank": 364.0,
+  "chance_top1": 0.002028397565922921
+ }
+}

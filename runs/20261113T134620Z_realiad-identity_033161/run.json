@@ -1,0 +1,22 @@
+{
+ "run_id": "20261113T134620Z_realiad-identity_033161",
+ "name": "realiad-identity",
+ "command": "src/realiad_identity_check.py --category audiojack",
+ "cwd": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)",
+ "start_utc": "2026-11-13T13:46:20.200861+00:00",
+ "git_commit": "112fff91102bb513106f2058f3f7fbaf6b388565",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "db9e8a95a747febf490c654dcb007e8a1eb0a38d2e67f4defff001e67cf1d7c2",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "config": {
+  "category": "audiojack"
+ },
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1"
+}

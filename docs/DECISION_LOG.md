@@ -89,3 +89,10 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - Restricting to object patches does **not** restore defect sensitivity for the predictors: defect views vs defect-free views within defective specimens, AUROC 0.47 to 0.50 (kNN 0.82).
 - With object-only scores the normal-vs-defective specimen shift shrinks for kNN (0.77 to 0.58), which suggests part of that shift lives in the background (capture-session differences between the Good and NG sets). Not yet confirmed by looking at images.
 - **Consequence:** the pilot's null swap results cannot be read as "no contamination". The cross-view predictors, as built, are not valid instruments for these defects. The protocol's image score is kept for the registered analysis; a foreground or in-mask score should be the primary quantity in the next protocol version.
+
+### D017 — Real-IAD access granted and audited
+- After the account accepted the terms, `realiad_jsons.zip` (3.2 MB) and `realiad_256/audiojack.zip` (91 MB) were downloaded (checksums in `DATA_AUDIT.md`). The blocker in D014 is closed.
+- Finding: numeric specimen ids recur across the OK folder (train split) and the NG defect folders (test split), captured in successive sessions. This looked like clean-then-defective pairing of the same part.
+- Checked before relying on it: the paper does not define the id; an instance-retrieval test (`realiad-identity_033161`) puts the same-id clean image at top-1 in 0.7% of 1,226 queries (chance 0.2%), median rank 337 of 493.
+- **Decision:** ids are treated as not establishing physical identity; no same-id clean/defective swap is run. Any Real-IAD split must be id-disjoint across train and test as a precaution. The question should be sent to the dataset authors by the thesis author.
+- Real-IAD experiments (E1-style view swap) are feasible and not yet run.

@@ -2,20 +2,52 @@
 
 Audit date 2026-11-13. Everything below was read from the named source on that date; anything not inspected is marked **not inspected**.
 
-## 1. Real-IAD — BLOCKED
+## 1. Real-IAD — metadata audited for all 30 categories; images inspected for one (audiojack, 256 px)
+
+Access was granted on 2026-11-13 after the account accepted the dataset terms.
 
 | Item | Finding | Source |
 |---|---|---|
-| Host | Hugging Face `Real-IAD/Real-IAD`, revision `6713deac…`, last modified 2025-10-24 | Hugging Face API |
-| License | CC BY-NC-SA 4.0 | Hugging Face API (`cardData.license`) |
-| Access | `gated: auto` (must be logged in and accept terms) | Hugging Face API |
-| Size | 125 files, 622 GB total. `realiad_raw/<category>.zip` 5.9 to 39.9 GB each; `realiad_1024/<category>.zip` about 1.8 to 3.5 GB each | Hugging Face API file list |
-| Views | 5 cameras per specimen (C1 top, C2 to C5 oblique) | third-party docs (anomalib), **not verified on the data** |
-| Specimen / view pairing, per-view labels, lighting metadata | **not inspected** | — |
-| Same specimen captured clean and defective | **not inspected**. By design each physical part is either OK or NG, so pre/post-defect pairs are not expected, but this was not checked on the data. | — |
+| Host | Hugging Face `Real-IAD/Real-IAD`, revision `6713deac4c5fb286c2139b2d674258a25af5ddde`, last modified 2025-10-24 | Hugging Face API |
+| License | CC BY-NC-SA 4.0; copyright Rongcheer Industrial Technology (Suzhou); research use only | `ReadMe.txt`, dataset card |
+| Access | gated, auto-approved | dataset card |
+| Size | 622 GB total. Per category: `realiad_256` 91 to 240 MB, `realiad_512` 290 to 906 MB, `realiad_1024` 1.0 to 3.5 GB, `realiad_raw` 5.9 to 39.9 GB | Hugging Face API |
+| Downloaded | `realiad_jsons.zip` sha256 `7299bfee9d8c90e4caf72f49dd1340ce425cdcd2a5f32c70339ddc2123a2c27f`; `realiad_256/audiojack.zip` 91,488,387 bytes sha256 `de5fcc152fa175495620f2f4a40baca9126660a01312515f74536cc7ace2ebe1` | local |
+| Metadata variants | `realiad_jsons/` (standard), `realiad_jsons_sv/` (single view), `realiad_jsons_fuiad_{0.0,0.1,0.2,0.4}/` (noisy training sets); 30 categories each. Only the standard set was audited. | zip listing |
 
-**Blocker:** no Hugging Face token on this machine (`LocalTokenNotFoundError`). Nothing was downloaded.
-**To continue:** accept the terms at `https://huggingface.co/datasets/Real-IAD/Real-IAD` with a Hugging Face account, run `hf auth login`, then download one `realiad_1024/<category>.zip` (2 to 3.5 GB) and its JSON metadata and repeat the audit in section 2 on it.
+### 1.1 Structure (standard metadata, all 30 categories)
+
+- Path pattern: `<OK | NG/<defect code>>/S<id>/<category>_<id>_<OK | NG_<code>>_C<1-5>_<timestamp>.jpg`. Fields: `category`, `anomaly_class`, `image_path`, `mask_path`. All 151,050 paths parse.
+- A **capture set** = one (folder, id) = 5 simultaneous images (cameras C1 to C5, one shared timestamp). No lighting or illumination field exists.
+- Labels are per view: inside an NG capture set, views that do not show the defect have `anomaly_class = OK` and no mask. Mask presence matches the label in every row (0 mismatches).
+- Totals: 151,050 images; 51,329 anomalous views and 26,881 defect-free views inside NG capture sets.
+- Split: train = OK only (about 167 to 252 ids per category); test = OK ids (same count) plus all NG capture sets. No (folder, id) is in both splits.
+- Visibility: in most NG capture sets some of the 5 views show the defect and some do not, so target-only, both-views, source-only and hidden cases can all be built from physical data, with far more specimens than M2AD (roughly 130 to 380 NG ids per category).
+
+### 1.2 The specimen-ID question (unresolved, and it matters)
+
+- **Observation:** the same numeric id appears in several folders. Typical audiojack id: one OK capture set (2023-10-21, in the *training* split), then one capture set in each defect folder two days later (`NG/HS`, `NG/QS`, `NG/ZW`, `NG/BX`, in time order, all in the *test* split). In audiojack 122 of 504 ids follow this exact pattern; about 109 to 169 ids per category appear in both OK and NG folders.
+- **If an id is one physical part**, Real-IAD would contain clean-then-defective captures of the same specimen (what the proposal needs), and the official split would place the same physical part in train (clean) and test (defective).
+- **Evidence checked:**
+  1. Paper (arXiv:2403.12580, section 3.1, read): says defects were created manually and "these normal and anomaly objects are sent to the prototype machine". It does **not** say whether a part was imaged before and after its defect, nor what the id denotes.
+  2. Evaluation tool pattern in the dataset card treats `<category>_<id>_<class>` as the sample key, i.e. id plus defect class. Not decisive.
+  3. Images (audiojack ids 0004 and 0007, all five sessions viewed): same part type and similar placement; a stain visible in the `ZW` session is not visible in the later `BX` session, so defects are either not cumulative or the parts differ.
+  4. Instance-retrieval test (`src/realiad_identity_check.py`, run `20261113T134620Z_realiad-identity_033161`): querying each defect-free view from an NG session against the same camera's OK-session images of all 493 ids, the same-id image is top-1 in 0.7% of 1,226 queries (chance 0.2%), top-5 in 1.7%, median rank 337 of 493. **No evidence that a shared id is the same physical part.**
+- **Limits of that test:** 256 px images of mass-produced parts, placement differs between sessions, and there is no positive control with known identity, so the test could miss true identity. The result is "not supported", not "refuted".
+- **Decision:** treat ids as **not** establishing physical identity. Do not use OK-vs-NG same-id pairs as a clean/defective swap. Because identity cannot be excluded either, any Real-IAD split used in this thesis should be disjoint by numeric id across train and test. The question should be put to the authors (realiad4ad@outlook.com).
+
+### 1.3 What Real-IAD supports for source-swap tests
+
+| Requirement | Supported? | Evidence |
+|---|---|---|
+| Multiple simultaneous views per specimen | Yes | 5 cameras, shared timestamp |
+| Per-view defect visibility labels and masks | Yes | per-row `anomaly_class`, masks |
+| Visibility cases from physical data | Yes | 26,881 defect-free views inside NG capture sets |
+| View-swap quasi-experiment (as E1 on M2AD) | Yes | within a capture set |
+| Same specimen captured clean and then defective | **Not established** | section 1.2 |
+| Repeated capture of the same state (re-capture noise floor) | **Not established** | same question; even if ids were identity, the NG sessions image the part in a different defect state |
+| Lighting metadata / illumination variation | No | no field; single ring light per paper |
+| Pose stability between sessions | No | placement visibly shifts between sessions |
 
 ## 2. M2AD — audited (metadata for all 10 categories; images for Tube only)
 

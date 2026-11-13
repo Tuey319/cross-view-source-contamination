@@ -4,7 +4,7 @@ Last updated 2026-11-13. Everything here is a **PILOT**: one M2AD category (Tube
 
 ## 1. Bottom line
 
-1. **The exact experiment in the proposal cannot be run on M2AD**, and Real-IAD could not be inspected. M2AD has no specimen captured both clean and defective and no repeated captures. What was run instead: three quasi-experimental physical swaps and one synthetic exact swap (definitions in `PROTOCOL.md` section 4).
+1. **The exact experiment in the proposal cannot be run on M2AD, and Real-IAD does not clearly support it either** (audited after access was granted: specimen ids are shared between clean and defective captures, but there is no evidence they are the same physical part). M2AD has no specimen captured both clean and defective and no repeated captures. What was run instead: three quasi-experimental physical swaps and one synthetic exact swap (definitions in `PROTOCOL.md` section 4).
 2. **No source-contamination effect was detected in the physical swaps.** For both cross-view predictors, replacing a clean source with a defective one changed the fixed target's score by amounts whose 95% specimen-level intervals include zero, in the within-specimen designs E1 and E2.
 3. **That null result is weak evidence, not evidence of robustness.** A post-hoc check shows the cross-view predictors' image scores do not respond to the target's own defect in this setup (section 4). There was little defect signal to suppress, so a suppression test on these models has low validity.
 4. **The synthetic swap shows a small, consistent false-alarm shift** (about +0.002 on scores near 0.5 to 0.7), with intervals excluding zero, but it is about one quarter of the clean illumination-swap noise proxy (0.006 to 0.007). By the protocol's rule it is not a substantive effect.
@@ -122,7 +122,7 @@ The shift is the same whether the own source is defective or clean. It reflects 
 
 | Item | State | What is needed |
 |---|---|---|
-| Real-IAD audit and experiments | **Blocked**: token now works, but the account has not accepted the dataset terms (every file returns "not in the authorized list") | open the dataset page while logged in and click the access button (auto-approved); then `realiad_jsons.zip` (3.2 MB) and a `realiad_256` or `realiad_512` category (0.1 to 0.9 GB) can be audited |
+| Real-IAD | **Audited** (metadata for 30 categories, images for audiojack at 256 px); no experiments yet. Supports per-view visibility cases and view swaps with many more specimens than M2AD. Specimen ids are shared between clean and defective folders, but a retrieval test found no evidence they denote the same physical part (`DATA_AUDIT.md` 1.2) | ask the authors what the id denotes; run the E1-style view swap on one or two categories with an id-disjoint split |
 | True clean-to-defective swap of the same specimen | **Not available** in M2AD | controlled capture dataset |
 | True re-capture noise floor | **Not available** in M2AD | repeated captures in the controlled dataset |
 | I-JEPA encoder | Not run | 2.5 GB model download (CC BY-NC 4.0), about 30 GB feature cache at 448 px or 8 GB at 224 px |
