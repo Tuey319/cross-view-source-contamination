@@ -1,0 +1,3 @@
+[run] 20261114T152543Z_eval-knn_0bba44
+memory bank (293760, 768)
+[run] 20261114T152543Z_eval-knn_0bba44 completed in 167.3s

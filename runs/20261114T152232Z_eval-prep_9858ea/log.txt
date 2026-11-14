@@ -1,0 +1,10 @@
+[run] 20261114T152232Z_eval-prep_9858ea
+masks 505; empty 0; median area fraction 0.00235
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|##########| 223/223 [00:00<00:00, 7687.75it/s]
+unrelated sources: ['bottle', 'cable', 'capsule', 'carpet', 'grid', 'hazelnut', 'leather', 'metal_nut']
+synth 640 / 3350
+synth 1280 / 3350
+synth 1920 / 3350
+synth 2560 / 3350
+synth 3200 / 3350
+[run] 20261114T152232Z_eval-prep_9858ea completed in 188.3s

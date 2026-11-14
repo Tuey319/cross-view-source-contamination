@@ -1,0 +1,47 @@
+diff --git a/runs/20261113T140544Z_extract_286fb1/log.txt b/runs/20261113T140544Z_extract_286fb1/log.txt
+index 8d7527b..af14ba6 100644
+--- a/runs/20261113T140544Z_extract_286fb1/log.txt
++++ b/runs/20261113T140544Z_extract_286fb1/log.txt
+@@ -1 +1,20 @@
+-[run] 20261113T140544Z_extract_286fb1
++[run] 20261113T140544Z_extract_286fb1
++crop side px: median 612, min 414, max 906
++
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]
+Loading weights:  26%|##6       | 59/223 [00:00<00:00, 545.39it/s]
+Loading weights:  51%|#####1    | 114/223 [00:00<00:00, 416.40it/s]
+Loading weights:  89%|########8 | 198/223 [00:00<00:00, 556.74it/s]
+Loading weights: 100%|##########| 223/223 [00:00<00:00, 569.89it/s]
++zip sha256 2cee61f6f72e24c9968995a657a76f0c2de525f854a7a48fb089c517513a1c9b
++32/12000
++832/12000
++1632/12000
++2432/12000
++3232/12000
++4032/12000
++4832/12000
++5632/12000
++6432/12000
++7232/12000
++8032/12000
++8832/12000
++9632/12000
++10432/12000
++11232/12000
++[run] 20261113T140544Z_extract_286fb1 completed in 565.8s
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index f77b31d..95dc488 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -62,3 +62,6 @@
+ {"run_id": "20261113T140544Z_extract_286fb1", "utc": "2026-11-13T14:06:07.288146+00:00", "name": "extract", "command": "src/extract_features.py --category Tube --encoder dinov2 --res 448 --crop", "git_commit": "e6318c4718cb4fdc0d6ce9c09bbea0badc3f86fd", "git_dirty": true, "status": "started"}
+ {"run_id": "20261113T140737Z_validity-gate_213572", "utc": "2026-11-13T14:07:47.987714+00:00", "name": "validity-gate", "command": "src/validity_gate.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99", "git_commit": "e6318c4718cb4fdc0d6ce9c09bbea0badc3f86fd", "git_dirty": true, "status": "started"}
+ {"run_id": "20261113T140737Z_validity-gate_213572", "utc": "2026-11-13T14:07:53.420154+00:00", "name": "validity-gate", "command": "src/validity_gate.py --runs runs/20261113T063828Z_eval-knn_628aa0 runs/20261113T073423Z_eval-score_939eb9 runs/20261113T073605Z_eval-score_d33796 runs/20261113T080851Z_eval-score_23ab99", "git_commit": "e6318c4718cb4fdc0d6ce9c09bbea0badc3f86fd", "git_dirty": true, "status": "completed", "seconds": 15.8, "peak_gpu_mb": 0, "error": null}
++{"run_id": "20261113T140544Z_extract_286fb1", "utc": "2026-11-13T14:15:09.970373+00:00", "name": "extract", "command": "src/extract_features.py --category Tube --encoder dinov2 --res 448 --crop", "git_commit": "e6318c4718cb4fdc0d6ce9c09bbea0badc3f86fd", "git_dirty": true, "status": "completed", "seconds": 565.8, "peak_gpu_mb": 890, "error": null}
++{"run_id": "20261114T152232Z_eval-prep_9858ea", "utc": "2026-11-14T15:22:36.661377+00:00", "name": "eval-prep", "command": "src/eval_swap.py prep --feat Tube_dinov2_448crop", "git_commit": "2e5f0f124593675ccacdef0ca198ccde2a294b47", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T152232Z_eval-prep_9858ea", "utc": "2026-11-14T15:25:40.636920+00:00", "name": "eval-prep", "command": "src/eval_swap.py prep --feat Tube_dinov2_448crop", "git_commit": "2e5f0f124593675ccacdef0ca198ccde2a294b47", "git_dirty": true, "status": "completed", "seconds": 188.3, "peak_gpu_mb": 938, "error": null}
+ M runs/20261113T140544Z_extract_286fb1/log.txt
+ M runs/ledger.jsonl
+?? runs/20261113T140544Z_extract_286fb1/end.json
+?? runs/20261113T140544Z_extract_286fb1/metrics.json
+?? runs/20261114T152232Z_eval-prep_9858ea/
