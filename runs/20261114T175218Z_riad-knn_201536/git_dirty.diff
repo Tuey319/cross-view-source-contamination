@@ -1,0 +1,16 @@
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index a1d3232..a95a84e 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -94,3 +94,7 @@
+ {"run_id": "20261114T172915Z_realiad-identity_ff68c5", "utc": "2026-11-14T17:30:02.945731+00:00", "name": "realiad-identity", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 46.9, "peak_gpu_mb": 969, "error": null}
+ {"run_id": "20261114T173134Z_analyze_0c7cbf", "utc": "2026-11-14T17:31:37.674188+00:00", "name": "analyze", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "started"}
+ {"run_id": "20261114T173134Z_analyze_0c7cbf", "utc": "2026-11-14T17:32:28.017737+00:00", "name": "analyze", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 50.3, "peak_gpu_mb": 0, "error": null}
++{"run_id": "20261114T174906Z_riad-extract_d34431", "utc": "2026-11-14T17:49:09.773303+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "a546483a1626c5cdf4c830ae309cc0327bc2a8d8", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T174906Z_riad-extract_d34431", "utc": "2026-11-14T17:50:46.635324+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "a546483a1626c5cdf4c830ae309cc0327bc2a8d8", "git_dirty": true, "status": "completed", "seconds": 96.9, "peak_gpu_mb": 890, "error": null}
++{"run_id": "20261114T175048Z_riad-prep_606433", "utc": "2026-11-14T17:50:50.218592+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "a546483a1626c5cdf4c830ae309cc0327bc2a8d8", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T175048Z_riad-prep_606433", "utc": "2026-11-14T17:52:17.168824+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "a546483a1626c5cdf4c830ae309cc0327bc2a8d8", "git_dirty": true, "status": "completed", "seconds": 87.0, "peak_gpu_mb": 892, "error": null}
+ M runs/ledger.jsonl
+?? runs/20261114T174906Z_riad-extract_d34431/
+?? runs/20261114T175048Z_riad-prep_606433/
+?? runs/_riad_exec.log
