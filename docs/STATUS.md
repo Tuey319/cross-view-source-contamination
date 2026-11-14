@@ -1,6 +1,31 @@
 # Status report
 
-Last updated 2026-11-13. Everything here is a **PILOT**: one M2AD category (Tube), one encoder (DINOv2 ViT-B/14 at 448 px), 24 normal training specimens, training seeds 0 to 2 for the two cross-view predictors, seed 0 for the others. No performance claim should be made from it.
+Last updated 2026-11-15. Everything here is a **PILOT** (M2AD Tube, DINOv2 ViT-B/14).
+
+## 0. Protocol v2 result (current; D018 to D020)
+
+v2 = square object crop per (specimen, view), object-only loss and image score, validity gate before any swap analysis (`PROTOCOL.md` V2). Seed 0, run from `notebooks/experiment.ipynb`.
+
+| Method | Gate: defect minus defect-free views within defective specimens [95% CI] | Within-specimen AUROC | Image AUROC [95% CI] | Pixel AUROC (object) | AUPRO 0.3 |
+|---|---|---|---|---|---|
+| kNN memory bank | **PASS** +0.055 [+0.036, +0.075] | 0.843 | 0.868 [0.820, 0.910] | 0.911 | 0.840 |
+| No-source predictor | FAIL -0.012 [-0.042, +0.019] | 0.523 | 0.712 [0.651, 0.761] | 0.841 | 0.630 |
+| Unrestricted cross-view (own -30 deg source) | FAIL -0.009 [-0.048, +0.030] | 0.531 | 0.730 [0.666, 0.784] | 0.833 | 0.597 |
+| Normal-prototype (proposed) | FAIL -0.014 [-0.038, +0.009] | 0.484 | 0.702 [0.641, 0.754] | 0.845 | 0.638 |
+
+Runs: gate `runs/20261114T172750Z_gate_a8ce4d`; analysis `results/20261114T173134Z_analyze_0c7cbf/` (supersedes `..._analyze_b0f82e`, whose pixel metrics wrongly counted background pixels, D020).
+
+1. **No cross-view predictor is a valid instrument**, even with the object crop. Stopping rule V2.3 applied: no extra seeds, swap results flagged `valid_instrument = False`. **The thesis's contamination question remains untested on physical defects with a cross-view model.**
+2. The predictors' image AUROC comes from a specimen-population shift (defect-free views of defective vs normal specimens: AUROC 0.76 to 0.78; kNN 0.69), not from per-view defects.
+3. Exploratory: patch maps localise defects (object pixel AUROC 0.83 to 0.85), so the failure is at image-score aggregation and/or the population shift, not total blindness.
+4. The models do use the source: other-specimen or unrelated sources lower unrestricted image AUROC 0.73 to 0.66 / 0.65.
+5. Single-view kNN remains the best method on every metric.
+
+Sections 1 to 5 below are the **protocol v1** pilot (full frame, 3 seeds), kept as history; its swap nulls were already flagged invalid in D016.
+
+---
+
+Protocol v1 report (2026-11-13). Everything here is a **PILOT**: one M2AD category (Tube), one encoder (DINOv2 ViT-B/14 at 448 px), 24 normal training specimens, training seeds 0 to 2 for the two cross-view predictors, seed 0 for the others. No performance claim should be made from it.
 
 ## 1. Bottom line
 
@@ -140,10 +165,12 @@ The shift is the same whether the own source is defective or clean. It reflects 
 
 ## 8. Suggested next steps (in order)
 
-1. Fix measurement validity before any more swap tests: score only object-foreground patches, or report the in-mask score as the primary quantity, and confirm the model responds to the target's defect within a specimen (within-specimen AUROC above 0.5) before testing suppression.
-2. Investigate the normal-vs-defective specimen shift in Tube (view the highest-scoring patches on defect-free views of defective specimens).
-3. Higher effective resolution (object crop before resizing) so defects cover more than one patch.
-4. A second M2AD category and Real-IAD once access is granted.
+Items 1 and 3 of the v1 list (object-only score, object crop) were done in v2 and did not make the predictors pass. Updated list:
+
+1. Real-IAD view swap with an id-disjoint split (many more defective specimens, per-view labels, no Good/NG population split within a capture set). Run the same gate first.
+2. A v3 predictor fix chosen on validation normals plus synthetic defects only (score aggregation, pooled training categories, or a different encoder such as I-JEPA), registered before the test gate.
+3. Investigate the Tube specimen-population shift (view defect-free views of defective specimens with high scores).
+4. Ask the Real-IAD authors what the specimen id denotes.
 5. Controlled capture for the exact swap and the re-capture noise floor.
 
 ## 9. Rerun

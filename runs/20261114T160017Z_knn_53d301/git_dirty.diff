@@ -1,0 +1,19 @@
+diff --git a/runs/_notebook_exec.pid b/runs/_notebook_exec.pid
+deleted file mode 100644
+index a8a85de..0000000
+--- a/runs/_notebook_exec.pid
++++ /dev/null
+@@ -1 +0,0 @@
+-37912
+diff --git a/runs/_run_notebook.cmd b/runs/_run_notebook.cmd
+deleted file mode 100644
+index 051d693..0000000
+--- a/runs/_run_notebook.cmd
++++ /dev/null
+@@ -1,4 +0,0 @@
+-@echo off
+-cd /d "%~dp0..\notebooks"
+-python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 experiment.ipynb > ..\runs\_notebook_exec.log 2>&1
+-echo %ERRORLEVEL% > ..\runs\_notebook_exec.done
+ D runs/_notebook_exec.pid
+ D runs/_run_notebook.cmd

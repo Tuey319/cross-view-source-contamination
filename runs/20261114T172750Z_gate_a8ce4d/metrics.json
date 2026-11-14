@@ -1,0 +1,56 @@
+{
+ "gates": [
+  {
+   "model": "knn",
+   "seed": 0,
+   "n_specimens": 30,
+   "within_specimen_diff": 0.05488941625908659,
+   "ci_lo": 0.036162696587732586,
+   "ci_hi": 0.07502529790150168,
+   "frac_specimens_positive": 0.8666666666666667,
+   "auroc_within_defective": 0.842809684407464,
+   "auroc_cleanview_vs_normal_specimen": 0.6933550438596491,
+   "gate": "PASS",
+   "run": "20261114T160017Z_knn_53d301"
+  },
+  {
+   "model": "nosource",
+   "seed": 0,
+   "n_specimens": 30,
+   "within_specimen_diff": -0.011862480861253003,
+   "ci_lo": -0.04174152684929249,
+   "ci_hi": 0.018570804589650214,
+   "frac_specimens_positive": 0.43333333333333335,
+   "auroc_within_defective": 0.5230268081335238,
+   "auroc_cleanview_vs_normal_specimen": 0.7553695175438596,
+   "gate": "FAIL",
+   "run": "20261114T170121Z_score_5bff75"
+  },
+  {
+   "model": "unrestricted",
+   "seed": 0,
+   "n_specimens": 30,
+   "within_specimen_diff": -0.008892081418340398,
+   "ci_lo": -0.04792401032583613,
+   "ci_hi": 0.030117492712179377,
+   "frac_specimens_positive": 0.4666666666666667,
+   "auroc_within_defective": 0.5313298212791099,
+   "auroc_cleanview_vs_normal_specimen": 0.7777350877192982,
+   "gate": "FAIL",
+   "run": "20261114T170157Z_score_045783"
+  },
+  {
+   "model": "prototype",
+   "seed": 0,
+   "n_specimens": 30,
+   "within_specimen_diff": -0.014187183005205942,
+   "ci_lo": -0.03775068173174415,
+   "ci_hi": 0.009036196275797766,
+   "frac_specimens_positive": 0.4,
+   "auroc_within_defective": 0.4838713012653242,
+   "auroc_cleanview_vs_normal_specimen": 0.7833828947368421,
+   "gate": "FAIL",
+   "run": "20261114T171421Z_score_304fb5"
+  }
+ ]
+}

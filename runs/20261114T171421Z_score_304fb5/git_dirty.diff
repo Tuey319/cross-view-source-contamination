@@ -1,0 +1,46 @@
+diff --git a/runs/_notebook_exec.pid b/runs/_notebook_exec.pid
+deleted file mode 100644
+index a8a85de..0000000
+--- a/runs/_notebook_exec.pid
++++ /dev/null
+@@ -1 +0,0 @@
+-37912
+diff --git a/runs/_run_notebook.cmd b/runs/_run_notebook.cmd
+deleted file mode 100644
+index 051d693..0000000
+--- a/runs/_run_notebook.cmd
++++ /dev/null
+@@ -1,4 +0,0 @@
+-@echo off
+-cd /d "%~dp0..\notebooks"
+-python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 experiment.ipynb > ..\runs\_notebook_exec.log 2>&1
+-echo %ERRORLEVEL% > ..\runs\_notebook_exec.done
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index e30dd44..b766ab6 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -72,3 +72,15 @@
+ {"run_id": "20261114T152904Z_train-nosource_d214d7", "utc": "2026-11-14T15:29:08.172002+00:00", "name": "train-nosource", "command": "src/train_predictor.py --mode nosource --seed 0 --tau 1.0 --feat Tube_dinov2_448crop", "git_commit": "29cec3b01fada1acda8d28fa26d66dcd74d76114", "git_dirty": false, "status": "started"}
+ {"run_id": "20261114T152904Z_train-nosource_d214d7", "utc": "2026-11-14T15:36:29.707404+00:00", "name": "train-nosource", "status": "killed", "error": "stopped by assistant: experiment moved into notebooks/experiment.ipynb (D019)", "end_utc": "2026-11-14T15:36:29.707404+00:00"}
+ {"run_id": "20261114T154037Z_knn_a32e45", "utc": "2026-11-14T15:41:00.650827+00:00", "name": "knn", "status": "killed", "error": "notebook execution stopped by assistant to relaunch detached; recomputed in a later run", "end_utc": "2026-11-14T15:41:00.650827+00:00"}
++{"run_id": "20261114T160017Z_knn_53d301", "utc": "2026-11-14T16:00:20.921547+00:00", "name": "knn", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T160017Z_knn_53d301", "utc": "2026-11-14T16:02:54.357404+00:00", "name": "knn", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 153.4, "peak_gpu_mb": 1722, "error": null}
++{"run_id": "20261114T160254Z_train-nosource_12235f", "utc": "2026-11-14T16:02:54.555988+00:00", "name": "train-nosource", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T160254Z_train-nosource_12235f", "utc": "2026-11-14T16:19:44.356461+00:00", "name": "train-nosource", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 1009.8, "peak_gpu_mb": 2173, "error": null}
++{"run_id": "20261114T161944Z_train-unrestricted_5f0fa8", "utc": "2026-11-14T16:19:46.106057+00:00", "name": "train-unrestricted", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T161944Z_train-unrestricted_5f0fa8", "utc": "2026-11-14T16:40:01.749374+00:00", "name": "train-unrestricted", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 1215.6, "peak_gpu_mb": 2438, "error": null}
++{"run_id": "20261114T164001Z_train-prototype_ba1531", "utc": "2026-11-14T16:40:04.313859+00:00", "name": "train-prototype", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T164001Z_train-prototype_ba1531", "utc": "2026-11-14T17:01:20.779601+00:00", "name": "train-prototype", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 1276.5, "peak_gpu_mb": 2773, "error": null}
++{"run_id": "20261114T170121Z_score_5bff75", "utc": "2026-11-14T17:01:24.289335+00:00", "name": "score", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T170121Z_score_5bff75", "utc": "2026-11-14T17:01:56.924140+00:00", "name": "score", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 32.6, "peak_gpu_mb": 1140, "error": null}
++{"run_id": "20261114T170157Z_score_045783", "utc": "2026-11-14T17:01:58.583541+00:00", "name": "score", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "started"}
++{"run_id": "20261114T170157Z_score_045783", "utc": "2026-11-14T17:14:21.245237+00:00", "name": "score", "command": "notebooks/experiment.ipynb", "git_commit": "078108c78fa83ba9bf83b2cc05f0bfabce95af41", "git_dirty": true, "status": "completed", "seconds": 742.7, "peak_gpu_mb": 1346, "error": null}
+ D runs/_notebook_exec.pid
+ D runs/_run_notebook.cmd
+ M runs/ledger.jsonl
+?? runs/20261114T160017Z_knn_53d301/
+?? runs/20261114T160254Z_train-nosource_12235f/
+?? runs/20261114T161944Z_train-unrestricted_5f0fa8/
+?? runs/20261114T164001Z_train-prototype_ba1531/
+?? runs/20261114T170121Z_score_5bff75/
+?? runs/20261114T170157Z_score_045783/
