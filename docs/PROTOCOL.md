@@ -99,3 +99,40 @@ For each method, on the standard setting (own neighbour source at -30 degrees, s
 
 - The crop box depends on a brightness threshold; a defect that removes material could change the box slightly.
 - The specimen-population shift between normal and defective specimens (D016) is not removed by this fix; all contamination contrasts stay within-specimen (E1, E2, E4). E3 is dropped as a contamination test and kept only with its reference stratum.
+
+# Protocol R1 — Real-IAD view swap (registered 2026-11-15, before any Real-IAD feature, model or score exists)
+
+Pilot on one category, **audiojack**, `realiad_256` (the only resolution downloadable without a fresh Hugging Face token), standard metadata `realiad_jsons/audiojack.json`. Code: `notebooks/realiad.ipynb`. Everything not stated here follows protocol v2 (object crop, object-only loss and score, validity gate, stopping rule).
+
+## R1.1 Units and split
+- **Capture set** = (folder, numeric id): 5 simultaneous camera views C1 to C5. Statistical unit for bootstraps = **numeric id** (cluster), because one id can appear in several NG folders and its physical identity is unknown (DATA_AUDIT 1.2).
+- **Id-disjoint split:** official test set unchanged. Training capture sets = official train capture sets whose id does **not** occur anywhere in the test set (audiojack: 247 train ids, 58 dropped, 189 kept). 10% of kept ids (seed 0) are held out for predictor validation.
+- No OK-vs-NG same-id pairing is used anywhere.
+
+## R1.2 Features
+- Background is white. Object = grey level < 200 (fixed before looking at features; check printed in the notebook). Per-image square crop around the object, enlarged 15%, padded with white where it leaves the frame, resized to 448 px; DINOv2 ViT-B/14, last layer, float16. Masks use the same box.
+- Synthetic defect (pilots/ablations only): as v2 but object = dark pixels.
+
+## R1.3 Methods
+- kNN memory bank (10% token subsample of training capture sets), no-source, unrestricted, prototype (k = 2048, temperature 1.0), all seed 0, same architecture as v2 with 5 camera embeddings and no illumination embedding.
+- Training pairs: target camera c, source = one of the other 4 cameras of the same normal capture set, uniformly. 120 epochs (about the same number of training samples as the Tube pilot, whose training set was 3 times larger), source dropout 0.1.
+
+## R1.4 Evaluations per test target (set X, camera c)
+`own` (each of the 4 other cameras of X), `none`, `xset` (camera c' from 3 random OK test capture sets, per c'), `unrel` (2 MVTec AD images), `synth` (each clean other camera of X with a synthetic defect).
+
+## R1.5 Validity gate (as V2.2, adapted)
+- Standard score: kNN and no-source use `none`; cross-view predictors use the mean over the 4 `own` sources (label-free).
+- Gate statistic: within each NG capture set with at least one defect view and one defect-free view, mean score of defect views minus mean score of defect-free views; averaged per id; 95% id-cluster bootstrap (2,000). PASS = interval above zero. Same stopping rule as V2.3.
+
+## R1.6 Contamination contrast (only interpreted for methods that pass)
+- **Camera-pair adjustment:** for every (target camera c, source camera c'), m[c, c'] = mean score on OK test capture sets. Adjusted score = score − m[c, c'].
+- **Per target:** effect = mean adjusted score with defective-view sources − mean adjusted score with defect-free-view sources, using only sources of the same capture set. Requires at least one of each.
+- **Strata:** defective target (both-views vs target-only; negative effect = suppression, DSS) and defect-free target in an NG set (source-only vs hidden; positive effect = false-alarm shift, FAS). Reported separately, with the raw (unadjusted) paired difference beside the adjusted one.
+- **Noise proxy (not a re-capture floor):** on OK sets, mean |adjusted score difference| between two clean own sources of the same target.
+- **Controls:** image AUROC with `own`, `none`, `xset`, `unrel` sources; E4-style synthetic contrast (synth vs its clean original) on OK and NG targets, labelled synthetic.
+- DSS and FAS ratios only where the clean-source score is ≥ 0.05 (check printed).
+
+## R1.7 Known limits fixed in advance
+- 256 px source images upsampled by the crop; small defects may be near one patch.
+- Cameras see different faces of the part, so a defect may be visible in only some cameras by geometry; "hidden" here means "not labelled in that camera".
+- One category, one encoder, one seed: pilot only.
