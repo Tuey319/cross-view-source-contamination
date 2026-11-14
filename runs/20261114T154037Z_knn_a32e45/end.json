@@ -1,0 +1,5 @@
+{
+ "status": "killed",
+ "error": "notebook execution stopped by assistant to relaunch detached; recomputed in a later run",
+ "end_utc": "2026-11-14T15:41:00.650827+00:00"
+}
