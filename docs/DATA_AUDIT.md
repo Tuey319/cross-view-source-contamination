@@ -38,6 +38,8 @@ Access was granted on 2026-11-13 after the account accepted the dataset terms.
 
 ### 1.3 What Real-IAD supports for source-swap tests
 
+Used in protocol R1 (D021): audiojack 256 px, id-disjoint split (247 train ids, 58 dropped because they occur in test). 406 NG capture sets contain both defect and defect-free views, enough for a within-set camera-swap quasi-experiment. Images have a white background (object = grey < 200).
+
 | Requirement | Supported? | Evidence |
 |---|---|---|
 | Multiple simultaneous views per specimen | Yes | 5 cameras, shared timestamp |

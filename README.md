@@ -2,7 +2,7 @@
 
 Status: **pilot** on one M2AD category (Tube) with one encoder (DINOv2 ViT-B/14). Read `docs/STATUS.md` first.
 
-The experiment lives in one notebook: **`notebooks/experiment.ipynb`**. All code is in its cells.
+Experiments live in notebooks: **`notebooks/experiment.ipynb`** (M2AD Tube, protocols v1 and v2) and **`notebooks/realiad.ipynb`** (Real-IAD view swap, protocol R1). All code is in their cells.
 
 | Path | Purpose |
 |---|---|
@@ -36,5 +36,11 @@ Environment used: Python 3.11.9, torch 2.11.0+cu128, transformers 5.6.2, numpy 2
    cd notebooks && python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 experiment.ipynb
    ```
    Every stage is cached by configuration: a finished stage is loaded from `runs/` instead of recomputed, and an interrupted training run resumes from its last checkpoint. A cold run takes about 2 to 3 hours.
+
+3. Real-IAD (CC BY-NC-SA 4.0; gated: accept the terms on Hugging Face, then `hf auth login`). Put `realiad_jsons.zip` in `data/raw/realiad/` and `realiad_256/audiojack.zip` in `data/raw/realiad/realiad_256/` (sha256 in `docs/DATA_AUDIT.md` section 1), then:
+   ```bash
+   cd notebooks && python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 realiad.ipynb
+   ```
+   Cold run about 2 hours on one 8 GB GPU (7 trainings of about 18 min, scoring, analysis).
 
 Seeds fix the validation split (always seed 0), prototype k-means, pair sampling, synthetic defects and control sampling. GPU nondeterminism is not disabled, so retrained models differ slightly.

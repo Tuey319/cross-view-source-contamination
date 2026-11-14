@@ -1,8 +1,34 @@
 # Status report
 
-Last updated 2026-11-15. Everything here is a **PILOT** (M2AD Tube, DINOv2 ViT-B/14).
+Last updated 2026-11-15. Everything here is a **PILOT** (DINOv2 ViT-B/14; M2AD Tube and Real-IAD audiojack).
 
-## 0. Protocol v2 result (current; D018 to D020)
+## R. Real-IAD view swap, protocol R1 (current; D021)
+
+Real-IAD audiojack, 256 px release, id-disjoint split (58 train ids that occur in test dropped), 5 simultaneous cameras per capture set, bootstrap unit = numeric id. Run from `notebooks/realiad.ipynb`. Gate `runs/20261114T202510Z_riad-gate_be28e0`; analysis `results/20261114T202516Z_riad-analyze_14f6c9/` (seed-0-only analysis `..._riad-analyze_363781` kept).
+
+| Method | Gate: defect minus defect-free views in NG sets, seed 0 [95% CI] | Seeds 1, 2 | Image AUROC (own source; seeds 0/1/2) | Pixel AUROC | AUPRO 0.3 |
+|---|---|---|---|---|---|
+| kNN memory bank | **PASS** +0.090 [+0.081, +0.098] | n/a | 0.868 | 0.971 | 0.902 |
+| No-source predictor | **PASS** +0.046 [+0.039, +0.052] | not trained | 0.790 | 0.950 | 0.824 |
+| Unrestricted cross-view | **PASS** +0.050 [+0.042, +0.056] | PASS, PASS | 0.773 / 0.774 / 0.774 | 0.957 | 0.841 |
+| Normal-prototype (proposed) | **PASS** +0.042 [+0.036, +0.049] | PASS, PASS | 0.755 / 0.758 / 0.764 | 0.940 | 0.802 |
+
+E1 camera swap, per-target effect of a defect-showing vs clean source camera (same target, same capture set, camera-pair adjusted), averaged over seeds 0 to 2:
+
+| Model | Defective target (negative = suppression; 107 ids, 504 targets) | Defect-free target in NG set (positive = false alarm; 135 ids, 1,221 targets) | Clean camera-swap noise proxy | Other-set minus own source |
+|---|---|---|---|---|
+| Unrestricted | +0.0001 [-0.0002, +0.0005] | -0.0000 [-0.0004, +0.0004] | 0.0033 | 0.0139 |
+| Prototype | +0.0001 [-0.0002, +0.0004] | -0.0000 [-0.0002, +0.0002] | 0.0030 | 0.0071 |
+
+1. **First valid test of the contamination question on physical defects: no measurable contamination.** Every per-seed effect is within +/-0.0005 (target-defect effect about 0.045; mean OK score about 0.56). Two seed-0 intervals that excluded zero did not replicate and pointed against contamination. Normalised ratios (median about 0.000; clean-score denominators >= 0.34) agree.
+2. **The prototype method therefore has nothing to fix here**, and it is worse than unrestricted on standard metrics (image AUROC -0.01 to -0.02, AUPRO -0.04).
+3. **Source identity matters, defect content does not.** Other-set sources shift scores 2 to 4 times the noise proxy, and the own capture set gives the lowest image AUROC (exploratory).
+4. **Cross-view prediction does not beat no source** (0.790 vs 0.791 to 0.793 for unrestricted given no source) and kNN is best throughout.
+5. E4 synthetic source (not physical): +0.0002 to +0.0003, about 1/10 of the noise proxy.
+
+Limits: one category, one resolution (512 px blocked: needs `hf auth login` by the user), one encoder; ids are not proven physical identities, so no same-specimen re-capture noise floor; a camera swap changes viewpoint, so it is a quasi-experiment, not the proposal's exact swap.
+
+## 0. Protocol v2 result (M2AD Tube; D018 to D020)
 
 v2 = square object crop per (specimen, view), object-only loss and image score, validity gate before any swap analysis (`PROTOCOL.md` V2). Seed 0, run from `notebooks/experiment.ipynb`.
 
@@ -167,7 +193,7 @@ The shift is the same whether the own source is defective or clean. It reflects 
 
 Items 1 and 3 of the v1 list (object-only score, object crop) were done in v2 and did not make the predictors pass. Updated list:
 
-1. Real-IAD view swap with an id-disjoint split (many more defective specimens, per-view labels, no Good/NG population split within a capture set). Run the same gate first.
+1. ~~Real-IAD view swap with an id-disjoint split~~ done (section R, D021): valid instruments, no contamination on audiojack. Next: more Real-IAD categories (same notebook, change `CATEGORY`), and the 512 px release once the user runs `hf auth login`.
 2. A v3 predictor fix chosen on validation normals plus synthetic defects only (score aggregation, pooled training categories, or a different encoder such as I-JEPA), registered before the test gate.
 3. Investigate the Tube specimen-population shift (view defect-free views of defective specimens with high scores).
 4. Ask the Real-IAD authors what the specimen id denotes.

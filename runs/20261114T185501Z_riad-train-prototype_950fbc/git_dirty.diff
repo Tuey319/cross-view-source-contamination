@@ -1,0 +1,9 @@
+diff --git a/runs/_riad_exec.done b/runs/_riad_exec.done
+deleted file mode 100644
+index 573541a..0000000
+--- a/runs/_riad_exec.done
++++ /dev/null
+@@ -1 +0,0 @@
+-0
+ D runs/_riad_exec.done
+?? runs/_riad_exec2.log
