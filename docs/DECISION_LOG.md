@@ -96,3 +96,12 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - Checked before relying on it: the paper does not define the id; an instance-retrieval test (`realiad-identity_033161`) puts the same-id clean image at top-1 in 0.7% of 1,226 queries (chance 0.2%), median rank 337 of 493.
 - **Decision:** ids are treated as not establishing physical identity; no same-id clean/defective swap is run. Any Real-IAD split must be id-disjoint across train and test as a precaution. The question should be sent to the dataset authors by the thesis author.
 - Real-IAD experiments (E1-style view swap) are feasible and not yet run.
+
+### D018 — Protocol v2 implemented; kNN baseline passes the validity gate
+- Code: `extract_features.py --crop` (per specimen-view square object crop, union over illuminations, 15% margin; also writes `fg_patch.npy`), `eval_swap.py` (masks and synthetic sources in crop coordinates; object-only image score when the feature set is cropped), `train_predictor.py` (object-only loss on cropped features), `validity_gate.py` (PROTOCOL V2.2).
+- Unit check: v2 `aggregate` ignores a background patch with the highest score (assert in the patch script).
+- Reference: the gate applied to the v1 runs reproduces D016 (kNN PASS; no-source, unrestricted, prototype FAIL), `results/*validity-gate*` first run.
+- Extraction `20261113T140544Z_extract_286fb1`: crop side median 612 px (414 to 906) of 1024; object patches per image median 312 (v1 about 105); median defect area 0.235% of the crop (v1 0.085% of the frame).
+- kNN on cropped features (`20261114T152543Z_eval-knn_0bba44`): gate **PASS**, within-specimen difference +0.055 [0.036, 0.075], 26 of 30 specimens positive, within-specimen AUROC 0.843 (v1 0.740). The normal-vs-defective specimen shift on defect-free views fell from 0.771 to 0.693 but is not gone.
+- Session interruption: the extraction finished during a Claude Code restart; its end record is complete (`completed`, 565.8 s). No rerun needed.
+- Next per V2.3: seed-0 predictors (no-source, unrestricted, prototype with temperature 1.0), then the gate.
