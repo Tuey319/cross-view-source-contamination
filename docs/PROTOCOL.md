@@ -136,3 +136,13 @@ Pilot on one category, **audiojack**, `realiad_256` (the only resolution downloa
 - 256 px source images upsampled by the crop; small defects may be near one patch.
 - Cameras see different faces of the part, so a defect may be visible in only some cameras by geometry; "hidden" here means "not labelled in that camera".
 - One category, one encoder, one seed: pilot only.
+
+# Protocol R1-IJ — Real-IAD view swap with I-JEPA (registered 2026-11-15, before any I-JEPA feature, model or score exists)
+
+Identical to protocol R1 (same category, release, split, crop, methods, evaluations, gate, stopping rule including seeds 1 and 2 for cross-view predictors that pass, contrast and controls) except the encoder. Purpose: the proposal's second encoder; tests whether the R1 null depends on DINOv2 features.
+
+- Encoder: `facebook/ijepa_vith14_1k` (I-JEPA ViT-H/14, ImageNet-1k), revision `f157467ea509bc356ff9f61fd3c0d840eec5e04e`, `model.safetensors` sha256 `ad6c1f6e318ace5633bea4496bc5c76248f6dc59c9a0d8a010cf31ed9dee2da8`. Last layer (`last_hidden_state`, all 1,024 patch tokens; I-JEPA has no CLS token), 1,280 dimensions, float16.
+- Input: same object crop at 448 px (native 224 px; position embeddings interpolated, `interpolate_pos_encoding=True`), normalised with the checkpoint's mean and std (0.5, 0.5, 0.5).
+- Predictor hyperparameters unchanged (width 384; the input projection takes 1,280 dimensions). No tuning on test data.
+- Code: `notebooks/realiad.ipynb` with `RIAD_ENC=ijepa`, executed to `notebooks/realiad_ijepa.ipynb`.
+- Known limit: hyperparameters were set for DINOv2; a gate failure here would not show that I-JEPA features cannot work.
