@@ -1,0 +1,59 @@
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index e1109e4..7794c3d 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -136,3 +136,35 @@
+ {"run_id": "20261114T202510Z_riad-gate_be28e0", "utc": "2026-11-14T20:25:16.648985+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "14c24aaceace97452689e92d1adcecf0820037b9", "git_dirty": true, "status": "completed", "seconds": 4.1, "peak_gpu_mb": 42, "error": null}
+ {"run_id": "20261114T202516Z_riad-analyze_14f6c9", "utc": "2026-11-14T20:25:20.903842+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "14c24aaceace97452689e92d1adcecf0820037b9", "git_dirty": true, "status": "started"}
+ {"run_id": "20261114T202516Z_riad-analyze_14f6c9", "utc": "2026-11-14T20:26:12.857930+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "14c24aaceace97452689e92d1adcecf0820037b9", "git_dirty": true, "status": "completed", "seconds": 52.0, "peak_gpu_mb": 42, "error": null}
++{"run_id": "20261115T061608Z_riad-extract_5ae7b4", "utc": "2026-11-15T06:16:11.683200+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T061608Z_riad-extract_5ae7b4", "utc": "2026-11-15T06:21:52.929632+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 341.2, "peak_gpu_mb": 2369, "error": null}
++{"run_id": "20261115T062154Z_riad-prep_6c656a", "utc": "2026-11-15T06:21:57.637382+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T062154Z_riad-prep_6c656a", "utc": "2026-11-15T06:25:19.201861+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 201.6, "peak_gpu_mb": 2369, "error": null}
++{"run_id": "20261115T062520Z_riad-knn_e7d842", "utc": "2026-11-15T06:25:23.868178+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T062520Z_riad-knn_e7d842", "utc": "2026-11-15T06:26:12.365593+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 48.5, "peak_gpu_mb": 857, "error": null}
++{"run_id": "20261115T062612Z_riad-train-nosource_9462fd", "utc": "2026-11-15T06:26:12.609856+00:00", "name": "riad-train-nosource", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T062612Z_riad-train-nosource_9462fd", "utc": "2026-11-15T06:40:30.485163+00:00", "name": "riad-train-nosource", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 857.9, "peak_gpu_mb": 2454, "error": null}
++{"run_id": "20261115T064030Z_riad-train-unrestricted_485d96", "utc": "2026-11-15T06:40:32.887744+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T064030Z_riad-train-unrestricted_485d96", "utc": "2026-11-15T06:58:04.698376+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 1051.8, "peak_gpu_mb": 2745, "error": null}
++{"run_id": "20261115T065804Z_riad-train-prototype_e89a6b", "utc": "2026-11-15T06:58:07.386863+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T065804Z_riad-train-prototype_e89a6b", "utc": "2026-11-15T07:17:05.401079+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 1138.0, "peak_gpu_mb": 4021, "error": null}
++{"run_id": "20261115T071705Z_riad-score_7655cc", "utc": "2026-11-15T07:17:09.060978+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T071705Z_riad-score_7655cc", "utc": "2026-11-15T07:17:19.165148+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 10.1, "peak_gpu_mb": 1862, "error": null}
++{"run_id": "20261115T071719Z_riad-score_e38ca2", "utc": "2026-11-15T07:17:22.531825+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T071719Z_riad-score_e38ca2", "utc": "2026-11-15T07:22:14.001161+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 291.5, "peak_gpu_mb": 2181, "error": null}
++{"run_id": "20261115T072214Z_riad-score_05687d", "utc": "2026-11-15T07:22:18.217798+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T072214Z_riad-score_05687d", "utc": "2026-11-15T07:27:20.940362+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 302.7, "peak_gpu_mb": 2433, "error": null}
++{"run_id": "20261115T072721Z_riad-gate_f5c5d2", "utc": "2026-11-15T07:27:25.198812+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T072721Z_riad-gate_f5c5d2", "utc": "2026-11-15T07:27:26.424796+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 1.2, "peak_gpu_mb": 57, "error": null}
++{"run_id": "20261115T072727Z_riad-train-prototype_09763c", "utc": "2026-11-15T07:27:39.024300+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T072727Z_riad-train-prototype_09763c", "utc": "2026-11-15T07:46:40.178121+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 1141.2, "peak_gpu_mb": 4021, "error": null}
++{"run_id": "20261115T074640Z_riad-train-unrestricted_8eb1d9", "utc": "2026-11-15T07:46:43.960704+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T074640Z_riad-train-unrestricted_8eb1d9", "utc": "2026-11-15T08:04:10.477660+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 1046.5, "peak_gpu_mb": 2743, "error": null}
++{"run_id": "20261115T080410Z_riad-train-prototype_2b20c0", "utc": "2026-11-15T08:04:12.566306+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T080410Z_riad-train-prototype_2b20c0", "utc": "2026-11-15T08:23:02.144367+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 1129.6, "peak_gpu_mb": 4021, "error": null}
++{"run_id": "20261115T082302Z_riad-train-unrestricted_7663af", "utc": "2026-11-15T08:23:04.417472+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T082302Z_riad-train-unrestricted_7663af", "utc": "2026-11-15T08:40:30.274824+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 1045.9, "peak_gpu_mb": 2745, "error": null}
++{"run_id": "20261115T084030Z_riad-score_9901c7", "utc": "2026-11-15T08:40:34.465806+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T084030Z_riad-score_9901c7", "utc": "2026-11-15T08:45:49.663511+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 315.2, "peak_gpu_mb": 2434, "error": null}
++{"run_id": "20261115T084549Z_riad-score_abf6b1", "utc": "2026-11-15T08:45:53.734716+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "started"}
++{"run_id": "20261115T084549Z_riad-score_abf6b1", "utc": "2026-11-15T08:50:31.625651+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "b4434d4da50da3380f863e6043f55075f7772811", "git_dirty": true, "status": "completed", "seconds": 277.9, "peak_gpu_mb": 2181, "error": null}
+ M runs/ledger.jsonl
+?? docs/drafts/
+?? runs/20261115T061608Z_riad-extract_5ae7b4/
+?? runs/20261115T062154Z_riad-prep_6c656a/
+?? runs/20261115T062520Z_riad-knn_e7d842/
+?? runs/20261115T062612Z_riad-train-nosource_9462fd/
+?? runs/20261115T064030Z_riad-train-unrestricted_485d96/
+?? runs/20261115T065804Z_riad-train-prototype_e89a6b/
+?? runs/20261115T071705Z_riad-score_7655cc/
+?? runs/20261115T071719Z_riad-score_e38ca2/
+?? runs/20261115T072214Z_riad-score_05687d/
+?? runs/20261115T072721Z_riad-gate_f5c5d2/
+?? runs/20261115T072727Z_riad-train-prototype_09763c/
+?? runs/20261115T074640Z_riad-train-unrestricted_8eb1d9/
+?? runs/20261115T080410Z_riad-train-prototype_2b20c0/
+?? runs/20261115T082302Z_riad-train-unrestricted_7663af/
+?? runs/20261115T084030Z_riad-score_9901c7/
+?? runs/20261115T084549Z_riad-score_abf6b1/
+?? runs/_riad_ij_exec.log

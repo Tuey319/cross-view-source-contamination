@@ -26,7 +26,9 @@ E1 camera swap, per-target effect of a defect-showing vs clean source camera (sa
 4. **Cross-view prediction does not beat no source** (0.790 vs 0.791 to 0.793 for unrestricted given no source) and kNN is best throughout.
 5. E4 synthetic source (not physical): +0.0002 to +0.0003, about 1/10 of the noise proxy.
 
-Limits: one category, one resolution (512 px blocked: needs `hf auth login` by the user), one encoder; ids are not proven physical identities, so no same-specimen re-capture noise floor; a camera swap changes viewpoint, so it is a quasi-experiment, not the proposal's exact swap.
+**I-JEPA replication (protocol R1-IJ, D022;** `notebooks/realiad_ijepa.ipynb`, gate `runs/20261115T090037Z_riad-gate_da81b2`, analysis `results/20261115T090044Z_riad-analyze_68ff27/`). All methods PASS the gate in all seeds, with lower within-set AUROC than DINOv2 (kNN 0.738, predictors 0.65 to 0.67). Seed-averaged E1: unrestricted +0.0005 [-0.0015, +0.0023] (defective target) and +0.0018 [-0.0000, +0.0035] (defect-free target); prototype +0.0020 [+0.0009, +0.0032] and -0.0004 [-0.0013, +0.0004]; noise proxies 0.016 / 0.012. No suppression; the one nonzero effect raises the defective target's score (about 1/6 of noise proxy); a possible small false-alarm shift for unrestricted only (exploratory). I-JEPA is weaker on every standard metric (image AUROC: kNN 0.835, predictors 0.65 to 0.68).
+
+Limits: one category, one resolution, two encoders; ids are not proven physical identities, so no same-specimen re-capture noise floor; a camera swap changes viewpoint, so it is a quasi-experiment, not the proposal's exact swap.
 
 ## 0. Protocol v2 result (M2AD Tube; D018 to D020)
 

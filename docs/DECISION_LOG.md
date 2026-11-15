@@ -128,4 +128,13 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - Gate seed 0, 135 ids / 406 NG sets: kNN +0.090 [+0.081, +0.098]; no-source +0.046 [+0.039, +0.052]; unrestricted +0.050 [+0.042, +0.056]; prototype +0.042 [+0.036, +0.049]. All PASS.
 - Deviation: R1.3 said seed 0 for all methods; the inherited V2.3 rule (seeds 1 and 2 for cross-view predictors that pass) was applied. Seeds 1, 2 trained for unrestricted and prototype only (`riad-train-*_950fbc`, `_973b60`, `_c72cea`, `_9845eb`; scoring `_be31c5`, `_867de4`, `_957d56`, `_b424de`); re-gate `riad-gate_be28e0` (all PASS, +0.040 to +0.049); seed-averaged analysis `riad-analyze_14f6c9`. No-source not retrained (not a cross-view model).
 - E1 seed-averaged: unrestricted +0.0001 [-0.0002, +0.0005] (defective target), -0.0000 [-0.0004, +0.0004] (defect-free target in NG set); prototype +0.0001 [-0.0002, +0.0004], -0.0000 [-0.0002, +0.0002]. Clean camera-swap noise proxy 0.003. Seed-0 nonzero intervals (unrestricted false-alarm -0.0004; prototype suppression +0.0005) did not replicate.
+- (see D022 for the I-JEPA replication)
 - Conclusion for this pilot: contamination by a defect-showing source camera is not detectable (< about 1% of the target-defect effect), so the prototype method cannot show a benefit; it costs 0.01 to 0.02 image AUROC and 0.04 AUPRO against unrestricted. kNN remains best.
+
+### D022 — Protocol R1-IJ result (I-JEPA on Real-IAD audiojack); Real-IAD access; email to the authors
+- Encoder switch added to `realiad.ipynb` (`RIAD_ENC`); protocol R1-IJ registered (commit `b4434d4`) before outputs. Executed to `notebooks/realiad_ijepa.ipynb` (exit 0). Runs: extract `riad-extract_5ae7b4`, kNN `_e7d842`, train `_9462fd`, `_485d96`, `_e89a6b` (seed 0), `_09763c`, `_8eb1d9`, `_2b20c0`, `_7663af` (seeds 1, 2), gate `riad-gate_f5c5d2` (seed 0) and `_da81b2` (all), analysis `riad-analyze_68ff27`.
+- Gate: all PASS in all seeds; within-set AUROC 0.65 to 0.74 (DINOv2 0.71 to 0.83).
+- E1 seed-averaged: prototype defective-target effect +0.0020 [+0.0009, +0.0032], positive in all seeds (opposite to suppression, about 1/6 of the 0.012 noise proxy); unrestricted defect-free-target effect +0.0018 [-0.0000, +0.0035] (false-alarm direction, about 1/9 of the 0.016 noise proxy, exploratory); others null.
+- Conclusion: the R1 null does not depend on the encoder. No suppression with either encoder. I-JEPA is weaker on every standard metric.
+- The user logged in to Hugging Face on 2026-11-15 (token stored by the `hf` CLI, never by this project). Real-IAD gated files are now downloadable.
+- The user emailed the Real-IAD authors on 2026-11-15 about what the numeric id denotes (text: `docs/drafts/realiad_authors_email.md`). Awaiting reply.

@@ -2,7 +2,7 @@
 
 Status: **pilot** on one M2AD category (Tube) with one encoder (DINOv2 ViT-B/14). Read `docs/STATUS.md` first.
 
-Experiments live in notebooks: **`notebooks/experiment.ipynb`** (M2AD Tube, protocols v1 and v2) and **`notebooks/realiad.ipynb`** (Real-IAD view swap, protocol R1). All code is in their cells.
+Experiments live in notebooks: **`notebooks/experiment.ipynb`** (M2AD Tube, protocols v1 and v2) and **`notebooks/realiad.ipynb`** (Real-IAD view swap, protocol R1; `notebooks/realiad_ijepa.ipynb` is the same notebook executed with `RIAD_ENC=ijepa`, protocol R1-IJ). All code is in their cells.
 
 | Path | Purpose |
 |---|---|
