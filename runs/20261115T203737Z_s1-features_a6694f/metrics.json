@@ -1,0 +1,24 @@
+{
+ "config": {
+  "protocol": "S1",
+  "feat": "realiad_audiojack_256_dinov2_448crop",
+  "aug": {
+   "rot": 8.0,
+   "shift": 0.05,
+   "scale": [
+    0.93,
+    1.07
+   ],
+   "bright": 0.1,
+   "contrast": 0.1
+  },
+  "n_aug": 2,
+  "train_key": "(2, idx, j)",
+  "test_key": "(1, idx)",
+  "synth_seed": 0
+ },
+ "run_id": "20261115T203737Z_s1-features_a6694f",
+ "n_train": 945,
+ "n_test": 3815,
+ "n_syn": 2519
+}

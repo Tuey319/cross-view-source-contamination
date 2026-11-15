@@ -44,4 +44,12 @@ Environment used: Python 3.11.9, torch 2.11.0+cu128, transformers 5.6.2, numpy 2
    ```
    Cold run about 2 hours on one 8 GB GPU (7 trainings of about 18 min, scoring, analysis).
 
+   Other categories, resolution and encoder (protocols R2, R1-IJ): put the category zip in the matching release folder, then e.g.
+   ```bash
+   cd notebooks && RIAD_CAT=mint RIAD_RELEASE=realiad_256 python -m nbconvert --to notebook --execute --output realiad_mint.ipynb --ExecutePreprocessor.timeout=-1 realiad.ipynb
+   ```
+   (`RIAD_CAT` in audiojack, wooden_beads, porcelain_doll, switch, mint; `RIAD_RELEASE=realiad_512` for 512 px; `RIAD_ENC=ijepa` for I-JEPA). `runs/_r2_chain.sh` runs the R2 set in sequence. Then re-run `summary.ipynb`.
+
+4. Synthetic stress test (protocol S1; needs the audiojack 256 px R1 run cached): `cd notebooks && python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 stress.ipynb` (about 2 hours).
+
 Seeds fix the validation split (always seed 0), prototype k-means, pair sampling, synthetic defects and control sampling. GPU nondeterminism is not disabled, so retrained models differ slightly.

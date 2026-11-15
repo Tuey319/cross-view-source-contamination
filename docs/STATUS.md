@@ -1,8 +1,25 @@
 # Status report
 
-Last updated 2026-11-15. Everything here is a **PILOT** (DINOv2 ViT-B/14; M2AD Tube and Real-IAD audiojack).
+Last updated 2026-11-16. Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 and I-JEPA ViT-H/14; M2AD Tube; Real-IAD 5 categories).
 
-## R. Real-IAD view swap, protocol R1 (current; D021)
+## Headline (2026-11-16; D023, D024)
+
+1. **Real data, physical defects (R1, R1-IJ, R2):** across 5 Real-IAD categories (audiojack, wooden_beads, porcelain_doll, switch, mint), 2 resolutions (audiojack 256 and 512 px) and 2 encoders (audiojack), every method passes the validity gate in every seed, and **no defect-showing source camera measurably contaminates the target score**. All 28 seed-averaged effects lie within -1.1% to +3.7% of the target-defect effect, below every clean camera-swap noise proxy; only 1 of 5 intervals that exclude zero points toward suppression (wooden_beads unrestricted, -1.1%). Summary: `results/20261115T223822Z_riad-summary_fdc319/`.
+2. **Synthetic stress test (S1, SYNTHETIC):** with a near-copy source carrying the same synthetic defect and predictors trained on such sources, the registered H1 is met (prototype suppression ratio lower than unrestricted, -0.28 percentage points [-0.37, -0.19]), **but the suppression removed is only 0.3% of the target-defect effect** (about 1/10 of the noise proxy). The stress condition did not create material contamination, so the method's resistance to strong leakage remains undemonstrated. `results/20261115T223709Z_s1-analyze_ab21d0/`.
+3. **Standard metrics:** single-view kNN is best in every category (image AUROC 0.80 to 0.92). Cross-view predictors do not beat the no-source predictor; the prototype method costs 0.01 to 0.03 image AUROC against unrestricted. I-JEPA is weaker than DINOv2 on audiojack.
+4. **What this means for the thesis question:** with frozen-encoder feature predictors on Real-IAD, source contamination is not a material failure mode, so the proposed defence has nothing material to fix. Not shown: behaviour of higher-capacity or end-to-end cross-view models, other datasets, a true same-specimen clean-to-defective swap (no public data), or a true re-capture noise floor.
+
+| R2 category | Ids (defective / defect-free targets) | Gate (unrestricted / prototype) | Largest E1 effect, % of target-defect effect | kNN / unrestricted / prototype image AUROC |
+|---|---|---|---|---|
+| wooden_beads 256 | 141 / 185 | +0.033 / +0.035 PASS | -1.1% (unrestricted, suppression) | 0.923 / 0.802 / 0.793 |
+| porcelain_doll 256 | 152 / 181 | +0.050 / +0.042 PASS | -0.28% | 0.874 / 0.839 / 0.825 |
+| switch 256 | 168 / 103 | +0.082 / +0.068 PASS | +0.12% | 0.915 / 0.750 / 0.719 |
+| mint 256 | 233 / 334 | +0.024 / +0.019 PASS | -0.67% | 0.799 / 0.749 / 0.727 |
+| audiojack 512 | 107 / 135 | +0.045 / +0.034 PASS | +0.73% | 0.869 / 0.780 / 0.758 |
+
+Per-category notebooks: `notebooks/realiad_<category>.ipynb` (Findings cell 10 in each); stress test `notebooks/stress.ipynb`; cross-category `notebooks/summary.ipynb`.
+
+## R. Real-IAD view swap, protocol R1 (D021)
 
 Real-IAD audiojack, 256 px release, id-disjoint split (58 train ids that occur in test dropped), 5 simultaneous cameras per capture set, bootstrap unit = numeric id. Run from `notebooks/realiad.ipynb`. Gate `runs/20261114T202510Z_riad-gate_be28e0`; analysis `results/20261114T202516Z_riad-analyze_14f6c9/` (seed-0-only analysis `..._riad-analyze_363781` kept).
 
@@ -195,7 +212,7 @@ The shift is the same whether the own source is defective or clean. It reflects 
 
 Items 1 and 3 of the v1 list (object-only score, object crop) were done in v2 and did not make the predictors pass. Updated list:
 
-1. ~~Real-IAD view swap with an id-disjoint split~~ done (section R, D021): valid instruments, no contamination on audiojack. Next: more Real-IAD categories (same notebook, change `CATEGORY`), and the 512 px release once the user runs `hf auth login`.
+1. ~~Real-IAD view swap with an id-disjoint split~~ done (D021); ~~more categories and 512 px~~ done (R2, D023); ~~synthetic stress test~~ done (S1, D024). Next: advisor framing decision; literature novelty check (GLAD and close methods); optionally a higher-capacity cross-view predictor that can actually copy local detail, to test the defence under material leakage (new protocol needed).
 2. A v3 predictor fix chosen on validation normals plus synthetic defects only (score aggregation, pooled training categories, or a different encoder such as I-JEPA), registered before the test gate.
 3. Investigate the Tube specimen-population shift (view defect-free views of defective specimens with high scores).
 4. Ask the Real-IAD authors what the specimen id denotes.

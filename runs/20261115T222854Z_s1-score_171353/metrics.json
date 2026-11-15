@@ -1,0 +1,7 @@
+{
+ "mode": "prototype",
+ "train_seed": 2,
+ "family": "stress",
+ "n_synthetic": 2519,
+ "n_physical": 3815
+}

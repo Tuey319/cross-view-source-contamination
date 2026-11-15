@@ -1,0 +1,15 @@
+{
+ "run_id": "20261115T223822Z_riad-summary_fdc319",
+ "notebook": "notebooks/summary.ipynb",
+ "git_commit": "53f94d1b35e65ae0fc1533cc9a9a926afa6e5c88",
+ "git_dirty": true,
+ "inputs": {
+  "realiad_audiojack_256_dinov2_448crop": "20261114T202516Z_riad-analyze_14f6c9",
+  "realiad_audiojack_256_ijepa_448crop": "20261115T090044Z_riad-analyze_68ff27",
+  "realiad_wooden_beads_256_dinov2_448crop": "20261115T115709Z_riad-analyze_470cb7",
+  "realiad_porcelain_doll_256_dinov2_448crop": "20261115T143206Z_riad-analyze_772933",
+  "realiad_switch_256_dinov2_448crop": "20261115T165448Z_riad-analyze_a53af4",
+  "realiad_audiojack_512_dinov2_448crop": "20261115T192000Z_riad-analyze_b01247",
+  "realiad_mint_256_dinov2_448crop": "20261115T203618Z_riad-analyze_0fd4cd"
+ }
+}

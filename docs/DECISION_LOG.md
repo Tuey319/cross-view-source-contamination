@@ -138,3 +138,22 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - Conclusion: the R1 null does not depend on the encoder. No suppression with either encoder. I-JEPA is weaker on every standard metric.
 - The user logged in to Hugging Face on 2026-11-15 (token stored by the `hf` CLI, never by this project). Real-IAD gated files are now downloadable.
 - The user emailed the Real-IAD authors on 2026-11-15 about what the numeric id denotes (text: `docs/drafts/realiad_authors_email.md`). Awaiting reply.
+
+### D023 — Protocol R2 result (four more Real-IAD categories and audiojack 512 px)
+- Executed via `runs/_r2_chain.sh` (done markers `runs/_r2_chain.done`, logs `runs/_r2_<notebook>.log`) to `notebooks/realiad_{wooden_beads,porcelain_doll,switch,mint,audiojack_512}.ipynb`. Category selection and the background rule were registered before outputs (commit `4943971`); plastic_plug and toothbrush were excluded at the data-audit stage (grey table in side views; bristles lost from the object mask), before any features.
+- Failure: the first mint execution died with a host-RAM MemoryError during prototype training (`runs/20261115T092716Z_riad-train-prototype_2de134`, kept, log `runs/_r2_realiad_mint.log`). Retried in a fresh kernel after the chain (cached stages resumed; log `runs/_r2_realiad_mint_retry.log`), exit 0. The failed notebook output was overwritten by the retry; the run directory is kept.
+- Gates (all seeds): `riad-gate_5d1e0b` (wooden_beads), `_f2e6f3` (porcelain_doll), `_f01d01` (switch), `_1d1ac0` (audiojack 512), `_253e6e` (mint). Every method PASSES in every seed in every category (target-defect effect: kNN +0.044 to +0.130; cross-view predictors +0.017 to +0.082).
+- Analyses: `riad-analyze_470cb7`, `_772933`, `_a53af4`, `_b01247`, `_0fd4cd`. Cross-category summary `results/20261115T223822Z_riad-summary_fdc319/` (7 feature sets incl. R1 and R1-IJ; supersedes `_c6e285`).
+- E1 seed-averaged: all 28 model x stratum effects lie within -1.1% to +3.7% of the target-defect effect; clean camera-swap noise proxies are 0.7% to 26% of it. 5 of 28 intervals exclude 0: wooden_beads unrestricted suppression -1.1% (the only one in the suppression direction); switch unrestricted +0.12% and prototype +0.05%, audiojack 512 unrestricted +0.73%, I-JEPA prototype +3.7% (all positive on defective targets, i.e. opposite to suppression). Each is below its noise proxy.
+- Image AUROC: kNN best in every category (0.80 to 0.92); cross-view predictors with their own source do not beat the no-source predictor (differences within about 0.01); prototype below unrestricted by 0.01 to 0.03.
+- Conclusion: the R1 null generalises across 5 categories, both background polarities, 2 resolutions and 2 encoders. On Real-IAD, a defect-showing source camera does not measurably contaminate the target score.
+- Findings cells in the five R2 notebooks were replaced (they had inherited the R1 audiojack text from the template) with category-specific text generated from the summary run.
+
+### D024 — Protocol S1 result (synthetic high-overlap stress test)
+- Executed `notebooks/stress.ipynb` (exit 0; log `runs/_s1_exec.log`). Runs: features `s1-features_a6694f`; stress-trained unrestricted `s1-train-unrestricted_be8c85`, `_e766d7`, `_fdc56b` and prototype `s1-train-prototype_68007d`, `_33ff84`, `_f39299` (seeds 0 to 2); 14 scoring runs `s1-score_*`; analysis `results/20261115T223709Z_s1-analyze_ab21d0/`.
+- Instrument check passed for all models (TDE 0.088 to 0.107).
+- Stress-trained: unrestricted SUP +0.0003 [+0.0002, +0.0004], SR +0.30% [+0.21, +0.40]; prototype SUP +0.0000, SR +0.02% [-0.03, +0.08]. FAS +0.0001 to +0.0002 for both.
+- **H1 registered criterion met:** SR(prototype) - SR(unrestricted) = -0.0028 [-0.0037, -0.0019]. Camera-trained R1 models (secondary): +0.0007 [-0.0002, +0.0016], not met.
+- **Magnitude is negligible:** the suppression the prototype removes is 0.3% of the target-defect effect (absolute 0.0003, about 1/10 of the R1 clean camera-swap noise proxy). The stress condition did not produce material contamination, so S1 does not demonstrate resistance to strong leakage; it shows strong leakage did not occur with this predictor even when copying was possible. No materiality threshold was registered for H1, so both facts are reported.
+- Cost: the self-copy source lowers physical-defect image AUROC vs no source (unrestricted 0.774 vs 0.791; prototype 0.767 vs 0.783).
+- All S1 numbers are SYNTHETIC and are not evidence about physical contamination.

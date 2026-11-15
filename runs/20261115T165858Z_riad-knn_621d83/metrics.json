@@ -1,0 +1,5 @@
+{
+ "mode": "knn",
+ "train_seed": 0,
+ "bank": 86700
+}

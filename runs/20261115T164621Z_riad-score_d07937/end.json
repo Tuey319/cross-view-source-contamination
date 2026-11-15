@@ -1,0 +1,7 @@
+{
+ "end_utc": "2026-11-15T16:50:42.916517+00:00",
+ "status": "completed",
+ "seconds": 256.8,
+ "peak_gpu_mb": 2222,
+ "error": null
+}

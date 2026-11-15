@@ -1,0 +1,27 @@
+| family | model | endpoint | value | ci_lo | ci_hi | n_ids | n_targets | seeds | instrument_ok |
+|---|---|---|---|---|---|---|---|---|---|
+| r1 | nosource | TDE | 0.1016 | 0.0974 | 0.1060 | 313 | 2519 | 1 | True |
+| r1 | nosource | SUP | 0.0000 | 0.0000 | 0.0000 | 313 | 2519 | 1 | True |
+| r1 | nosource | SR | 0.0000 | 0.0000 | 0.0000 | 313 | 2519 | 1 | True |
+| r1 | nosource | FAS | 0.0000 | 0.0000 | 0.0000 | 313 | 2519 | 1 | True |
+| r1 | nosource | TDE_nosource | 0.1016 | 0.0971 | 0.1059 | 313 | 2519 | 1 | True |
+| r1 | prototype | TDE | 0.0880 | 0.0841 | 0.0921 | 313 | 2519 | 3 | True |
+| r1 | prototype | SUP | -0.0001 | -0.0001 | 0.0000 | 313 | 2519 | 3 | True |
+| r1 | prototype | SR | -0.0006 | -0.0013 | 0.0002 | 313 | 2519 | 3 | True |
+| r1 | prototype | FAS | 0.0002 | 0.0001 | 0.0003 | 313 | 2519 | 3 | True |
+| r1 | prototype | TDE_nosource | 0.0851 | 0.0812 | 0.0890 | 313 | 2519 | 3 | True |
+| r1 | unrestricted | TDE | 0.1044 | 0.0999 | 0.1086 | 313 | 2519 | 3 | True |
+| r1 | unrestricted | SUP | -0.0001 | -0.0002 | -0.0000 | 313 | 2519 | 3 | True |
+| r1 | unrestricted | SR | -0.0013 | -0.0022 | -0.0005 | 313 | 2519 | 3 | True |
+| r1 | unrestricted | FAS | 0.0004 | 0.0003 | 0.0005 | 313 | 2519 | 3 | True |
+| r1 | unrestricted | TDE_nosource | 0.1003 | 0.0958 | 0.1046 | 313 | 2519 | 3 | True |
+| stress | prototype | TDE | 0.0885 | 0.0847 | 0.0926 | 313 | 2519 | 3 | True |
+| stress | prototype | SUP | 0.0000 | -0.0000 | 0.0001 | 313 | 2519 | 3 | True |
+| stress | prototype | SR | 0.0002 | -0.0003 | 0.0008 | 313 | 2519 | 3 | True |
+| stress | prototype | FAS | 0.0001 | 0.0001 | 0.0002 | 313 | 2519 | 3 | True |
+| stress | prototype | TDE_nosource | 0.0850 | 0.0810 | 0.0890 | 313 | 2519 | 3 | True |
+| stress | unrestricted | TDE | 0.1067 | 0.1024 | 0.1112 | 313 | 2519 | 3 | True |
+| stress | unrestricted | SUP | 0.0003 | 0.0002 | 0.0004 | 313 | 2519 | 3 | True |
+| stress | unrestricted | SR | 0.0030 | 0.0021 | 0.0040 | 313 | 2519 | 3 | True |
+| stress | unrestricted | FAS | 0.0002 | 0.0002 | 0.0003 | 313 | 2519 | 3 | True |
+| stress | unrestricted | TDE_nosource | 0.1004 | 0.0961 | 0.1049 | 313 | 2519 | 3 | True |
