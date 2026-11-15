@@ -164,3 +164,32 @@ Identical to protocol R1 (DINOv2 ViT-B/14, id-disjoint split, methods, evaluatio
 ## R2.3 Reporting
 - Per category: gate, image/pixel metrics, E1 seed-averaged effects with noise proxy, as R1. Across categories: the per-category effects side by side; no pooled significance test (categories differ in score scale). A category whose cross-view predictors fail the gate is reported as untested.
 - Known limits: one encoder; mint keeps only 94 training ids after the id-disjoint filter; the background rule was set per category from the data audit.
+
+# Protocol S1 — High-overlap stress test of the normal-prototype method (registered 2026-11-15, before any S1 feature, model or score exists)
+
+**Synthetic stress test, not evidence about physical contamination.** R1, R1-IJ and R2 found no measurable contamination with real camera pairs, so the method's purpose (resisting a defective source) could not be tested there. S1 builds the condition under which contamination is expected: a source that overlaps the target almost completely, so a predictor can copy target content, including a defect, from the source. Question: does restricting predictions to normal prototypes reduce defect suppression in that condition, and at what cost?
+
+## S1.1 Data and features
+- Real-IAD audiojack, 256 px release, id-disjoint split, object crop and DINOv2 ViT-B/14 448 px exactly as R1 (same feature cache for unaugmented images). Code: `notebooks/stress.ipynb`, which executes the definition cells of `notebooks/realiad.ipynb`.
+- **High-overlap source** A(x): the target's own cropped image under a random affine + photometric change: rotation U(-8, 8) degrees, translation U(-5%, 5%) per axis, scale U(0.93, 1.07), brightness and contrast factors U(0.9, 1.1); background fill as the crop. Source camera embedding = target camera.
+- **Synthetic defect** x' = `synth_defect(x)` from `realiad.ipynb` (darkened copied object patch), seed (0, image index), on the raw image; x and x' use the clean image's crop box. A(x') uses the same augmentation parameters as A(x), so the defect is in the corresponding place.
+
+## S1.2 Models
+- **Stress-trained** unrestricted and prototype predictors (S-unrestricted, S-prototype): R1 architecture and hyperparameters (120 epochs, k = 2048, temperature 1.0, source dropout 0.1); training pairs = (normal target x, source A(x)) with 2 precomputed augmentations per training image, one drawn per epoch. Seeds 0, 1, 2.
+- **R1 camera-trained** unrestricted and prototype predictors (seeds 0 to 2, already trained) evaluated under the same sources (no retraining).
+- References: no-source predictor and kNN (source-independent).
+
+## S1.3 Evaluations per defect-free test view x (OK sets and defect-free views of NG sets)
+- a = s(x' | A(x)) target-only defect; b = s(x' | A(x')) both views; c = s(x | A(x')) source-only defect; d = s(x | A(x)) normal; e = s(x' | none), f = s(x | none). Score = object top-1% as R1.
+- Physical (secondary): every test view t, s(t | A(t)) and s(t | none).
+
+## S1.4 Endpoints (per numeric id means, 95% id-cluster bootstrap, 2,000 resamples; seed-averaged per target first)
+- Target-defect effect TDE = mean(a - d). **Instrument check:** TDE interval above 0, else the model is reported as untested for S1.
+- Suppression SUP = mean(a - b) (positive = the defective source hides the target defect); **suppression ratio SR = SUP / TDE**; false-alarm shift FAS = mean(c - d).
+- **Primary comparison (H1):** SR(S-prototype) - SR(S-unrestricted) < 0, paired by id, bootstrap interval below 0. Same comparison reported for the R1 camera-trained models (secondary).
+- Cost: image AUROC with no source and with A(source) on physical defects; within-NG-set gate statistic with A(t) vs none.
+- Ratios only reported where the TDE interval excludes 0; absolute SUP, FAS and TDE always reported.
+
+## S1.5 Known limits
+- Synthetic defects and synthetic overlap: the result shows whether the mechanism works when copying is possible, not that real multi-view systems face this condition (R1/R2 suggest they do not on Real-IAD).
+- One category, one encoder, one defect generator.
