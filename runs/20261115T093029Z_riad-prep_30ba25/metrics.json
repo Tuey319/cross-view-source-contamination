@@ -1,0 +1,15 @@
+{
+ "masks": 1684,
+ "synth": 2231,
+ "clean_test": 2231,
+ "unrel": [
+  "bottle",
+  "cable",
+  "capsule",
+  "carpet",
+  "grid",
+  "hazelnut",
+  "leather",
+  "metal_nut"
+ ]
+}

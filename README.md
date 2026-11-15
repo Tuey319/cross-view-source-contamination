@@ -7,6 +7,7 @@ Experiments live in notebooks: **`notebooks/experiment.ipynb`** (M2AD Tube, prot
 | Path | Purpose |
 |---|---|
 | `notebooks/experiment.ipynb` | the whole experiment: data, features, baseline, predictors, scoring, validity gate, paired analysis, figures, Real-IAD check, ledger |
+| `notebooks/summary.ipynb` | reads saved Real-IAD gate and analysis outputs; one table and figure across categories and encoders (re-run after new runs) |
 | `docs/STATUS.md` | what ran, what the results show, what is blocked |
 | `docs/PROTOCOL.md` | protocol v1 and v2, each fixed before its outputs were seen |
 | `docs/DECISION_LOG.md` | chronological decisions and deviations |

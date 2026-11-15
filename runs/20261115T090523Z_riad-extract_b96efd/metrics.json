@@ -1,0 +1,17 @@
+{
+ "dataset": "Real-IAD",
+ "release": "realiad_256",
+ "category": "mint",
+ "name": "dinov2",
+ "hf_id": "facebook/dinov2-base",
+ "patch": 14,
+ "res": 448,
+ "crop": true,
+ "obj_thresh": 60,
+ "margin": 1.15,
+ "n": 4940,
+ "zip_bytes": 183813579,
+ "tokens": 1024,
+ "dim": 768,
+ "run_id": "20261115T090523Z_riad-extract_b96efd"
+}

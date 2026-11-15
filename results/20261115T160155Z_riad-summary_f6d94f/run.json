@@ -1,0 +1,12 @@
+{
+ "run_id": "20261115T160155Z_riad-summary_f6d94f",
+ "notebook": "notebooks/summary.ipynb",
+ "git_commit": "49439718e718a15ca8b600a3101ba58576a3298d",
+ "git_dirty": true,
+ "inputs": {
+  "realiad_audiojack_256_dinov2_448crop": "20261114T202516Z_riad-analyze_14f6c9",
+  "realiad_audiojack_256_ijepa_448crop": "20261115T090044Z_riad-analyze_68ff27",
+  "realiad_wooden_beads_256_dinov2_448crop": "20261115T115709Z_riad-analyze_470cb7",
+  "realiad_porcelain_doll_256_dinov2_448crop": "20261115T143206Z_riad-analyze_772933"
+ }
+}

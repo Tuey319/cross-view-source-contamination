@@ -1,0 +1,7 @@
+{
+ "end_utc": "2026-11-15T09:27:58.674752+00:00",
+ "status": "failed",
+ "seconds": 42.3,
+ "peak_gpu_mb": 2773,
+ "error": "MemoryError((23, 1024, 768), dtype('float16'))"
+}

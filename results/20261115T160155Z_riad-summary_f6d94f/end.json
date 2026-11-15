@@ -1,0 +1,1 @@
+{"status": "failed", "error": "ImportError: tabulate not installed (DataFrame.to_markdown); csv outputs written, md and figure not. Rerun as a new summary run."}

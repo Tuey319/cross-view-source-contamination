@@ -1,0 +1,279 @@
+[NbConvertApp] Converting notebook realiad.ipynb to notebook
+C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\__main__.py", line 5, in <module>
+    main()
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\jupyter_core\application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\traitlets\config\application.py", line 1075, in launch_instance
+    app.start()
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\exporters\exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\exporters\exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\exporters\notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\exporters\exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\exporters\exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\preprocessors\base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\preprocessors\execute.py", line 103, in preprocess
+    self.preprocess_cell(cell, resources, index)
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbconvert\preprocessors\execute.py", line 124, in preprocess_cell
+    cell = self.execute_cell(cell, index, store_history=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+class Predictor(nn.Module):
+    def __init__(self, mode, tokens, d_in, d=384, layers=4, heads=6, prototypes=None, tau=1.0, n_view=N_CAM):
+        super().__init__()
+        self.mode, self.tau = mode, tau
+        self.q_pos = nn.Parameter(torch.randn(tokens, d) * 0.02)
+        self.s_pos = nn.Parameter(torch.randn(tokens, d) * 0.02)
+        self.t_view, self.s_view = nn.Embedding(n_view, d), nn.Embedding(n_view, d)
+        self.s_proj = nn.Linear(d_in, d)
+        self.null = nn.Parameter(torch.randn(1, 1, d) * 0.02)
+        self.dec = nn.TransformerDecoder(nn.TransformerDecoderLayer(d, heads, 4 * d, dropout=0.0, batch_first=True, norm_first=True), layers)
+        self.norm = nn.LayerNorm(d)
+        if mode == "prototype":
+            self.register_buffer("protos", prototypes)
+            self.head = nn.Linear(d, prototypes.shape[0])
+        else:
+            self.head = nn.Linear(d, d_in)
+
+    def forward(self, src, sv, tv, drop=None):
+        B = tv.shape[0]
+        q = self.q_pos + self.t_view(tv)[:, None]
+        null = self.null.expand(B, 1, -1)
+        if src is None or self.mode == "nosource":
+            return self._out(self.norm(self.dec(q, null)))
+        mem = self.s_proj(src) + self.s_pos + self.s_view(sv)[:, None]
+        mask = torch.zeros(B, mem.shape[1] + 1, dtype=torch.bool, device=mem.device)
+        if drop is not None:
+            mask[:, :-1] = drop[:, None]
+        mask[:, -1] = True if drop is None else ~drop
+        return self._out(self.norm(self.dec(q, torch.cat([mem, null], 1), memory_key_padding_mask=mask)))
+
+    def _out(self, h):
+        o = self.head(h.float())
+        return o if self.mode != "prototype" else F.softmax(o / self.tau, -1) @ self.protos
+
+
+def patch_score(pred, tgt):
+    return 1 - F.cosine_similarity(pred.float(), tgt.float(), dim=-1)
+
+
+def kmeans(x, k, iters=25, seed=0):
+    g = torch.Generator(device=x.device).manual_seed(seed)
+    c = x[torch.randperm(len(x), generator=g, device=x.device)[:k]].clone()
+    for _ in range(iters):
+        a = torch.cat([(x[i:i + 65536] @ c.T).argmax(1) for i in range(0, len(x), 65536)])
+        c = F.normalize(torch.zeros_like(c).index_add_(0, a, x) + 1e-6 * c, dim=1)
+    return c
+
+
+class Pairs(torch.utils.data.Dataset):
+    """Target = one camera of a normal capture set; source = one of the other 4 cameras, uniformly."""
+    def __init__(self, sets, seed, train):
+        self.items = [r for r in ROWS if r["cset"] in sets]
+        self.train, self.seed, self.epoch = train, seed, 0
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, i):
+        r = self.items[i]
+        rng = np.random.default_rng((self.seed, self.epoch if self.train else 0, i))
+        sc = int(rng.choice([c for c in range(N_CAM) if c != r["cam"]]))
+        return KEY[(r["cset"], sc)], r["idx"], sc, r["cam"]
+
+
+def train(mode, seed=SEED):
+    cfg = dict(mode=mode, seed=seed, feat=FEAT_DIR.name, loss="object patches", train_sets=len(TRAIN_SETS), val_sets=len(VAL_SETS), **TRAIN)
+    hit = find_run(f"riad-train-{mode}", cfg)
+    if hit:
+        print(f"{mode}: cached {hit.name}"); return hit
+    resume = next((d for d in sorted(RUNS.glob(f"*_riad-train-{mode}_*"), reverse=True) if (d / "checkpoints/last.pt").exists()
+                   and _canon(json.loads((d / "run.json").read_text())["config"]) == _canon(cfg)), None)
+    with Run(f"riad-train-{mode}", cfg) as run:
+        torch.manual_seed(seed); np.random.seed(seed)
+        tr = np.asarray(TOKENS[:N_TRAIN]); fgw = torch.from_numpy(FG[:N_TRAIN]).cuda()
+        get = lambda idx: unit(tr, idx.numpy())
+        protos = None
+        if mode == "prototype":
+            ids = np.array([r["idx"] for r in ROWS if r["cset"] in TRAIN_SETS])
+            sel = np.sort(np.random.default_rng(seed).choice(ids, min(400, len(ids)), replace=False))
+            protos = kmeans(F.normalize(torch.from_numpy(tr[sel]).cuda().float().flatten(0, 1), dim=-1), TRAIN["k"], seed=seed)
+        model = Predictor(mode, T_TOK, D_TOK, TRAIN["width"], TRAIN["layers"], TRAIN["heads"], protos, TRAIN["tau"]).cuda()
+        opt = torch.optim.AdamW(model.parameters(), lr=TRAIN["lr"], weight_decay=0.05)
+        dtr, dva = Pairs(TRAIN_SETS, seed, True), Pairs(VAL_SETS, seed, False)
+        ltr = torch.utils.data.DataLoader(dtr, batch_size=TRAIN["batch"], shuffle=True, drop_last=True, generator=torch.Generator().manual_seed(seed))
+        lva = torch.utils.data.DataLoader(dva, batch_size=TRAIN["batch"])
+        sched = torch.optim.lr_scheduler.OneCycleLR(opt, TRAIN["lr"], total_steps=TRAIN["epochs"] * len(ltr), pct_start=0.05)
+        ck = run.dir / "checkpoints"; ck.mkdir()
+        ep0, best, hist = 0, float("inf"), []
+        if resume:
+            st = torch.load(resume / "checkpoints/last.pt", weights_only=True)
+            model.load_state_dict(st["model"]); opt.load_state_dict(st["opt"]); sched.load_state_dict(st["sched"])
+            ep0, best, hist = st["epoch"] + 1, st["best"], st["hist"]; print("resumed from", resume.name, "at epoch", ep0)
+
+        def loss_of(batch, training):
+            s, t, sv, tv = batch
+            drop = (torch.rand(len(s)) < TRAIN["src_drop"]).cuda() if training else None
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                pred = model(get(s), sv.cuda(), tv.cuda(), drop)
+            w = fgw[t.cuda()].float()
+            return (patch_score(pred, get(t)) * w).sum() / w.sum()
+
+        for ep in range(ep0, TRAIN["epochs"]):
+            dtr.epoch = ep; model.train(); tl = []
+            for batch in ltr:
+                loss = loss_of(batch, True)
+                opt.zero_grad(set_to_none=True); loss.backward(); nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step(); sched.step()
+                tl.append(loss.item())
+            model.eval()
+            with torch.no_grad():
+                vl = float(np.mean([loss_of(b, False).item() for b in lva]))
+            hist.append(dict(epoch=ep, train_loss=float(np.mean(tl)), val_loss=vl))
+            st = dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), epoch=ep, best=min(best, vl), hist=hist)
+            torch.save(st, ck / "last.pt")
+            if vl < best:
+                best = vl; torch.save(st, ck / "best.pt")
+            run.save("history.json", hist)
+            if ep % 20 == 19 or ep == TRAIN["epochs"] - 1:
+                print(f"{mode} epoch {ep}: train {hist[-1]['train_loss']:.4f} val {vl:.4f}")
+        run.save("metrics.json", dict(best_val_loss=best, epochs_done=len(hist), mode=mode, seed=seed))
+        del tr, model, opt; gc.collect(); torch.cuda.empty_cache()
+    return run.dir
+
+
+def load_model(run_dir):
+    cfg = json.loads((run_dir / "run.json").read_text())["config"]
+    st = torch.load(run_dir / "checkpoints/best.pt", weights_only=True)["model"]
+    m = Predictor(cfg["mode"], T_TOK, D_TOK, cfg["width"], cfg["layers"], cfg["heads"], st.get("protos"), cfg["tau"])
+    m.load_state_dict(st)
+    return m.cuda().eval(), cfg
+
+
+TRAINED = {(m, SEED): train(m) for m in MODES}
+fig, ax = plt.subplots(figsize=(6.5, 3))
+for (m, s), d in TRAINED.items():
+    h = pd.DataFrame(json.loads((d / "history.json").read_text()))
+    ax.plot(h.epoch, h.val_loss, color=COL[m], lw=1.5, label=f"{NAME[m]} seed {s} (best {h.val_loss.min():.4f})")
+ax.set_xlabel("epoch"); ax.set_ylabel("validation loss (object patches)"); ax.grid(axis="y", color="#e1e0d9", lw=.5)
+ax.legend(frameon=False, fontsize=7); plt.show()
+------------------
+
+----- stdout -----
+[run] 20261115T090851Z_riad-train-nosource_31b6b7
+----- stdout -----
+nosource epoch 19: train 0.2315 val 0.2247
+----- stdout -----
+nosource epoch 39: train 0.1483 val 0.1455
+----- stdout -----
+nosource epoch 59: train 0.1432 val 0.1412
+----- stdout -----
+nosource epoch 79: train 0.1418 val 0.1396
+----- stdout -----
+nosource epoch 99: train 0.1408 val 0.1389
+----- stdout -----
+nosource epoch 119: train 0.1407 val 0.1388
+----- stdout -----
+[run] 20261115T090851Z_riad-train-nosource_31b6b7 completed in 487.7 s
+----- stdout -----
+[run] 20261115T091659Z_riad-train-unrestricted_c1a76d
+----- stdout -----
+unrestricted epoch 19: train 0.2629 val 0.2638
+----- stdout -----
+unrestricted epoch 39: train 0.1560 val 0.1531
+----- stdout -----
+unrestricted epoch 59: train 0.1443 val 0.1429
+----- stdout -----
+unrestricted epoch 79: train 0.1409 val 0.1402
+----- stdout -----
+unrestricted epoch 99: train 0.1391 val 0.1392
+----- stdout -----
+unrestricted epoch 119: train 0.1389 val 0.1391
+----- stdout -----
+[run] 20261115T091659Z_riad-train-unrestricted_c1a76d completed in 584.0 s
+----- stdout -----
+[run] 20261115T092716Z_riad-train-prototype_2de134
+----- stdout -----
+[run] 20261115T092716Z_riad-train-prototype_2de134 failed in 42.3 s
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mMemoryError[39m                               Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[7][39m[32m, line 132[39m
+[32m    128[39m     m.load_state_dict(st)
+[32m    129[39m     [38;5;28;01mreturn[39;00m m.cuda().eval(), cfg
+[32m--> [39m[32m132[39m TRAINED = [43m{[49m[43m([49m[43mm[49m[43m,[49m[43m [49m[43mSEED[49m[43m)[49m[43m:[49m[43m [49m[43mtrain[49m[43m([49m[43mm[49m[43m)[49m[43m [49m[38;5;28;43;01mfor[39;49;00m[43m [49m[43mm[49m[43m [49m[38;5;129;43;01min[39;49;00m[43m [49m[43mMODES[49m[43m}[49m
+[32m    133[39m fig, ax = plt.subplots(figsize=([32m6.5[39m, [32m3[39m))
+[32m    134[39m [38;5;28;01mfor[39;00m (m, s), d [38;5;129;01min[39;00m TRAINED.items():
+
+[36mCell[39m[36m [39m[32mIn[7][39m[32m, line 132[39m, in [36m<dictcomp>[39m[34m(.0)[39m
+[32m    128[39m     m.load_state_dict(st)
+[32m    129[39m     [38;5;28;01mreturn[39;00m m.cuda().eval(), cfg
+[32m--> [39m[32m132[39m TRAINED = {(m, SEED): [43mtrain[49m[43m([49m[43mm[49m[43m)[49m [38;5;28;01mfor[39;00m m [38;5;129;01min[39;00m MODES}
+[32m    133[39m fig, ax = plt.subplots(figsize=([32m6.5[39m, [32m3[39m))
+[32m    134[39m [38;5;28;01mfor[39;00m (m, s), d [38;5;129;01min[39;00m TRAINED.items():
+
+[36mCell[39m[36m [39m[32mIn[7][39m[32m, line 105[39m, in [36mtrain[39m[34m(mode, seed)[39m
+[32m    103[39m dtr.epoch = ep; model.train(); tl = []
+[32m    104[39m [38;5;28;01mfor[39;00m batch [38;5;129;01min[39;00m ltr:
+[32m--> [39m[32m105[39m     loss = [43mloss_of[49m[43m([49m[43mbatch[49m[43m,[49m[43m [49m[38;5;28;43;01mTrue[39;49;00m[43m)[49m
+[32m    106[39m     opt.zero_grad(set_to_none=[38;5;28;01mTrue[39;00m); loss.backward(); nn.utils.clip_grad_norm_(model.parameters(), [32m1.0[39m); opt.step(); sched.step()
+[32m    107[39m     tl.append(loss.item())
+
+[36mCell[39m[36m [39m[32mIn[7][39m[32m, line 98[39m, in [36mtrain.<locals>.loss_of[39m[34m(batch, training)[39m
+[32m     96[39m drop = (torch.rand([38;5;28mlen[39m(s)) < TRAIN[[33m"[39m[33msrc_drop[39m[33m"[39m]).cuda() [38;5;28;01mif[39;00m training [38;5;28;01melse[39;00m [38;5;28;01mNone[39;00m
+[32m     97[39m [38;5;28;01mwith[39;00m torch.autocast([33m"[39m[33mcuda[39m[33m"[39m, dtype=torch.bfloat16):
+[32m---> [39m[32m98[39m     pred = model([43mget[49m[43m([49m[43ms[49m[43m)[49m, sv.cuda(), tv.cuda(), drop)
+[32m     99[39m w = fgw[t.cuda()].float()
+[32m    100[39m [38;5;28;01mreturn[39;00m (patch_score(pred, get(t)) * w).sum() / w.sum()
+
+[36mCell[39m[36m [39m[32mIn[7][39m[32m, line 75[39m, in [36mtrain.<locals>.<lambda>[39m[34m(idx)[39m
+[32m     73[39m torch.manual_seed(seed); np.random.seed(seed)
+[32m     74[39m tr = np.asarray(TOKENS[:N_TRAIN]); fgw = torch.from_numpy(FG[:N_TRAIN]).cuda()
+[32m---> [39m[32m75[39m get = [38;5;28;01mlambda[39;00m idx: [43munit[49m[43m([49m[43mtr[49m[43m,[49m[43m [49m[43midx[49m[43m.[49m[43mnumpy[49m[43m([49m[43m)[49m[43m)[49m
+[32m     76[39m protos = [38;5;28;01mNone[39;00m
+[32m     77[39m [38;5;28;01mif[39;00m mode == [33m"[39m[33mprototype[39m[33m"[39m:
+
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 25[39m, in [36munit[39m[34m(arr, idx, offset)[39m
+[32m     23[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34munit[39m(arr, idx, offset=[32m0[39m):
+[32m     24[39m     u, inv = np.unique(np.asarray(idx), return_inverse=[38;5;28;01mTrue[39;00m)
+[32m---> [39m[32m25[39m     [38;5;28;01mreturn[39;00m F.normalize(torch.from_numpy(np.asarray([43marr[49m[43m[[49m[43mu[49m[43m [49m[43m-[49m[43m [49m[43moffset[49m[43m][49m)).cuda().float(), dim=-[32m1[39m)[torch.from_numpy(inv).cuda()]
+
+[31mMemoryError[39m: Unable to allocate 34.5 MiB for an array with shape (23, 1024, 768) and data type float16
+
