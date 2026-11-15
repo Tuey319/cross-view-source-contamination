@@ -146,3 +146,21 @@ Identical to protocol R1 (same category, release, split, crop, methods, evaluati
 - Predictor hyperparameters unchanged (width 384; the input projection takes 1,280 dimensions). No tuning on test data.
 - Code: `notebooks/realiad.ipynb` with `RIAD_ENC=ijepa`, executed to `notebooks/realiad_ijepa.ipynb`.
 - Known limit: hyperparameters were set for DINOv2; a gate failure here would not show that I-JEPA features cannot work.
+
+# Protocol R2 — Real-IAD view swap, more categories and 512 px (registered 2026-11-15, before any R2 feature, model or score exists)
+
+Identical to protocol R1 (DINOv2 ViT-B/14, id-disjoint split, methods, evaluations, gate, stopping rule with seeds 1 and 2 for passing cross-view predictors, contrast, controls) except the data and the object rule. Code: `notebooks/realiad.ipynb` with `RIAD_CAT` / `RIAD_RELEASE`, executed to `notebooks/realiad_<category>.ipynb` and `notebooks/realiad_audiojack_512.ipynb`.
+
+## R2.1 Category selection (metadata only, no scores)
+- Ranking: categories by the number of numeric ids that have at least one NG test capture set containing both a defect view and a defect-free view (computed from `realiad_jsons`): mint 357, wooden_beads 192, porcelain_doll 187, plastic_plug 181, toothbrush 175, switch 173, mounts 171, ... (audiojack 135, already done).
+- Take the first 4 in rank order that pass an object-mask check on 200 random images (seed 2): (a) median fraction of 3-pixel border marked as object ≤ 0.05 under the category's background rule; (b) visual check that the object mask covers the whole part.
+- Outcome: mint, wooden_beads, porcelain_doll **included**; plastic_plug **excluded** (grey table surface visible in side views, border object fraction 0.24 at threshold 60); toothbrush **excluded** (black bristles on black background fall outside the mask, so bristle defects would be ignored by the object-only score); switch **included** (rank 6).
+- Resolution check: audiojack `realiad_512` (same split and settings as R1; images resized to the same 448 px crop).
+
+## R2.2 Object rule
+- White background (audiojack, switch): object = mean grey < 200, as R1; crop padded with white.
+- Black background (mint, wooden_beads, porcelain_doll): object = max(R, G, B) > 60; crop padded with black. Threshold chosen from border statistics at 40 / 60 / 80 before any feature exists.
+
+## R2.3 Reporting
+- Per category: gate, image/pixel metrics, E1 seed-averaged effects with noise proxy, as R1. Across categories: the per-category effects side by side; no pooled significance test (categories differ in score scale). A category whose cross-view predictors fail the gate is reported as untested.
+- Known limits: one encoder; mint keeps only 94 training ids after the id-disjoint filter; the background rule was set per category from the data audit.

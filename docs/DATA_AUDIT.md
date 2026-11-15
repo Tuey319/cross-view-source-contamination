@@ -51,6 +51,15 @@ Used in protocol R1 (D021): audiojack 256 px, id-disjoint split (247 train ids, 
 | Lighting metadata / illumination variation | No | no field; single ring light per paper |
 | Pose stability between sessions | No | placement visibly shifts between sessions |
 
+### 1.4 Backgrounds and object masks (R2 audit, 2026-11-15)
+
+Downloaded with the user's Hugging Face login, revision `6713deac4c5fb286c2139b2d674258a25af5ddde` (sha256):
+`realiad_256/mint.zip` b4d0244a158e4dbd38f6c695f8fc2c9cb745581156fbac183b349f574f31e360; `wooden_beads.zip` dd6ef1cfc70dba25ed6b636e37a62d0fd0760116891fb4c1ded74ae844e336c4; `porcelain_doll.zip` 278e9e132b702857211e864fa6dc7dc5b88874023d395d492521474e5fa040b5; `plastic_plug.zip` 34f88eca6d3a9e23a894a9c83bf15812a915709b036ae41f22bdb198aeb334c8; `toothbrush.zip` dafb79bac0b16f2386cf7d62748d800131154dbbbb14b6cb11a74758c571dff3; `switch.zip` 4d19b1ba2e2f5efe72e36218af31693c3b4bc56c13cc3f6490c7a0e06e7d8e96; `mounts.zip` 219472e066b4e5e4ee505a746fa93f5c6e56fa8afc54660366d7c5c8f5c45dcc; `realiad_512/audiojack.zip` 1b82e7fdf859e238e93f36c908e75685c0bdc77104d75e640f357362b702b1e3.
+
+- Backgrounds differ by category: audiojack and switch are white; mint, wooden_beads, porcelain_doll, plastic_plug, toothbrush and mounts are black (border median grey 0 to 22). The R1 rule (grey < 200) marks almost the whole frame as object on black backgrounds, so R1 does not transfer unchanged.
+- On black: max(R, G, B) > 60 isolates the part for mint, wooden_beads, porcelain_doll and mounts (border object fraction median 0.000). It fails for plastic_plug (grey table in side views) and toothbrush (black bristles drop out of the mask).
+- All categories: 256 x 256 (or 512 x 512) images, about 5,000 per category, 5 cameras.
+
 ## 2. M2AD — audited (metadata for all 10 categories; images for Tube only)
 
 | Item | Finding | Source |
