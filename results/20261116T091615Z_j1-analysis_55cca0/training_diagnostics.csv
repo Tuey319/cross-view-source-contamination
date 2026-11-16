@@ -1,0 +1,2 @@
+arm,run,steps,minutes,first_val_main,last_val_main,last_zstd,last_var,collapsed,encoder_sha256
+A-jepa,20261116T054718Z_j1-adapt-jepa_844f6a,12200,62,0.1933746114373207,0.08616162650287151,1.0132991075515747,0.000424705445766449,False,5b0f7a82e031

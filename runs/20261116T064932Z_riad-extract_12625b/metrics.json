@@ -1,0 +1,20 @@
+{
+ "dataset": "Real-IAD",
+ "release": "realiad_256",
+ "category": "audiojack",
+ "name": "adapt-jepa-844f6a",
+ "hf_id": "facebook/dinov2-base",
+ "patch": 14,
+ "res": 448,
+ "ckpt": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)\\runs\\20261116T054718Z_j1-adapt-jepa_844f6a\\encoder.pt",
+ "sha256": "5b0f7a82e03123bdbc44a535b59d78214dc9ad24340ea0b28fa5aad62f85662a",
+ "adapt_run": "20261116T054718Z_j1-adapt-jepa_844f6a",
+ "crop": true,
+ "obj_thresh": 200,
+ "margin": 1.15,
+ "n": 4760,
+ "zip_bytes": 91488387,
+ "tokens": 1024,
+ "dim": 768,
+ "run_id": "20261116T064932Z_riad-extract_12625b"
+}

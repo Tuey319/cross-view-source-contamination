@@ -1,0 +1,28 @@
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index d323296..676bdf1 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -442,3 +442,13 @@
+ {"run_id": "20261116T054323Z_j1-adapt-xjepa_dede14", "utc": "2026-11-16T05:43:35.562053+00:00", "name": "j1-adapt-xjepa", "command": "notebooks/realiad.ipynb", "git_commit": "9bbef45a67bd71c5fd100e0521348198bbb602ec", "git_dirty": true, "status": "interrupted", "seconds": 11.5, "peak_gpu_mb": 3671, "error": "KeyboardInterrupt('smoke stop after 10 steps')"}
+ {"run_id": "20261116T054335Z_j1-adapt-xjepa_822d53", "utc": "2026-11-16T05:43:41.788952+00:00", "name": "j1-adapt-xjepa", "command": "notebooks/realiad.ipynb", "git_commit": "9bbef45a67bd71c5fd100e0521348198bbb602ec", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T054335Z_j1-adapt-xjepa_822d53", "utc": "2026-11-16T05:43:55.045748+00:00", "name": "j1-adapt-xjepa", "command": "notebooks/realiad.ipynb", "git_commit": "9bbef45a67bd71c5fd100e0521348198bbb602ec", "git_dirty": true, "status": "completed", "seconds": 13.2, "peak_gpu_mb": 4397, "error": null}
++{"run_id": "20261116T054718Z_j1-adapt-jepa_844f6a", "utc": "2026-11-16T05:47:20.182081+00:00", "name": "j1-adapt-jepa", "command": "notebooks/realiad.ipynb", "git_commit": "d0ef2cb96672f05976685ef4f39aecc1c887aa87", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T054718Z_j1-adapt-jepa_844f6a", "utc": "2026-11-16T06:49:02.456046+00:00", "name": "j1-adapt-jepa", "command": "notebooks/realiad.ipynb", "git_commit": "d0ef2cb96672f05976685ef4f39aecc1c887aa87", "git_dirty": true, "status": "completed", "seconds": 3702.3, "peak_gpu_mb": 2343, "error": null}
++{"run_id": "20261116T064932Z_riad-extract_12625b", "utc": "2026-11-16T06:49:40.610365+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T064932Z_riad-extract_12625b", "utc": "2026-11-16T06:51:14.474470+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "completed", "seconds": 93.9, "peak_gpu_mb": 890, "error": null}
++{"run_id": "20261116T065115Z_riad-prep_e1e368", "utc": "2026-11-16T06:51:16.316428+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T065115Z_riad-prep_e1e368", "utc": "2026-11-16T06:52:31.740279+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "completed", "seconds": 75.4, "peak_gpu_mb": 892, "error": null}
++{"run_id": "20261116T065232Z_riad-knn_5785d1", "utc": "2026-11-16T06:52:34.142688+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T065232Z_riad-knn_5785d1", "utc": "2026-11-16T06:53:08.332523+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "completed", "seconds": 34.2, "peak_gpu_mb": 518, "error": null}
++{"run_id": "20261116T065308Z_riad-train-nosource_b83236", "utc": "2026-11-16T06:53:08.918626+00:00", "name": "riad-train-nosource", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T065308Z_riad-train-nosource_b83236", "utc": "2026-11-16T07:05:47.657382+00:00", "name": "riad-train-nosource", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "completed", "seconds": 758.7, "peak_gpu_mb": 2168, "error": null}
+ M runs/ledger.jsonl
+?? notebooks/jepa_adapt_audiojack_jepa.ipynb
+?? runs/20261116T054718Z_j1-adapt-jepa_844f6a/
+?? runs/20261116T064932Z_riad-extract_12625b/
+?? runs/20261116T065115Z_riad-prep_e1e368/
+?? runs/20261116T065232Z_riad-knn_5785d1/
+?? runs/20261116T065308Z_riad-train-nosource_b83236/
+?? runs/_j1_chain.done
+?? runs/_j1_eval_audiojack_jepa.log
+?? runs/_j1_train_audiojack_jepa.log
