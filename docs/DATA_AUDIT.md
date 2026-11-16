@@ -108,3 +108,11 @@ Downloaded with the user's Hugging Face login, revision `6713deac4c5fb286c2139b2
 ## 4. Controlled capture dataset
 
 - Does not exist yet. It is the only route to (a) a true same-specimen clean-to-defective source swap and (b) a true re-capture noise floor. Nothing in this repository substitutes for it.
+
+### 1.5 Full background audit of all 30 Real-IAD 256 px categories (2026-11-16)
+- The remaining 22 categories were downloaded at the pinned revision (sha256 per file in `runs/_download_realiad_rest.jsonl`). DINOv2-large is saved under `data/models/dinov2-large` (revision 47b73eefe95e8d44ec3623f8890bd894b6ea2d6c; the HF cache symlink failed on Windows, so a local directory is used).
+- Automatic audit (`notebooks/bg_audit.py`, `results/20261116T181017Z_bg-audit_49c36f/bg_audit.json`, contact sheets per category): 40 training images per category.
+  - Black background: bottle_cap, eraser, fire_hood, mint, mounts, plastic_plug, porcelain_doll, regulator, rolled_strip_base, tape, terminalblock, toothbrush, toy, toy_brick, u_block, vcpill, wooden_beads, zipper.
+  - White background: audiojack, button_battery, end_cap, pcb, plastic_nut, switch, transistor1, usb.
+  - Fail automatically: phone_battery (grey, the part fills the frame), sim_card_set and usb_adaptor (border marked object), woodstick (grey), zipper (border object 0.068).
+- Visual review excluded: toothbrush (bristles drop out), pcb and usb (light or metal parts drop out on white), plastic_plug (R2 audit). Kept with a note: button_battery (part of the shiny rim lost in side views), transistor1 (thin pins partly lost).

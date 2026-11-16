@@ -221,3 +221,18 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - P3b (C: A-jepa < F0) supported, -3.19 [-3.38, -3.00].
   - **P1 (cross-view set retrieval R) untestable:** R = 0 for every encoder. The added post-hoc diagnostic shows the nearest neighbour is from the same camera for 100% of queries, so image-level features are dominated by viewpoint for all encoders. The post-hoc R_xcam (retrieval among other cameras) is about 1% for all arms; A-xjepa minus F0 = -0.002 [-0.008, +0.004].
 - Reading: all adaptation arms reduce local defect contrast, and cross-view JEPA reduces it most (about 10× below F0), which matches its below-chance AUROC. The proposed *mechanism* (view invariance) is not supported by the measurements: it is untestable with R, and R_xcam shows no change. Homogeneity is highest for the non-predictive control, so homogeneity alone does not explain the ordering (A-inv has the highest H but the second-highest C, while its image AUROC is below A-jepa's).
+
+### D031 — Overnight plan while the user sleeps ("make the decisions for me"): confirm the JEPA pattern properly, then a frozen-encoder JEPA-style scorer
+- The user asked for research towards a novel result where JEPA beats DINOv2, then went to sleep and delegated decisions.
+- Literature (2026-11-16):
+  - Dinomaly (CVPR 2025) reconstructs frozen DINOv2 middle-layer features (Real-IAD I-AUROC 89.3).
+  - INP-Former (CVPR 2025) builds normal prototypes from the test image itself.
+  - "The JEPA Predictor" (arXiv:2607.16274) completes masked features with a frozen JEPA predictor (not anomaly detection).
+  - No paper found on masked *cross-view* latent prediction for multi-view anomaly detection.
+  - Lesson combined with J1/D030: keep the encoder frozen and use middle layers.
+- Early diagnosis result: `jepa:short` (10% of the steps) kNN 0.683 is **worse** than the full A-jepa (0.773). The damage happens early, consistent with the covariance term dominating the first steps. The no-VIC variants (queued) test this.
+- Plan:
+  1. J2c (registered above): confirmatory, 16 untouched categories, with DINOv2-L as a size control. The J2 pattern can then count as evidence or be dropped.
+  2. The no-VIC diagnosis variants (running).
+  3. Protocol P1 (to be registered before running): a frozen-feature masked latent predictor (JEPA-style scorer), within-view and cross-view, fused with kNN; dev/eval split by id; contamination test on the cross-view version.
+- Data: all 30 categories now downloaded and audited (DATA_AUDIT 1.5).

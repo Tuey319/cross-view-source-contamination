@@ -261,3 +261,28 @@ Exploratory and mechanistic, on saved audiojack 256 px features of F0 (frozen DI
 - P3: C(A-xjepa) < C(A-jepa) < C(F0).
 
 Each prediction holds if the paired difference's interval excludes 0 in the stated direction. Supporting all three = mechanism supported; any reversed = hypothesis contradicted. Mixed results are reported as mixed. No other quantities are added after seeing the results without an "added post hoc" label.
+
+# Protocol J2c — Confirmatory test of the J2 background pattern on untouched categories, with a model-size control (registered 2026-11-16, before any J2c output)
+
+Code: `notebooks/j2c_confirm.ipynb`. J2 (D029) suggested, post hoc, that frozen I-JEPA ViT-H beats DINOv2 ViT-B at 2/3 depth on black-background categories but not on white ones. The layer (`d67`) and the hypothesis both came from looking at J2 test results, so they are confirmed here only on categories that no earlier analysis touched.
+
+## J2c.1 Design
+- **Categories:** all Real-IAD 256 px categories that (a) pass the automatic background audit `results/20261116T181017Z_bg-audit_49c36f/` (polarity black or white, border object fraction ≤ 0.05, object fraction 0.02 to 0.85, every camera ≥ 0.01), (b) pass a visual review of the mask contact sheets, and (c) were not evaluated before (excluding audiojack, wooden_beads, porcelain_doll, switch, mint).
+  - Visual exclusions: toothbrush (bristles drop out), pcb and usb (light or metal parts drop out on the white background), plastic_plug (R2 audit: grey table in side views).
+  - Result: 16 categories, **12 black-background** (bottle_cap, eraser, fire_hood, mounts, regulator, rolled_strip_base, tape, terminalblock, toy, toy_brick, u_block, vcpill) and **4 white-background** (button_battery, end_cap, plastic_nut, transistor1).
+- **Encoders, all frozen at 448 px on the object crop (rule by audited polarity):**
+  - DINOv2 ViT-B/14 (`facebook/dinov2-base`);
+  - **DINOv2 ViT-L/14 (`facebook/dinov2-large`, revision 47b73ee, size control)**;
+  - I-JEPA ViT-H/14 (`facebook/ijepa_vith14_1k` at f157467).
+- **Layers:** `d67` (hidden state round(2/3 × L): DINOv2-B block 8, DINOv2-L block 16, I-JEPA block 21) and `last`.
+- **Detector:** kNN exactly as R1 (10% patch bank of training-set images with rng 0; 1 − max cosine; top-1% object patches).
+
+## J2c.2 Hypotheses and decision rules
+- **Per category:** I-JEPA-H minus reference at d67, paired 95% id-cluster bootstrap (2,000 resamples), for reference = DINOv2-B and DINOv2-L.
+- **H1 (primary):** over the 12 black-background categories, the mean per-category difference (I-JEPA-H d67 minus reference d67) has a 95% bootstrap-over-categories interval above 0, **and** a one-sided sign test gives p < 0.05. This must hold for **both** references.
+  - If it holds for DINOv2-B but not DINOv2-L, the result is reported as "explained by model size".
+- **H2 (secondary):** the same on the 4 white-background categories. Expected: no advantage (too few categories for a strong claim; descriptive).
+- **Secondary:** the same comparisons at `last`; per-category tables. Nothing else is selected or tuned.
+
+## J2c.3 Known limits
+kNN detector only; one checkpoint per family; I-JEPA ViT-H (632M) is still larger than DINOv2-L (304M); background polarity is confounded with whatever else differs between those categories (object material, colour), so a positive H1 shows an association with category type, not that the background causes it.
