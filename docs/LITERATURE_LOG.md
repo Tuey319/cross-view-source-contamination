@@ -40,11 +40,31 @@ Search log (queries and outcome) is at the bottom. This is a focused screen, not
 
 **Venue checks (2026-11-16):** GLAD arXiv abstract page has no Comments or Journal-ref; the ACM DL page (DOI 10.1145/3767308.3835123) returned 403, so the ACM MM '26 status rests only on the arXiv HTML header block (keep as PR-claimed). M2AD: Pattern Recognition acceptance (2026-04-01) stated only in the authors' GitHub README; arXiv has no Journal-ref; no volume, pages or DOI found. PADFormer: "Accepted to ECCV 2026 (oral)" only in the arXiv comment; arXiv author list confirmed as Ruiqi Wang, Yiming Qian, Fenggen Yu, Yuxuan Lu, Dakuo Wang, Hao Zhang, Jing Huang. PIAD: CVF page returned 403, not verified.
 
+**Additional related work found 2026-11-16 (search-result level unless marked; statuses not verified against proceedings):**
+
+| Key | Citation / ID | Relevance | Check level |
+|---|---|---|---|
+| Dinomaly | "Dinomaly: The Less Is More Philosophy in Multi-Class Unsupervised Anomaly Detection", arXiv:2405.14325 (CVPR 2025 per search results) | Frozen DINOv2 ViT-B/14 (with registers) middle layers, linear-attention decoder with a noisy bottleneck (dropout 0.2; 0.4 on Real-IAD), loose reconstruction. Real-IAD multi-class I-AUROC 89.3, P-AUROC 98.8, AUPRO 93.9; 50k iterations on Real-IAD. **Strong frozen-DINOv2 reconstruction baseline.** | search result + arXiv HTML snippet |
+| Dinomaly2 | arXiv:2510.17611 | Reports 94.9% object-level AUROC on Real-IAD and 94.6% on MANTA in a multi-view setting. | search result |
+| INP-Former | Luo, W., Cao, Y., et al. "Exploring Intrinsic Normal Prototypes within a Single Image for Universal Anomaly Detection", CVPR 2025, pp. 9974-9983, arXiv:2503.02424; INP-Former++ arXiv:2506.03660 | Normal prototypes extracted from the test image itself guide reconstruction. **Prior art for "prototype-restricted reconstruction"; the thesis prototypes come from training normals (and the cross-view angle is different).** | search result (IEEE DOI listed) |
+| MMR | "Industrial Anomaly Detection with Domain Shift: A Real-world Dataset and Masked Multi-scale Reconstruction", arXiv:2304.02216 | Masks ViT patch embeddings and recovers frozen pretrained (ResNet-50) multi-scale features of the masked patches; scores the discrepancy. **Prior art for within-view masked feature prediction (P1-WV is not novel as an architecture).** | search result |
+| MFRNet | "Multi-feature Reconstruction Network using Crossed-mask Restoration", arXiv:2404.13273 | Crossed-mask restoration in a frozen backbone's feature space (VGG16). Prior art, as for MMR. | search result |
+| IMMoE | "Incomplete Multi-View Anomaly Detection via Mixture of View Experts Fusion", arXiv:2607.19032 (ECCV 2026 poster page) | Masks 50% of target areas per view (RIMAD, built from Real-IAD); cross-view expert fusion guides single-view reconstruction. **Closest prior art to P1-XV (cross-view-guided reconstruction).** | search result |
+| Intra-view decoupling / inter-view fusion | AAAI 2025 (OJS article 33349; OpenReview iFOO7DGw3V) | View-wise dropout and masked-view cross-attention on Real-IAD (missing views). | search result |
+| MATCH | arXiv:2606.24375 (ECCV 2026) | Flow matching for multi-view AD; S-AUROC 95.63 on Real-IAD per search snippet. | search result |
+| The JEPA Predictor | arXiv:2607.16274 | A frozen JEPA predictor reused to complete masked features of other encoders (CLIP, DINOv2, MAE via linear projection). Not anomaly detection. | search result |
+| SubspaceAD | (2025, venue unverified) | Training-free frozen DINOv2 patch features with a normal-subspace residual. | search result |
+| SwinAD | arXiv:2607.14534 | Critique: Dinomaly's maps are broad (high P-AUROC, lower AP/F1). | search result |
+
 ## C. Novelty position after this screen
 
 - Nothing found so far performs the thesis's central measurement: fixed target, clean-vs-defective source swap, paired score change. GLAD (the closest work) studies the opposite direction of flow (normal cues suppressing the target's anomaly signal) and does not run a source swap.
 - This is **absence of evidence in a limited screen** (4 search queries, 1 full text read). PAR (arXiv:2611.12477, four days old at access, keyword-screened only) and the few-shot "support-set contamination" literature have not been read. The claim "no prior source-swap study" must stay hedged exactly as the proposal already hedges it.
 - **Update 2026-11-16:** PAR now read in full; it tests missing views, not defective ones, and does not cite GLAD. Five further searches (rows 10 to 14) found no source-swap or defective-source-view study. The hedged claim stands: *in this screen, no prior work holds a target view fixed and swaps a clean source view for a defective one.* Still a limited screen (not systematic); GLAD, GeoMAD, VSAD, MATCH, Multi-Flow, MVMCAD not all read end to end.
+- **Update after the 2026-11-16 second screen:** masked feature prediction on frozen features (MMR, MFRNet) and cross-view-guided reconstruction (IMMoE, AAAI 2025 masked-view attention) exist. **P1's architectures are therefore not claimed as novel.** What remains unclaimed in this screen:
+  - (i) the fixed-target clean-vs-defective source-swap measurement (R1, R2, S1, P1-E1);
+  - (ii) the finding that JEPA-style adaptation of DINOv2 on in-domain normals destroys defect sensitivity, worst for the cross-view objective (J1, M1);
+  - (iii) the frozen I-JEPA vs DINOv2 comparison by background type (J2, J2c, pending).
 - **JEPA in IAD is not new:** EPAR (WACV 2027) already uses JEPA-style masked embedding prediction to adapt encoders for industrial AD. A JEPA-based contribution must therefore be framed as *cross-view* conditioned latent prediction (absent from EPAR) and compared against EPAR-style within-image adaptation, not claimed as the first JEPA anomaly detector.
 - Reference-based / few-shot AD with a defective reference: one query found no paper testing it directly (closest: adversarial robustness of the support set, arXiv:2510.13643; anomalous samples used deliberately, arXiv:2507.23712). Not conclusive.
 
