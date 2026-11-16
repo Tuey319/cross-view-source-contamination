@@ -1,6 +1,6 @@
 # Design draft: a predictor that can leak (protocol B1)
 
-Date 2026-11-16. Status: **draft written autonomously while the user was away (D025); not approved, nothing built.**
+Date 2026-11-16. Status: **approved by the user 2026-11-16 ("we should also do this") with the proposed thresholds; not yet built.**
 
 ## Why
 

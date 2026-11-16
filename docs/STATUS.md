@@ -19,6 +19,15 @@ Last updated 2026-11-16. Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 
 
 Per-category notebooks: `notebooks/realiad_<category>.ipynb` (Findings cell 10 in each); stress test `notebooks/stress.ipynb`; cross-category `notebooks/summary.ipynb`.
 
+## To-do (agreed with the user 2026-11-16)
+
+GPU work runs in this order after the queued J1 runs (A-xjepa evaluation, I-JEPA ViT-H memory probe, D026 diagnosis variants):
+
+1. **B1, a predictor that can leak** (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`). The user approved the draft on 2026-11-16 with the proposed thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 threshold = at least half of the leak removed. Register the protocol before running. About 2.5 h of GPU.
+2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h.
+3. **J1 replication on wooden_beads and mint** (registered in J1.3). About 12 to 14 h per category with the full pipeline.
+4. **Own same-part before/after capture (user, physical).** Photograph the same parts clean and then with a real defect, from fixed camera positions, plus repeated clean captures for a true re-capture noise floor. Claude writes the capture protocol; the user takes the photos.
+
 ## R. Real-IAD view swap, protocol R1 (D021)
 
 Real-IAD audiojack, 256 px release, id-disjoint split (58 train ids that occur in test dropped), 5 simultaneous cameras per capture set, bootstrap unit = numeric id. Run from `notebooks/realiad.ipynb`. Gate `runs/20261114T202510Z_riad-gate_be28e0`; analysis `results/20261114T202516Z_riad-analyze_14f6c9/` (seed-0-only analysis `..._riad-analyze_363781` kept).
