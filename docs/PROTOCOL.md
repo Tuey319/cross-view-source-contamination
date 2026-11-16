@@ -286,3 +286,42 @@ Code: `notebooks/j2c_confirm.ipynb`. J2 (D029) suggested, post hoc, that frozen 
 
 ## J2c.3 Known limits
 kNN detector only; one checkpoint per family; I-JEPA ViT-H (632M) is still larger than DINOv2-L (304M); background polarity is confounded with whatever else differs between those categories (object material, colour), so a positive H1 shows an association with category type, not that the background causes it.
+
+# Protocol P1 — Frozen-encoder masked latent prediction (JEPA-style scorer), within-view and cross-view (registered 2026-11-16, before any P1 output)
+
+Code: `notebooks/p1_masked.ipynb` (one category per execution). Motivation: the advisor's suggestion (predict normal target representations, score by prediction error) done without adapting the encoder. J1 and D030 showed that encoder adaptation destroys local defect sensitivity; Dinomaly (CVPR 2025) shows that frozen DINOv2 middle-layer features support strong reconstruction-based detection.
+
+## P1.1 Fixed design (no tuning; every value set before any P1 output)
+- **Features:** frozen DINOv2 ViT-B/14, hidden state after block 8 (2/3 depth, chosen from the exploratory J2 tables), 448 px R1 crop.
+- **Predictor:**
+  - 6-layer pre-norm transformer, width 384, 6 heads.
+  - Masked target tokens are replaced by a learned mask token, with position and camera embeddings.
+  - Output: linear to 768-d.
+- **WV** (within-view): target tokens only.
+- **XV** (cross-view): target tokens plus k ~ U{0, ..., 4} other cameras of the same capture set during training. Each source is 2×2 average-pooled to 256 tokens, with its own position and camera embeddings, and is never masked.
+- **Training:**
+  - Data: normal training-set images; validation-id images for logging only.
+  - 6,000 steps, batch 16, AdamW lr 3e-4 (300 warmup steps, cosine), weight decay 0.05, bf16, seed 0.
+  - Masks: with probability 0.5 a test-style tile pass, otherwise 4 random blocks (5 to 15% of patches each, aspect 0.75 to 1.5, centred on object patches).
+  - Loss: 1 − cos on masked object patches.
+- **Scoring:**
+  - 4 tile passes (4×4-patch tiles, one 2×2 tile-parity pattern per pass; every patch is predicted exactly once, with its whole tile hidden).
+  - Patch score = 1 − cos(prediction, actual feature). Image score = mean of the top 1% of object patches.
+  - XV is scored with all 4 other cameras (standard), with no source, and with each single other camera (for E1).
+- **Baseline:** kNN, R1 algorithm, on the same block-8 features (`kNN-b8`).
+- **Fusion:** z(kNN-b8) + z(predictor), standardised by the mean and SD of each score on validation-id normal images (never test). Equal weights, fixed.
+
+## P1.2 Data
+- Categories: audiojack, wooden_beads, porcelain_doll, switch, mint (256 px, R1/R2 object rules).
+- **audiojack:** its test ids are split by sha256(id) parity. The even ("dev") half was used only for a pipeline smoke check; **audiojack results are reported on the odd ("eval") half only**.
+- The other categories are reported on their full test sets. Their kNN-b8 baseline numbers were seen in J2 (exploratory), but no P1 setting is chosen from them.
+
+## P1.3 Endpoints and decision rules (per category: paired image-AUROC difference on eval images, 95% id-cluster bootstrap with 2,000 resamples)
+- **Primary H-P1a:** Fusion(kNN-b8 + WV) minus kNN-b8. "The JEPA-style scorer adds to DINOv2 kNN" if the interval is above 0 in ≥ 3 of 5 categories and below 0 in none.
+- **H-P1b:** WV minus kNN-b8, same rule ("the JEPA-style scorer alone beats DINOv2 kNN").
+- **H-P1c:** XV minus WV, and XV (4 sources) minus XV (no source): does cross-view context help?
+- **H-P1d (contamination, thesis question B):** E1 on XV (camera-pair-adjusted single-source effect, R1 definition) on eval targets. **Material contamination** = the suppression-stratum interval excludes 0 in the suppression direction **and** |effect| exceeds the clean camera-swap noise proxy. Reported with % of XV's target-defect effect.
+- Validity gate (R1 formula) for every method; pixel AUROC and AUPRO (full test) as secondary.
+
+## P1.4 Known limits
+One seed in this protocol (seeds 1 and 2 only if time allows, decided before seeing seed-0 results: they are added for any category where H-P1a or H-P1d is borderline, i.e. an interval within 0.005 of 0). DINOv2-B only. The block-8 layer was suggested by J2 test tables (exploratory), which favours kNN-b8 and the predictor equally.
