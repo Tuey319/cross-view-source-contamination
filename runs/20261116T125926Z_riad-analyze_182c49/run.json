@@ -1,0 +1,31 @@
+{
+ "run_id": "20261116T125926Z_riad-analyze_182c49",
+ "name": "riad-analyze",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-16T12:59:27.740613+00:00",
+ "git_commit": "f343f57f25c73efe05f2483363437ce2dfc375bc",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "829699bb9c48fa3d8d4aff730a29e5dc97025e45aae9130db7ed9bd867637c37",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "runs": [
+   "20261116T103731Z_riad-knn_acf4db",
+   "20261116T112448Z_riad-score_c151e8",
+   "20261116T112502Z_riad-score_bed7a2",
+   "20261116T112923Z_riad-score_dfa091",
+   "20261116T124144Z_riad-score_e4129d",
+   "20261116T124626Z_riad-score_6cfb8e",
+   "20261116T125033Z_riad-score_f9436e",
+   "20261116T125510Z_riad-score_c5e411"
+  ],
+  "protocol": "R1"
+ }
+}

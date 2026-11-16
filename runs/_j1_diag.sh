@@ -22,8 +22,9 @@ for d in sorted(Path("../runs").glob(f"*_j1-adapt-{arm}_*"), reverse=True):
 PY
 )
   [ -z "$RID" ] && { echo "eval ${CAT} ${ARM}.${VAR} no-run" >> ../runs/_j1_diag.done; continue; }
+  python -c "import json; nb=json.load(open('realiad.ipynb',encoding='utf-8')); nb['cells']=nb['cells'][:12]; json.dump(nb,open('realiad_knn_only.ipynb','w',encoding='utf-8'),indent=1)"
   RIAD_CAT=$CAT RIAD_ENC="adapt:$RID" HF_HUB_DISABLE_SYMLINKS_WARNING=1 python -m nbconvert --to notebook --execute --output "realiad_j1_${CAT}_${ARM}.${VAR}.ipynb" \
-      --ExecutePreprocessor.timeout=-1 realiad.ipynb > "../runs/_j1_eval_${CAT}_${ARM}.${VAR}.log" 2>&1
+      --ExecutePreprocessor.timeout=-1 realiad_knn_only.ipynb >"../runs/_j1_eval_${CAT}_${ARM}.${VAR}.log" 2>&1
   echo "eval ${CAT} ${ARM}.${VAR} $? $RID $(date -u +%FT%TZ)" >> ../runs/_j1_diag.done
 done
 echo "ALL ${CAT} $(date -u +%FT%TZ)" >> ../runs/_j1_diag.done

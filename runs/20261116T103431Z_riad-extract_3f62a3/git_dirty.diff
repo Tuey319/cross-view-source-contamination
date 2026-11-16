@@ -1,0 +1,35 @@
+diff --git a/runs/_j1_chain.done b/runs/_j1_chain.done
+index 0ca7743..f1f4417 100644
+--- a/runs/_j1_chain.done
++++ b/runs/_j1_chain.done
+@@ -1,2 +1,3 @@
+ train audiojack jepa 0 2026-11-16T06:49:05Z
+ eval audiojack jepa 0 20261116T054718Z_j1-adapt-jepa_844f6a 2026-11-16T09:14:53Z
++train audiojack inv 0 2026-11-16T10:34:14Z
+diff --git a/runs/_j1_train_audiojack_inv.log b/runs/_j1_train_audiojack_inv.log
+index 6cffd0c..55a2845 100644
+--- a/runs/_j1_train_audiojack_inv.log
++++ b/runs/_j1_train_audiojack_inv.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook jepa_adapt.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 267569 bytes to jepa_adapt_audiojack_inv.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 35f8395..0c90dd8 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -485,3 +485,4 @@
+ {"run_id": "20261116T091416Z_riad-analyze_4a5814", "utc": "2026-11-16T09:14:16.867757+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T091416Z_riad-analyze_4a5814", "utc": "2026-11-16T09:14:47.546787+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "completed", "seconds": 30.7, "peak_gpu_mb": 42, "error": null}
+ {"run_id": "20261116T091523Z_j1-adapt-inv_206718", "utc": "2026-11-16T09:15:28.394435+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T091523Z_j1-adapt-inv_206718", "utc": "2026-11-16T10:34:11.623898+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "8ef90edaeb2b715cd0abb42a5e8c7ef8241654a7", "git_dirty": true, "status": "completed", "seconds": 4723.2, "peak_gpu_mb": 1732, "error": null}
+ M runs/_j1_chain.done
+ M runs/_j1_train_audiojack_inv.log
+ M runs/ledger.jsonl
+?? notebooks/jepa_adapt_audiojack_inv.ipynb
+?? results/20261116T091416Z_riad-analyze_4a5814/
+?? runs/20261116T091523Z_j1-adapt-inv_206718/end.json
+?? runs/20261116T091523Z_j1-adapt-inv_206718/history.json
+?? runs/20261116T091523Z_j1-adapt-inv_206718/metrics.json
+?? runs/_j1_eval_audiojack_inv.log
