@@ -1,0 +1,7 @@
+{
+ "end_utc": "2026-11-16T05:43:35.501664+00:00",
+ "status": "interrupted",
+ "seconds": 11.5,
+ "peak_gpu_mb": 3671,
+ "error": "KeyboardInterrupt('smoke stop after 10 steps')"
+}

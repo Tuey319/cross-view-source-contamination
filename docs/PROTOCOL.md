@@ -193,3 +193,28 @@ Identical to protocol R1 (DINOv2 ViT-B/14, id-disjoint split, methods, evaluatio
 ## S1.5 Known limits
 - Synthetic defects and synthetic overlap: the result shows whether the mechanism works when copying is possible, not that real multi-view systems face this condition (R1/R2 suggest they do not on Real-IAD).
 - One category, one encoder, one defect generator.
+
+# Protocol J1 — JEPA-style adaptation of DINOv2 vs frozen DINOv2 (registered 2026-11-16, before any full-length adaptation run)
+
+Design: `docs/superpowers/specs/2026-11-16-jepa-adaptation-design.md`. Plan: `docs/superpowers/plans/2026-11-16-jepa-adaptation.md`. Code: `notebooks/jepa_adapt.ipynb` (training), `notebooks/realiad.ipynb` with `RIAD_ENC=adapt:<run id>` (evaluation). Only the memory and timing probe, the crop cache and 20-step smoke runs exist at registration.
+
+## J1.1 Question
+Does JEPA-style training (masked latent prediction, within one image or across cameras) give better anomaly-detection features than frozen DINOv2, beyond what in-domain fine-tuning without prediction gives? "JEPA" here means the training objective applied to DINOv2 ViT-B/14; the I-JEPA ViT-H weights cannot be fine-tuned on the 8 GB GPU and stay as the frozen reference from R1-IJ.
+
+## J1.2 Arms (identical except for the objective)
+- F0: frozen DINOv2 ViT-B/14 (existing R1/R2 runs).
+- A-inv (control): student sees an affine and photometric augmentation of the crop (S1 ranges), the EMA teacher the unaugmented crop; cosine loss on object patches at corresponding positions (teacher map warped by the same transform).
+- A-jepa: context block (85 to 100% of patches) minus 4 target blocks (15 to 20% of patches each, aspect 0.75 to 1.5, centred on object patches; targets restricted to object patches); predictor (6 layers, width 384) predicts the EMA teacher's layer-normalised features of the targets; smooth L1.
+- A-xjepa: 0.5 × A-jepa loss + 0.5 × cross-view loss (student sees another camera of the same normal capture set in full; predictor, with source and target camera embeddings, predicts the teacher features of the target camera's object patches).
+- All arms: `facebook/dinov2-base`; blocks 8 to 11 and the final norm trained, blocks 0 to 7 frozen; VIC regularisation on the student's output patches per sample (loss + 1.0 × variance + 0.04 × covariance, gamma 1); AdamW lr 1e-4 (5% warmup, cosine), weight decay 0.05, gradient clipping 1.0; EMA momentum 0.996 to 1.0 (cosine); bf16; **batch 12, 12,200 steps** (probe `runs/20261116T053422Z_j1-probe_9a570b`: A-xjepa 5.0 GB, 0.88 s/step at batch 12 on the 8 GB GPU); seed 0; data = 850 training-id normal images of the id-disjoint split (95 validation-id images for validation loss only); 448 px object crop as R1.
+- The **EMA teacher** weights at the last step are the adapted encoder. No early stopping, no checkpoint selection.
+
+## J1.3 Evaluation
+Each adapted encoder runs the unchanged R1 pipeline (`realiad.ipynb`): feature extraction, kNN, no-source, unrestricted and prototype predictors (seeds 1 and 2 for cross-view predictors that pass the gate), gate, E1 swap, noise proxies, image and pixel metrics.
+- **Primary endpoint:** paired difference in image AUROC, arm minus F0, for (a) the kNN memory bank and (b) the unrestricted predictor (seed 0, own-source mean), 95% id-cluster bootstrap over test ids (2,000 resamples) on the same test images.
+- **"JEPA beats DINOv2"** for an arm in {A-jepa, A-xjepa} requires its interval above 0 **and** its point estimate above A-inv's. Reported for each of (a) and (b) separately; no other metric can substitute.
+- Secondary: pixel AUROC, AUPRO, gate statistic, E1 contamination effects (does adaptation change leakage), collapse diagnostics (feature std, VIC variance term).
+- Categories: audiojack 256 px first. wooden_beads and mint (256 px) are registered as replications and run with the same budget if the audiojack runs complete without technical failure, whatever their result.
+
+## J1.4 Known limits
+One seed per arm (training cost); a single fixed budget; VIC weights taken from the VICReg ratio rather than tuned; ViT-B only. A negative result means "this JEPA-style recipe at this budget does not beat frozen DINOv2", not that JEPA cannot.

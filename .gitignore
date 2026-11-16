@@ -3,3 +3,4 @@ runs/*/checkpoints/
 runs/*/predictions/*.npy
 __pycache__/
 *.pyc
+runs/*/encoder.pt

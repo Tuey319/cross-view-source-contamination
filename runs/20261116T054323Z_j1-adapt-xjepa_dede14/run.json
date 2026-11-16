@@ -1,0 +1,79 @@
+{
+ "run_id": "20261116T054323Z_j1-adapt-xjepa_dede14",
+ "name": "j1-adapt-xjepa",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-16T05:43:23.838638+00:00",
+ "git_commit": "9bbef45a67bd71c5fd100e0521348198bbb602ec",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "2a592412681025bce8d5c2d976157b5801d081b1a15404db0edd523d0147ffac",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "arm": "xjepa",
+  "seed": 0,
+  "steps": 20,
+  "batch": 12,
+  "J1": {
+   "base": "facebook/dinov2-base",
+   "n_train_blocks": 4,
+   "res": 448,
+   "patch": 14,
+   "pred_layers": 6,
+   "pred_width": 384,
+   "pred_heads": 6,
+   "lr": 0.0001,
+   "wd": 0.05,
+   "warmup": 0.05,
+   "ema": [
+    0.996,
+    1.0
+   ],
+   "n_tgt_blocks": 4,
+   "tgt_scale": [
+    0.15,
+    0.2
+   ],
+   "tgt_aspect": [
+    0.75,
+    1.5
+   ],
+   "ctx_scale": [
+    0.85,
+    1.0
+   ],
+   "vic": {
+    "var": 25.0,
+    "cov": 1.0,
+    "gamma": 1.0
+   }
+  },
+  "LOSS": {
+   "w_var": 1.0,
+   "w_cov": 0.04,
+   "aug": {
+    "rot": 8.0,
+    "shift": 0.05,
+    "scale": [
+     0.93,
+     1.07
+    ],
+    "bright": 0.1,
+    "contrast": 0.1
+   },
+   "x_weight": 0.5,
+   "targets": "teacher layer_norm (no affine)",
+   "pred_loss": "smooth_l1",
+   "teacher_for_features": "EMA teacher"
+  },
+  "data": "realiad_audiojack_256_crops448",
+  "n_train": 850,
+  "tag": "smoke-resume"
+ }
+}
