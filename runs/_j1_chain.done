@@ -2,3 +2,4 @@ train audiojack jepa 0 2026-11-16T06:49:05Z
 eval audiojack jepa 0 20261116T054718Z_j1-adapt-jepa_844f6a 2026-11-16T09:14:53Z
 train audiojack inv 0 2026-11-16T10:34:14Z
 eval audiojack inv 0 20261116T091523Z_j1-adapt-inv_206718 2026-11-16T13:00:09Z
+train audiojack xjepa 0 2026-11-16T15:15:13Z

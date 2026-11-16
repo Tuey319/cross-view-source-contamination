@@ -1,0 +1,164 @@
+diff --git a/notebooks/j2_layers.ipynb b/notebooks/j2_layers.ipynb
+index d23a09b..488c3c5 100644
+--- a/notebooks/j2_layers.ipynb
++++ b/notebooks/j2_layers.ipynb
+@@ -2,7 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
+-   "id": "eb6f5c20",
++   "id": "83e2347f",
+    "metadata": {},
+    "source": [
+     "# Protocol J2: frozen I-JEPA vs frozen DINOv2 with a shared layer menu chosen on validation\n",
+@@ -24,7 +24,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "5d003754",
++   "id": "b335b3bb",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -40,7 +40,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "65ec3ab0",
++   "id": "3b4a3bb0",
+    "metadata": {},
+    "source": [
+     "## 1. Per-category evaluation"
+@@ -49,7 +49,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "c53fe880",
++   "id": "0ddef47c",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -98,7 +98,7 @@
+     "    val_idx = [r[\"idx\"] for r in ROWS if r[\"cset\"] in g[\"VAL_SETS\"]]\n",
+     "    test_idx = list(g[\"TEST_IDX\"])\n",
+     "    if J2_SMOKE:\n",
+-    "        train_idx, val_idx, test_idx = train_idx[:40], val_idx[:10], test_idx[:60]\n",
++    "        train_idx, val_idx, test_idx = train_idx[:40], val_idx[:10], test_idx[::60]      # spread out, so both labels occur\n",
+     "    # bank: same patch sampling as run_knn (rng seed 0, 10% of patches per image, ROWS order)\n",
+     "    rng = np.random.default_rng(0); T = 1024\n",
+     "    sel = {i: np.sort(rng.choice(T, T // 10, replace=False)) for i in train_idx}\n",
+@@ -151,7 +151,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "8b9a69e9",
++   "id": "09c8e966",
+    "metadata": {},
+    "source": [
+     "## 2. Run (one `j2-layers` run per category; cached by configuration)"
+@@ -160,7 +160,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "ec0d08e5",
++   "id": "eeeba0ec",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -174,7 +174,7 @@
+     "for cat in J2_CATS:\n",
+     "    g = load_category(cat)\n",
+     "    cfg = dict(protocol=\"J2\", category=cat, release=\"realiad_256\", options=OPTIONS, encs=J2_ENCS, res=448, bank=\"10% patches, rng 0\",\n",
+-    "               score=\"object top-1%\", val=\"validation-id normals vs synth_defect seed (7, idx)\", smoke=J2_SMOKE)\n",
++    "               score=\"object top-1%\", val=\"validation-id normals vs synth_defect seed (7, idx)\", smoke=\"v2-spread\" if J2_SMOKE else False)\n",
+     "    hit = g[\"find_run\"](\"j2-layers\", cfg)\n",
+     "    if hit:\n",
+     "        RESULTS_ALL[cat] = json.loads((hit / \"results.json\").read_text()); print(cat, \"cached\", hit.name); continue\n",
+@@ -189,7 +189,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "2e759368",
++   "id": "999b68a0",
+    "metadata": {},
+    "source": [
+     "## 3. Primary comparison: I-JEPA (selected) minus DINOv2 (selected), paired id-cluster bootstrap on test"
+@@ -198,7 +198,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "86588077",
++   "id": "5607db18",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -209,6 +209,7 @@
+     "        k = np.concatenate([groups[i] for i in rng.integers(len(groups), size=len(groups))])\n",
+     "        if 0 < y[k].sum() < len(k):\n",
+     "            bs.append(auroc(y[k], a[k]) - auroc(y[k], b[k]))\n",
++    "    assert bs, \"no bootstrap resample had both labels\"\n",
+     "    return auroc(y, a) - auroc(y, b), *np.percentile(bs, [2.5, 97.5])\n",
+     "\n",
+     "\n",
+@@ -234,7 +235,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "ebd535b6",
++   "id": "ef341c58",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+diff --git a/runs/_j1_chain.done b/runs/_j1_chain.done
+index 71b45ee..a630a29 100644
+--- a/runs/_j1_chain.done
++++ b/runs/_j1_chain.done
+@@ -2,3 +2,4 @@ train audiojack jepa 0 2026-11-16T06:49:05Z
+ eval audiojack jepa 0 20261116T054718Z_j1-adapt-jepa_844f6a 2026-11-16T09:14:53Z
+ train audiojack inv 0 2026-11-16T10:34:14Z
+ eval audiojack inv 0 20261116T091523Z_j1-adapt-inv_206718 2026-11-16T13:00:09Z
++train audiojack xjepa 0 2026-11-16T15:15:13Z
+diff --git a/runs/_j1_train_audiojack_xjepa.log b/runs/_j1_train_audiojack_xjepa.log
+index 6cffd0c..4a053e9 100644
+--- a/runs/_j1_train_audiojack_xjepa.log
++++ b/runs/_j1_train_audiojack_xjepa.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook jepa_adapt.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 269419 bytes to jepa_adapt_audiojack_xjepa.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index cbed13e..6eb7d26 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -527,3 +527,13 @@
+ {"run_id": "20261116T125926Z_riad-analyze_182c49", "utc": "2026-11-16T12:59:28.258901+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "f343f57f25c73efe05f2483363437ce2dfc375bc", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T125926Z_riad-analyze_182c49", "utc": "2026-11-16T12:59:59.958475+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "f343f57f25c73efe05f2483363437ce2dfc375bc", "git_dirty": true, "status": "completed", "seconds": 31.7, "peak_gpu_mb": 42, "error": null}
+ {"run_id": "20261116T130050Z_j1-adapt-xjepa_9402f8", "utc": "2026-11-16T13:00:59.190098+00:00", "name": "j1-adapt-xjepa", "command": "notebooks/realiad.ipynb", "git_commit": "f343f57f25c73efe05f2483363437ce2dfc375bc", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T130050Z_j1-adapt-xjepa_9402f8", "utc": "2026-11-16T15:15:06.174896+00:00", "name": "j1-adapt-xjepa", "command": "notebooks/realiad.ipynb", "git_commit": "f343f57f25c73efe05f2483363437ce2dfc375bc", "git_dirty": true, "status": "completed", "seconds": 8047.0, "peak_gpu_mb": 3808, "error": null}
++{"run_id": "20261116T151539Z_riad-extract_d83eb1", "utc": "2026-11-16T15:15:49.942532+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T151539Z_riad-extract_d83eb1", "utc": "2026-11-16T15:17:32.722824+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "completed", "seconds": 102.8, "peak_gpu_mb": 890, "error": null}
++{"run_id": "20261116T151735Z_riad-prep_8f0798", "utc": "2026-11-16T15:17:37.045951+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T151824Z_j2-layers_dd71b6", "utc": "2026-11-16T15:18:32.776681+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T151824Z_j2-layers_dd71b6", "utc": "2026-11-16T15:18:57.322591+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "completed", "seconds": 24.5, "peak_gpu_mb": 2743, "error": null}
++{"run_id": "20261116T151735Z_riad-prep_8f0798", "utc": "2026-11-16T15:19:15.500098+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "completed", "seconds": 98.5, "peak_gpu_mb": 892, "error": null}
++{"run_id": "20261116T151916Z_riad-knn_47709f", "utc": "2026-11-16T15:19:20.793488+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T151916Z_riad-knn_47709f", "utc": "2026-11-16T15:19:56.021868+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "completed", "seconds": 35.2, "peak_gpu_mb": 518, "error": null}
++{"run_id": "20261116T151956Z_riad-train-nosource_831deb", "utc": "2026-11-16T15:19:58.158103+00:00", "name": "riad-train-nosource", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "started"}
+ M notebooks/j2_layers.ipynb
+ M runs/_j1_chain.done
+ M runs/_j1_train_audiojack_xjepa.log
+ M runs/ledger.jsonl
+?? notebooks/jepa_adapt_audiojack_xjepa.ipynb
+?? results/20261116T091416Z_riad-analyze_4a5814/
+?? results/20261116T125926Z_riad-analyze_182c49/
+?? runs/20261116T130050Z_j1-adapt-xjepa_9402f8/end.json
+?? runs/20261116T130050Z_j1-adapt-xjepa_9402f8/history.json
+?? runs/20261116T130050Z_j1-adapt-xjepa_9402f8/metrics.json
+?? runs/20261116T151539Z_riad-extract_d83eb1/
+?? runs/20261116T151735Z_riad-prep_8f0798/
+?? runs/20261116T151824Z_j2-layers_dd71b6/
+?? runs/20261116T151916Z_riad-knn_47709f/
+?? runs/20261116T151956Z_riad-train-nosource_831deb/
+?? runs/_j1_eval_audiojack_xjepa.log
+?? runs/_j2_smoke.log

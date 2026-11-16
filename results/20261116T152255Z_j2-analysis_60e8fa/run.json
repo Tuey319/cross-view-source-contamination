@@ -1,0 +1,10 @@
+{
+ "run_id": "20261116T152255Z_j2-analysis_60e8fa",
+ "notebook": "notebooks/j2_layers.ipynb",
+ "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641",
+ "git_dirty": true,
+ "categories": [
+  "audiojack"
+ ],
+ "smoke": true
+}

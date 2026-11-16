@@ -1,0 +1,13 @@
+category,encoder,option,val_auc,test_auc,selected
+audiojack,dinov2,last,0.71,0.7251700680272108,False
+audiojack,dinov2,mean_last4,0.85,0.6972789115646258,False
+audiojack,dinov2,d50,0.81,0.7537414965986394,False
+audiojack,dinov2,d67,0.8,0.8231292517006803,False
+audiojack,dinov2,d75,0.87,0.7768707482993197,True
+audiojack,dinov2,cat50_75,0.85,0.7333333333333333,False
+audiojack,ijepa,last,0.65,0.8653061224489796,False
+audiojack,ijepa,mean_last4,0.74,0.8761904761904762,False
+audiojack,ijepa,d50,0.72,0.8074829931972789,False
+audiojack,ijepa,d67,0.77,0.8428571428571429,True
+audiojack,ijepa,d75,0.77,0.7857142857142857,False
+audiojack,ijepa,cat50_75,0.75,0.8204081632653061,False
