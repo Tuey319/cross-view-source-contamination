@@ -1,0 +1,54 @@
+{
+ "run_id": "20261116T053422Z_j1-probe_9a570b",
+ "name": "j1-probe",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-16T05:34:22.316259+00:00",
+ "git_commit": "4b5a957d10b56a05706380e40259d12f46ff4de9",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "ecb07b830aee1af143e495da46d0e707e37357a5f8e005270c836b08770c7e89",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "base": "facebook/dinov2-base",
+  "n_train_blocks": 4,
+  "res": 448,
+  "patch": 14,
+  "pred_layers": 6,
+  "pred_width": 384,
+  "pred_heads": 6,
+  "lr": 0.0001,
+  "wd": 0.05,
+  "warmup": 0.05,
+  "ema": [
+   0.996,
+   1.0
+  ],
+  "n_tgt_blocks": 4,
+  "tgt_scale": [
+   0.15,
+   0.2
+  ],
+  "tgt_aspect": [
+   0.75,
+   1.5
+  ],
+  "ctx_scale": [
+   0.85,
+   1.0
+  ],
+  "vic": {
+   "var": 25.0,
+   "cov": 1.0,
+   "gamma": 1.0
+  },
+  "vram_gb": 7.96,
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU"
+ }
+}
