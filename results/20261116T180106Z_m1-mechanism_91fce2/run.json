@@ -1,0 +1,19 @@
+{
+ "run_id": "20261116T180106Z_m1-mechanism_91fce2",
+ "notebook": "notebooks/mechanism.ipynb",
+ "git_commit": "8855d3ce12ad139f70c1f1f9ea1f0b4771180637",
+ "git_dirty": true,
+ "feats": {
+  "F0": "realiad_audiojack_256_dinov2_448crop",
+  "A-inv": "realiad_audiojack_256_adapt-inv-206718_448crop",
+  "A-jepa": "realiad_audiojack_256_adapt-jepa-844f6a_448crop",
+  "A-xjepa": "realiad_audiojack_256_adapt-xjepa-9402f8_448crop"
+ },
+ "knn_runs": {
+  "F0": "20261114T175218Z_riad-knn_201536",
+  "A-inv": "20261116T103731Z_riad-knn_acf4db",
+  "A-jepa": "20261116T065232Z_riad-knn_5785d1",
+  "A-xjepa": "20261116T151916Z_riad-knn_47709f"
+ },
+ "n_boot": 2000
+}

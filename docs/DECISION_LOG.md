@@ -209,3 +209,15 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - Exploratory: intermediate layers help DINOv2's kNN too (audiojack 0.868 last → 0.909 d67 / 0.911 cat50_75; switch 0.915 → 0.942 d67; porcelain_doll 0.874 → 0.914 d50), so the R1/R2 kNN baseline at the last layer is not DINOv2's best.
 - I-JEPA ViT-H partial-adaptation probe (`runs/_j1_ijepa_probe.log`): with the frozen trunk shared in bf16 and a teacher copy of the trained blocks only, batch 12 peaks at 4.24 GB, 1.45 s/step (about 4.9 h for 12,200 steps). It fits. Given D028 (every DINOv2 adaptation hurt), A-ijepa is deprioritised behind the mechanism test and the diagnosis variants.
 - The user asked to queue the mechanism test (M1, registered below).
+
+### D030 — M1 result: adaptation erases local defect contrast (cross-view JEPA most); view-invariance part untestable with the registered measure
+- `notebooks/mechanism_run.ipynb`; first run `results/20261116T175802Z_m1-mechanism_701319/` (registered measures only); second run `results/20261116T180106Z_m1-mechanism_91fce2/` adds two measures labelled post hoc. The registered values are identical in both runs.
+- Per-id means (audiojack test):
+  - **Defect-patch contrast C:** F0 4.97, A-inv 3.51, A-jepa 1.78, A-xjepa 0.47.
+  - **Within-image homogeneity H:** F0 0.37, A-jepa 0.60, A-xjepa 0.69, A-inv 0.92.
+- Registered predictions:
+  - P2 (H: A-xjepa > F0) supported, +0.316 [+0.308, +0.325].
+  - P3a (C: A-xjepa < A-jepa) supported, -1.32 [-1.40, -1.23].
+  - P3b (C: A-jepa < F0) supported, -3.19 [-3.38, -3.00].
+  - **P1 (cross-view set retrieval R) untestable:** R = 0 for every encoder. The added post-hoc diagnostic shows the nearest neighbour is from the same camera for 100% of queries, so image-level features are dominated by viewpoint for all encoders. The post-hoc R_xcam (retrieval among other cameras) is about 1% for all arms; A-xjepa minus F0 = -0.002 [-0.008, +0.004].
+- Reading: all adaptation arms reduce local defect contrast, and cross-view JEPA reduces it most (about 10× below F0), which matches its below-chance AUROC. The proposed *mechanism* (view invariance) is not supported by the measurements: it is untestable with R, and R_xcam shows no change. Homogeneity is highest for the non-predictive control, so homogeneity alone does not explain the ordering (A-inv has the highest H but the second-highest C, while its image AUROC is below A-jepa's).

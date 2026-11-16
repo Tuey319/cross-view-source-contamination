@@ -1,0 +1,9 @@
+prediction,measure,comparison,diff,ci_lo,ci_hi,verdict
+P1,R,A-xjepa > F0,0.0,0.0,0.0,inconclusive
+P1b,R,A-xjepa > A-jepa,0.0,0.0,0.0,inconclusive
+P1c,R,A-xjepa > A-inv,0.0,0.0,0.0,inconclusive
+P2,H,A-xjepa > F0,0.31620558009135036,0.30797830182104985,0.3246077371270095,supported
+P3a,C,A-xjepa < A-jepa,-1.3154552003313398,-1.3977401859697405,-1.2333034377258791,supported
+P3b,C,A-jepa < F0,-3.187922414362955,-3.3811197410527813,-3.003386375866863,supported
+P1-xcam (added post hoc),R_xcam,A-xjepa > F0,-0.0021587301587301594,-0.007905555555555556,0.0035880952380952344,inconclusive
+P1b-xcam (added post hoc),R_xcam,A-xjepa > A-jepa,0.0033015873015873015,-0.0013666666666666669,0.0077468253968253934,inconclusive
