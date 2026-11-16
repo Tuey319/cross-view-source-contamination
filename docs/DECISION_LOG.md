@@ -182,3 +182,19 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - So A-jepa (-0.095) is **better than the control** (-0.190) but both are far below F0. Under the registered rule A-jepa does not beat DINOv2 on audiojack. The common ingredients (fine-tuning blocks 8 to 11 for about 170 epochs on 850 images, VIC on backbone features) are the prime suspects.
 - **D026 branch 1 executed:** exploratory variants `jepa:novic`, `inv:novic`, `jepa:short`, `inv:short`, evaluated with features + kNN only (`realiad.ipynb` cells 0 to 11 via `runs/_j1_diag.sh`; the primary endpoint (a) needs only kNN). Runs after the registered A-xjepa evaluation.
 - The user asked whether "JEPA" here fine-tunes I-JEPA. It does not: J1 applies the JEPA objective to DINOv2. Earlier I said I-JEPA ViT-H cannot be fine-tuned on 8 GB. That holds for full fine-tuning, but partial fine-tuning (last 4 of 32 blocks) was never tested. A feasibility probe (`notebooks/ijepa_probe.py`, random input, two memory layouts) is queued before the diagnosis variants. If it fits, an A-ijepa arm (same objective and budget, compared with frozen I-JEPA and frozen DINOv2) will be registered as a J1 addition **before** it runs. Rationale: I-JEPA was pretrained with this objective, so adapting it may not disturb its features the way it disturbs DINOv2's (objective-mismatch hypothesis).
+
+### D028 — J1 registered result on audiojack: no arm beats frozen DINOv2; cross-view JEPA destroys defect sensitivity
+- A-xjepa (run `j1-adapt-xjepa_9402f8`, 134 min, no collapse: feature std 1.01; validation prediction loss 0.192 to 0.073), evaluated by `notebooks/realiad_j1_audiojack_xjepa.ipynb`; final J1 analysis `results/20261116T170024Z_j1-analysis_2a3ff3/`.
+- Primary endpoint vs F0 (kNN image AUROC 0.868; unrestricted 0.773), paired id-cluster bootstrap over 315 ids:
+
+| Arm | kNN AUROC | kNN diff [95% CI] | Unrestricted diff [95% CI] |
+|---|---|---|---|
+| A-jepa | 0.773 | -0.095 [-0.111, -0.080] | -0.133 [-0.153, -0.111] |
+| A-inv (control) | 0.678 | -0.190 [-0.213, -0.169] | -0.215 [-0.236, -0.193] |
+| A-xjepa | **0.304** | **-0.564 [-0.590, -0.537]** | -0.405 [-0.431, -0.380] |
+
+- **J1 verdict (registered rule): no JEPA arm beats frozen DINOv2 on audiojack.**
+  - A-jepa beats the control (point estimate), but not F0.
+  - A-xjepa is below chance for kNN: defect images score lower than normal ones. Its kNN and prototype gates FAIL (kNN within-set difference -0.0011 [-0.0022, 0.0000]); no-source and unrestricted pass with small effects (about 0.003).
+- Interpretation (hypothesis, not tested): predicting another camera's features rewards view-invariant, object-level content and penalises view-specific local detail, which is exactly where defects live. An inverted AUROC also suggests the features now track something correlated with set membership (OK vs NG capture sets) rather than the defect. Pixel AUROC 0.63, AUPRO 0.17.
+- Replication on wooden_beads and mint (J1.3) was registered "if the audiojack runs complete without technical failure". They did complete, but the result is unambiguous and large in the negative direction. **Decision (autonomous; the user asked for findings where JEPA wins):** postpone the J1 replication, which would cost about 27 h of GPU to confirm a large negative, and spend the GPU first on J2 (frozen I-JEPA vs DINOv2 with validation-selected layers, the most promising honest route to a JEPA advantage) and on the D026 diagnosis variants (could light adaptation help?). The replication stays on the to-do list. This is a deviation from J1.3 and is recorded here.

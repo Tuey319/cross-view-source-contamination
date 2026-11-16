@@ -1,0 +1,524 @@
+diff --git a/runs/20261116T151956Z_riad-train-nosource_831deb/history.json b/runs/20261116T151956Z_riad-train-nosource_831deb/history.json
+index 80eb86c..84b1bfb 100644
+--- a/runs/20261116T151956Z_riad-train-nosource_831deb/history.json
++++ b/runs/20261116T151956Z_riad-train-nosource_831deb/history.json
+@@ -128,5 +128,475 @@
+   "epoch": 25,
+   "train_loss": 0.19138105383941106,
+   "val_loss": 0.19101853668689728
++ },
++ {
++  "epoch": 26,
++  "train_loss": 0.18863800168037415,
++  "val_loss": 0.1910829171538353
++ },
++ {
++  "epoch": 27,
++  "train_loss": 0.18575270303658076,
++  "val_loss": 0.18594945967197418
++ },
++ {
++  "epoch": 28,
++  "train_loss": 0.1834481669323785,
++  "val_loss": 0.18360399827361107
++ },
++ {
++  "epoch": 29,
++  "train_loss": 0.18014380506106786,
++  "val_loss": 0.1803504154086113
++ },
++ {
++  "epoch": 30,
++  "train_loss": 0.1761158606835774,
++  "val_loss": 0.17671307921409607
++ },
++ {
++  "epoch": 31,
++  "train_loss": 0.17357787234442576,
++  "val_loss": 0.17374767363071442
++ },
++ {
++  "epoch": 32,
++  "train_loss": 0.1712713944060462,
++  "val_loss": 0.17094098031520844
++ },
++ {
++  "epoch": 33,
++  "train_loss": 0.16777298152446746,
++  "val_loss": 0.16889040917158127
++ },
++ {
++  "epoch": 34,
++  "train_loss": 0.16574583309037344,
++  "val_loss": 0.16547002270817757
++ },
++ {
++  "epoch": 35,
++  "train_loss": 0.1623116650751659,
++  "val_loss": 0.16200944781303406
++ },
++ {
++  "epoch": 36,
++  "train_loss": 0.15818892845085689,
++  "val_loss": 0.1580432690680027
++ },
++ {
++  "epoch": 37,
++  "train_loss": 0.1555520372731345,
++  "val_loss": 0.1553921326994896
++ },
++ {
++  "epoch": 38,
++  "train_loss": 0.1523313786302294,
++  "val_loss": 0.15335042402148247
++ },
++ {
++  "epoch": 39,
++  "train_loss": 0.1499101221561432,
++  "val_loss": 0.15009909868240356
++ },
++ {
++  "epoch": 40,
++  "train_loss": 0.14788970989840372,
++  "val_loss": 0.14664016291499138
++ },
++ {
++  "epoch": 41,
++  "train_loss": 0.14401309660502842,
++  "val_loss": 0.14415793120861053
++ },
++ {
++  "epoch": 42,
++  "train_loss": 0.14226500860282354,
++  "val_loss": 0.14301536977291107
++ },
++ {
++  "epoch": 43,
++  "train_loss": 0.14010555616446904,
++  "val_loss": 0.13971815258264542
++ },
++ {
++  "epoch": 44,
++  "train_loss": 0.13842406954084124,
++  "val_loss": 0.13860717974603176
++ },
++ {
++  "epoch": 45,
++  "train_loss": 0.13550462126731871,
++  "val_loss": 0.13547851331532001
++ },
++ {
++  "epoch": 46,
++  "train_loss": 0.13385154221739087,
++  "val_loss": 0.13346831314265728
++ },
++ {
++  "epoch": 47,
++  "train_loss": 0.13152361171586172,
++  "val_loss": 0.13141175359487534
++ },
++ {
++  "epoch": 48,
++  "train_loss": 0.12997324807303293,
++  "val_loss": 0.12975042313337326
++ },
++ {
++  "epoch": 49,
++  "train_loss": 0.1283107069986207,
++  "val_loss": 0.1280686855316162
++ },
++ {
++  "epoch": 50,
++  "train_loss": 0.12703029896531787,
++  "val_loss": 0.12685158103704453
++ },
++ {
++  "epoch": 51,
++  "train_loss": 0.12538076426301684,
++  "val_loss": 0.12594603560864925
++ },
++ {
++  "epoch": 52,
++  "train_loss": 0.12433501077549798,
++  "val_loss": 0.12395953759551048
++ },
++ {
++  "epoch": 53,
++  "train_loss": 0.12292292245796749,
++  "val_loss": 0.12341240607202053
++ },
++ {
++  "epoch": 54,
++  "train_loss": 0.1219839911375727,
++  "val_loss": 0.1215779185295105
++ },
++ {
++  "epoch": 55,
++  "train_loss": 0.12048259590353284,
++  "val_loss": 0.12049136683344841
++ },
++ {
++  "epoch": 56,
++  "train_loss": 0.11932850629091263,
++  "val_loss": 0.11960774287581444
++ },
++ {
++  "epoch": 57,
++  "train_loss": 0.11880281439849309,
++  "val_loss": 0.11849825084209442
++ },
++ {
++  "epoch": 58,
++  "train_loss": 0.11807771750858852,
++  "val_loss": 0.11803239583969116
++ },
++ {
++  "epoch": 59,
++  "train_loss": 0.11704060158559254,
++  "val_loss": 0.11682505905628204
++ },
++ {
++  "epoch": 60,
++  "train_loss": 0.11618739749704088,
++  "val_loss": 0.11659245565533638
++ },
++ {
++  "epoch": 61,
++  "train_loss": 0.1156452632376126,
++  "val_loss": 0.11618373915553093
++ },
++ {
++  "epoch": 62,
++  "train_loss": 0.11500349193811417,
++  "val_loss": 0.11526278033852577
++ },
++ {
++  "epoch": 63,
++  "train_loss": 0.11429488084145954,
++  "val_loss": 0.11449136398732662
++ },
++ {
++  "epoch": 64,
++  "train_loss": 0.11364211227212634,
++  "val_loss": 0.11360674723982811
++ },
++ {
++  "epoch": 65,
++  "train_loss": 0.1129000357219151,
++  "val_loss": 0.11284208670258522
++ },
++ {
++  "epoch": 66,
++  "train_loss": 0.11263124538319451,
++  "val_loss": 0.11245840974152088
++ },
++ {
++  "epoch": 67,
++  "train_loss": 0.11195043133837836,
++  "val_loss": 0.11270580440759659
++ },
++ {
++  "epoch": 68,
++  "train_loss": 0.11159463205507823,
++  "val_loss": 0.11148862726986408
++ },
++ {
++  "epoch": 69,
++  "train_loss": 0.11104641322578702,
++  "val_loss": 0.11130763404071331
++ },
++ {
++  "epoch": 70,
++  "train_loss": 0.11077977567911149,
++  "val_loss": 0.11081084422767162
++ },
++ {
++  "epoch": 71,
++  "train_loss": 0.11039504941020693,
++  "val_loss": 0.11043057404458523
++ },
++ {
++  "epoch": 72,
++  "train_loss": 0.1100791043468884,
++  "val_loss": 0.11008562706410885
++ },
++ {
++  "epoch": 73,
++  "train_loss": 0.10980486912386758,
++  "val_loss": 0.11011509224772453
++ },
++ {
++  "epoch": 74,
++  "train_loss": 0.10949024217469351,
++  "val_loss": 0.10979444533586502
++ },
++ {
++  "epoch": 75,
++  "train_loss": 0.10899379892008645,
++  "val_loss": 0.10886923037469387
++ },
++ {
++  "epoch": 76,
++  "train_loss": 0.10873608355011259,
++  "val_loss": 0.10866663418710232
++ },
++ {
++  "epoch": 77,
++  "train_loss": 0.10844731671469553,
++  "val_loss": 0.10864046216011047
++ },
++ {
++  "epoch": 78,
++  "train_loss": 0.10803623114313399,
++  "val_loss": 0.10798751190304756
++ },
++ {
++  "epoch": 79,
++  "train_loss": 0.10780356845685414,
++  "val_loss": 0.10779035091400146
++ },
++ {
++  "epoch": 80,
++  "train_loss": 0.10759210671697345,
++  "val_loss": 0.10750951617956161
++ },
++ {
++  "epoch": 81,
++  "train_loss": 0.1074110148208482,
++  "val_loss": 0.10757051594555378
++ },
++ {
++  "epoch": 82,
++  "train_loss": 0.10712522225720542,
++  "val_loss": 0.10716849192976952
++ },
++ {
++  "epoch": 83,
++  "train_loss": 0.10691707645143782,
++  "val_loss": 0.10705389082431793
++ },
++ {
++  "epoch": 84,
++  "train_loss": 0.10678299686738423,
++  "val_loss": 0.10682155564427376
++ },
++ {
++  "epoch": 85,
++  "train_loss": 0.10663516457591737,
++  "val_loss": 0.10668863728642464
++ },
++ {
++  "epoch": 86,
++  "train_loss": 0.10640322076422827,
++  "val_loss": 0.10640761628746986
++ },
++ {
++  "epoch": 87,
++  "train_loss": 0.10633291006088257,
++  "val_loss": 0.10690861754119396
++ },
++ {
++  "epoch": 88,
++  "train_loss": 0.10615096326385226,
++  "val_loss": 0.1061778049916029
++ },
++ {
++  "epoch": 89,
++  "train_loss": 0.10597154498100281,
++  "val_loss": 0.10617063194513321
++ },
++ {
++  "epoch": 90,
++  "train_loss": 0.10583926503147398,
++  "val_loss": 0.10592897981405258
++ },
++ {
++  "epoch": 91,
++  "train_loss": 0.1058197259902954,
++  "val_loss": 0.10588123463094234
++ },
++ {
++  "epoch": 92,
++  "train_loss": 0.10568711842809404,
++  "val_loss": 0.10571142844855785
++ },
++ {
++  "epoch": 93,
++  "train_loss": 0.1054949511374746,
++  "val_loss": 0.10566367954015732
++ },
++ {
++  "epoch": 94,
++  "train_loss": 0.10545342436858586,
++  "val_loss": 0.10569409467279911
++ },
++ {
++  "epoch": 95,
++  "train_loss": 0.1053439525621278,
++  "val_loss": 0.10556017793715
++ },
++ {
++  "epoch": 96,
++  "train_loss": 0.10526436993053981,
++  "val_loss": 0.10538602247834206
++ },
++ {
++  "epoch": 97,
++  "train_loss": 0.10515220080103194,
++  "val_loss": 0.10533060505986214
++ },
++ {
++  "epoch": 98,
++  "train_loss": 0.10505195281335286,
++  "val_loss": 0.10527661256492138
++ },
++ {
++  "epoch": 99,
++  "train_loss": 0.10494517939431326,
++  "val_loss": 0.10513787530362606
++ },
++ {
++  "epoch": 100,
++  "train_loss": 0.10491129521812712,
++  "val_loss": 0.10513611696660519
++ },
++ {
++  "epoch": 101,
++  "train_loss": 0.10488546022347041,
++  "val_loss": 0.10503566637635231
++ },
++ {
++  "epoch": 102,
++  "train_loss": 0.10475814321211406,
++  "val_loss": 0.10500684380531311
++ },
++ {
++  "epoch": 103,
++  "train_loss": 0.10473415340696063,
++  "val_loss": 0.10497365146875381
++ },
++ {
++  "epoch": 104,
++  "train_loss": 0.10466962946312768,
++  "val_loss": 0.10493122786283493
++ },
++ {
++  "epoch": 105,
++  "train_loss": 0.10467675988163266,
++  "val_loss": 0.10488517954945564
++ },
++ {
++  "epoch": 106,
++  "train_loss": 0.1047162115573883,
++  "val_loss": 0.1048493105918169
++ },
++ {
++  "epoch": 107,
++  "train_loss": 0.1046533043895449,
++  "val_loss": 0.10486141964793205
++ },
++ {
++  "epoch": 108,
++  "train_loss": 0.10463778121130807,
++  "val_loss": 0.10482907481491566
++ },
++ {
++  "epoch": 109,
++  "train_loss": 0.10454066906656538,
++  "val_loss": 0.10478578321635723
++ },
++ {
++  "epoch": 110,
++  "train_loss": 0.1045089100088392,
++  "val_loss": 0.1047810185700655
++ },
++ {
++  "epoch": 111,
++  "train_loss": 0.10450122335127422,
++  "val_loss": 0.10476423427462578
++ },
++ {
++  "epoch": 112,
++  "train_loss": 0.10452455154487066,
++  "val_loss": 0.10475950315594673
++ },
++ {
++  "epoch": 113,
++  "train_loss": 0.10447335349661964,
++  "val_loss": 0.10472041554749012
++ },
++ {
++  "epoch": 114,
++  "train_loss": 0.10429195846830096,
++  "val_loss": 0.10472634807229042
++ },
++ {
++  "epoch": 115,
++  "train_loss": 0.10443314143589565,
++  "val_loss": 0.1047255527228117
++ },
++ {
++  "epoch": 116,
++  "train_loss": 0.1044853755405971,
++  "val_loss": 0.1047242134809494
++ },
++ {
++  "epoch": 117,
++  "train_loss": 0.10451250970363617,
++  "val_loss": 0.10472238808870316
++ },
++ {
++  "epoch": 118,
++  "train_loss": 0.10441990750176566,
++  "val_loss": 0.10472327843308449
++ },
++ {
++  "epoch": 119,
++  "train_loss": 0.10435416464294706,
++  "val_loss": 0.10472355969250202
+  }
+ ]
+\ No newline at end of file
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 8140045..0f35627 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -539,3 +539,22 @@
+ {"run_id": "20261116T151956Z_riad-train-nosource_831deb", "utc": "2026-11-16T15:19:58.158103+00:00", "name": "riad-train-nosource", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T152155Z_j2-layers_54b4d5", "utc": "2026-11-16T15:22:01.599258+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T152155Z_j2-layers_54b4d5", "utc": "2026-11-16T15:22:54.404165+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "completed", "seconds": 52.8, "peak_gpu_mb": 2743, "error": null}
++{"run_id": "20261116T151956Z_riad-train-nosource_831deb", "utc": "2026-11-16T15:33:45.038409+00:00", "name": "riad-train-nosource", "command": "notebooks/realiad.ipynb", "git_commit": "b74ff95a40b34e21c0f14ae85ba54142560a0641", "git_dirty": true, "status": "completed", "seconds": 826.9, "peak_gpu_mb": 2168, "error": null}
++{"run_id": "20261116T153345Z_riad-train-unrestricted_c4c3cf", "utc": "2026-11-16T15:33:46.616323+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T153345Z_riad-train-unrestricted_c4c3cf", "utc": "2026-11-16T15:50:07.880780+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 981.2, "peak_gpu_mb": 2441, "error": null}
++{"run_id": "20261116T155008Z_riad-train-prototype_78ab8f", "utc": "2026-11-16T15:50:16.663169+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T155008Z_riad-train-prototype_78ab8f", "utc": "2026-11-16T16:07:46.858286+00:00", "name": "riad-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 1050.2, "peak_gpu_mb": 2774, "error": null}
++{"run_id": "20261116T160747Z_riad-score_e1a27d", "utc": "2026-11-16T16:07:52.436999+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T160747Z_riad-score_e1a27d", "utc": "2026-11-16T16:08:04.939018+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 12.5, "peak_gpu_mb": 1140, "error": null}
++{"run_id": "20261116T160805Z_riad-score_46660e", "utc": "2026-11-16T16:08:10.699238+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T160805Z_riad-score_46660e", "utc": "2026-11-16T16:12:30.077269+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 259.4, "peak_gpu_mb": 1347, "error": null}
++{"run_id": "20261116T161230Z_riad-score_1db944", "utc": "2026-11-16T16:12:34.699692+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T161230Z_riad-score_1db944", "utc": "2026-11-16T16:17:00.439226+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 265.7, "peak_gpu_mb": 2221, "error": null}
++{"run_id": "20261116T161700Z_riad-gate_040b69", "utc": "2026-11-16T16:17:03.397995+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T161700Z_riad-gate_040b69", "utc": "2026-11-16T16:17:04.246888+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 0.8, "peak_gpu_mb": 42, "error": null}
++{"run_id": "20261116T161704Z_riad-train-unrestricted_d1a90e", "utc": "2026-11-16T16:17:06.637010+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T161704Z_riad-train-unrestricted_d1a90e", "utc": "2026-11-16T16:33:27.448752+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 980.8, "peak_gpu_mb": 2439, "error": null}
++{"run_id": "20261116T163327Z_riad-train-unrestricted_db5de4", "utc": "2026-11-16T16:33:31.875800+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T163327Z_riad-train-unrestricted_db5de4", "utc": "2026-11-16T16:49:45.552185+00:00", "name": "riad-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 973.7, "peak_gpu_mb": 2440, "error": null}
++{"run_id": "20261116T164945Z_riad-score_85e4cb", "utc": "2026-11-16T16:49:47.055697+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T164945Z_riad-score_85e4cb", "utc": "2026-11-16T16:54:03.966720+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 256.9, "peak_gpu_mb": 1346, "error": null}
+ M runs/20261116T151956Z_riad-train-nosource_831deb/history.json
+ M runs/ledger.jsonl
+?? notebooks/jepa_adapt_audiojack_xjepa.ipynb
+?? results/20261116T091416Z_riad-analyze_4a5814/
+?? results/20261116T125926Z_riad-analyze_182c49/
+?? runs/20261116T151956Z_riad-train-nosource_831deb/end.json
+?? runs/20261116T151956Z_riad-train-nosource_831deb/metrics.json
+?? runs/20261116T153345Z_riad-train-unrestricted_c4c3cf/
+?? runs/20261116T155008Z_riad-train-prototype_78ab8f/
+?? runs/20261116T160747Z_riad-score_e1a27d/
+?? runs/20261116T160805Z_riad-score_46660e/
+?? runs/20261116T161230Z_riad-score_1db944/
+?? runs/20261116T161700Z_riad-gate_040b69/
+?? runs/20261116T161704Z_riad-train-unrestricted_d1a90e/
+?? runs/20261116T163327Z_riad-train-unrestricted_db5de4/
+?? runs/20261116T164945Z_riad-score_85e4cb/

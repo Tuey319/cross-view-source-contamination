@@ -1,0 +1,14 @@
+{"gpu": "NVIDIA GeForce RTX 5070 Laptop GPU", "vram_gb": 7.96}
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights: 100%|##########| 517/517 [00:00<00:00, 5504.74it/s]
+{"layout": "b", "batch": 2, "peak_gb": 3.14, "sec_per_step": 0.288}
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights: 100%|##########| 517/517 [00:00<00:00, 5625.89it/s]
+{"layout": "b", "batch": 4, "peak_gb": 3.37, "sec_per_step": 0.536}
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights:  94%|#########4| 487/517 [00:00<00:00, 4863.70it/s]Loading weights: 100%|##########| 517/517 [00:00<00:00, 4890.57it/s]
+{"layout": "b", "batch": 8, "peak_gb": 3.8, "sec_per_step": 1.018}
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights:  79%|#######9  | 409/517 [00:00<00:00, 4057.39it/s]Loading weights: 100%|##########| 517/517 [00:00<00:00, 4155.78it/s]
+{"layout": "b", "batch": 12, "peak_gb": 4.24, "sec_per_step": 1.454}
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights:  67%|######7   | 347/517 [00:00<00:00, 3466.20it/s]Loading weights: 100%|##########| 517/517 [00:00<00:00, 3607.93it/s]
+{"layout": "a", "batch": 2, "peak_gb": 6.64, "sec_per_step": 0.306}
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights: 100%|##########| 517/517 [00:00<00:00, 8613.80it/s]
+{"layout": "a", "batch": 4, "peak_gb": 6.86, "sec_per_step": 0.557}
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]Loading weights:  92%|#########2| 476/517 [00:00<00:00, 4724.84it/s]Loading weights: 100%|##########| 517/517 [00:00<00:00, 4871.16it/s]
