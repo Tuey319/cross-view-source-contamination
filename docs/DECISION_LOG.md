@@ -236,3 +236,8 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   2. The no-VIC diagnosis variants (running).
   3. Protocol P1 (to be registered before running): a frozen-feature masked latent predictor (JEPA-style scorer), within-view and cross-view, fused with kNN; dev/eval split by id; contamination test on the cross-view version.
 - Data: all 30 categories now downloaded and audited (DATA_AUDIT 1.5).
+
+### D032 — P1 smoke passed; GPU memory paging found; P1 queued to run alone
+- P1 smoke on audiojack (40 training steps; tagged `smoke`): `notebooks/p1_smoke.ipynb`, analysis `results/20261116T185217Z_p1-analyze_73ae0a/`. Every stage ran (block-8 extraction, kNN-b8, WV and XV training, tile-pass scoring with all source configurations, gate, fusion, E1, pixel metrics). The 40-step predictors are untrained (validation loss 1.00 to 0.87, AUROC about 0.48); their numbers carry no information.
+- kNN on block-8 features, audiojack eval half: image AUROC **0.905** (last-layer kNN was 0.868 on the full test). The P1 baseline is the stronger block-8 kNN.
+- With three GPU jobs running, total VRAM reached 7.5 of 8 GB and XV training slowed to about 6.8 s/step, consistent with Windows WDDM paging GPU memory into system RAM. **Decision: the full P1 chain (`runs/_p1_chain.sh`, 5 categories) starts only after both J2c and the J1 diagnosis variants have finished.**

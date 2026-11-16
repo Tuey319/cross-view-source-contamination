@@ -1,0 +1,84 @@
+{
+ "run_id": "20261116T184601Z_j2c_0ec456",
+ "name": "j2c",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-16T18:46:04.590300+00:00",
+ "git_commit": "7d486c44cad9d9708d55ce0841e0837c3ec85d92",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "e88f0a6858e0640adb9f4347eb8a493efa6a8cc18a5f1de22e7177bf5f2fd07c",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "protocol": "J2c",
+  "category": "button_battery",
+  "release": "realiad_256",
+  "polarity": "white",
+  "encs": {
+   "dinov2_b": {
+    "hf_id": "facebook/dinov2-base",
+    "rev": null,
+    "mean": [
+     0.485,
+     0.456,
+     0.406
+    ],
+    "std": [
+     0.229,
+     0.224,
+     0.225
+    ],
+    "n_cls": 1,
+    "interp": false
+   },
+   "dinov2_l": {
+    "hf_id": "C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)\\data\\models\\dinov2-large",
+    "rev": null,
+    "mean": [
+     0.485,
+     0.456,
+     0.406
+    ],
+    "std": [
+     0.229,
+     0.224,
+     0.225
+    ],
+    "n_cls": 1,
+    "interp": false
+   },
+   "ijepa_h": {
+    "hf_id": "facebook/ijepa_vith14_1k",
+    "rev": "f157467ea509bc356ff9f61fd3c0d840eec5e04e",
+    "mean": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "std": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "n_cls": 0,
+    "interp": true
+   }
+  },
+  "opts": [
+   "d67",
+   "last"
+  ],
+  "res": 448,
+  "bank": "10% patches rng 0",
+  "score": "object top-1%",
+  "smoke": false,
+  "n_train": 810,
+  "n_test": 3790
+ }
+}
