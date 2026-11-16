@@ -1,0 +1,50 @@
+diff --git a/runs/_j1_analysis.log b/runs/_j1_analysis.log
+index 466ccd6..eddf7a9 100644
+--- a/runs/_j1_analysis.log
++++ b/runs/_j1_analysis.log
+@@ -1,4 +1,3 @@
+ [NbConvertApp] Converting notebook j1_analysis.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
+-[NbConvertApp] Writing 41171 bytes to j1_analysis_audiojack.ipynb
+diff --git a/runs/_j1_train_audiojack_jepa.short.log b/runs/_j1_train_audiojack_jepa.short.log
+index 6cffd0c..2ceca76 100644
+--- a/runs/_j1_train_audiojack_jepa.short.log
++++ b/runs/_j1_train_audiojack_jepa.short.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook jepa_adapt.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 267316 bytes to jepa_adapt_audiojack_jepa.short.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 3dd0254..a7c0955 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -575,3 +575,10 @@
+ {"run_id": "20261116T174251Z_j2-layers_a1cfcf", "utc": "2026-11-16T17:42:52.406393+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T174251Z_j2-layers_a1cfcf", "utc": "2026-11-16T17:51:23.471358+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "completed", "seconds": 511.1, "peak_gpu_mb": 3293, "error": null}
+ {"run_id": "20261116T175206Z_j1-adapt-jepa_2b0ce8", "utc": "2026-11-16T17:52:08.350949+00:00", "name": "j1-adapt-jepa", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T175206Z_j1-adapt-jepa_2b0ce8", "utc": "2026-11-16T17:58:45.513713+00:00", "name": "j1-adapt-jepa", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "completed", "seconds": 397.2, "peak_gpu_mb": 2343, "error": null}
++{"run_id": "20261116T175921Z_riad-extract_1b8a10", "utc": "2026-11-16T17:59:29.273939+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "8855d3ce12ad139f70c1f1f9ea1f0b4771180637", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T175921Z_riad-extract_1b8a10", "utc": "2026-11-16T18:00:59.691138+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "8855d3ce12ad139f70c1f1f9ea1f0b4771180637", "git_dirty": true, "status": "completed", "seconds": 90.4, "peak_gpu_mb": 890, "error": null}
++{"run_id": "20261116T180101Z_riad-prep_f65fe0", "utc": "2026-11-16T18:01:05.315770+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "8855d3ce12ad139f70c1f1f9ea1f0b4771180637", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T180101Z_riad-prep_f65fe0", "utc": "2026-11-16T18:02:28.278311+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "8855d3ce12ad139f70c1f1f9ea1f0b4771180637", "git_dirty": true, "status": "completed", "seconds": 83.0, "peak_gpu_mb": 892, "error": null}
++{"run_id": "20261116T180228Z_riad-knn_4ac1a6", "utc": "2026-11-16T18:02:31.452029+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "8855d3ce12ad139f70c1f1f9ea1f0b4771180637", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T180228Z_riad-knn_4ac1a6", "utc": "2026-11-16T18:03:04.198953+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "8855d3ce12ad139f70c1f1f9ea1f0b4771180637", "git_dirty": true, "status": "completed", "seconds": 32.8, "peak_gpu_mb": 518, "error": null}
+ M runs/_j1_analysis.log
+ M runs/_j1_train_audiojack_jepa.short.log
+ M runs/ledger.jsonl
+?? notebooks/jepa_adapt_audiojack_jepa.short.ipynb
+?? notebooks/realiad_j1_audiojack_jepa.short.ipynb
+?? results/20261116T091416Z_riad-analyze_4a5814/
+?? results/20261116T125926Z_riad-analyze_182c49/
+?? results/20261116T165827Z_riad-analyze_f15ce3/
+?? runs/20261116T175206Z_j1-adapt-jepa_2b0ce8/end.json
+?? runs/20261116T175206Z_j1-adapt-jepa_2b0ce8/history.json
+?? runs/20261116T175206Z_j1-adapt-jepa_2b0ce8/metrics.json
+?? runs/20261116T175921Z_riad-extract_1b8a10/
+?? runs/20261116T180101Z_riad-prep_f65fe0/
+?? runs/20261116T180228Z_riad-knn_4ac1a6/
+?? runs/_j1_diag.done
+?? runs/_j1_eval_audiojack_jepa.short.log
+?? runs/_j1_train_audiojack_inv.short.log

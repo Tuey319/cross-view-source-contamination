@@ -1,0 +1,12 @@
+{
+ "run_id": "20261116T181504Z_j2c-analysis_7cac22",
+ "notebook": "notebooks/j2c_confirm.ipynb",
+ "git_commit": "55d5ba792e08e8a87f83c361fc19f2dd24ce6a4d",
+ "audit": "20261116T181017Z_bg-audit_49c36f",
+ "git_dirty": true,
+ "categories": [
+  "bottle_cap"
+ ],
+ "smoke": true,
+ "H1": false
+}

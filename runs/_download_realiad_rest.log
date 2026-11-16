@@ -1,0 +1,56 @@
+{'file': 'realiad_256/bottle_cap.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 128420159, 'sha256': 'b729767418c07e627a18fdbdf2a5f74ff53cf9171dc0893bf5e0e94ef6cd1863', 'seconds': 6.8}
+{'file': 'realiad_256/button_battery.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 115504260, 'sha256': '1824e5376f6dcbdfffe2ebec77bac1ffebdf39aa236086d6722d6f17624ebf3b', 'seconds': 5.2}
+{'file': 'realiad_256/end_cap.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 114579831, 'sha256': 'e41438152b0c6decce303d3fa077d555616e687d12dd54ff7191863f59649df5', 'seconds': 5.2}
+{'file': 'realiad_256/eraser.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 131883097, 'sha256': 'e643dc5b076af135ecf2a2338827d8d0df2fb28de7f567fddc085a01e77c6110', 'seconds': 6.0}
+{'file': 'realiad_256/fire_hood.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 123449837, 'sha256': 'b02d99f8b5961a3c8cda35d1f856464faf93e134bb1a550ddd5bac42b1a80082', 'seconds': 5.8}
+{'file': 'realiad_256/pcb.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 141754529, 'sha256': '19b838e959add3d81b91b070776b0e1a988db4fb6327b8a6ca50ec6759620926', 'seconds': 6.6}
+{'file': 'realiad_256/phone_battery.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 174702944, 'sha256': 'f03c27064a29979c73fb5639794079434ee4a4be35737bf644eb8c87d8efed99', 'seconds': 6.2}
+{'file': 'realiad_256/plastic_nut.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 135644827, 'sha256': 'c34b4d7eb5f6498b7ea1a847cef0e9fc1bc292e315d470b81e5ab25966b539cf', 'seconds': 6.2}
+{'file': 'realiad_256/regulator.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 158288759, 'sha256': '40884419d5818798ca928a2ff44d7f36ddaf0e4e136905ed9fe6354bfcbba233', 'seconds': 7.0}
+{'file': 'realiad_256/rolled_strip_base.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 152923798, 'sha256': '4baecc973d62c2765f112f44e5c825aca2dce061026d56cb97d6835067dc0238', 'seconds': 6.1}
+{'file': 'realiad_256/sim_card_set.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 216120207, 'sha256': '118d759819f9d311e74714e1dc8def69092183fa97288712df1cf53a1e3a8ba9', 'seconds': 8.1}
+{'file': 'realiad_256/tape.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 161784843, 'sha256': '6462304ffc785be2b9745ea172751acd943b2eacb0a79cb5cdd87e3fd5ba1fa0', 'seconds': 6.8}
+{'file': 'realiad_256/terminalblock.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 131486546, 'sha256': 'b00e43ef6eec4b33ba26bf5f3fbc490852cf67d341105673e345e6ce2e2f2b8d', 'seconds': 6.0}
+{'file': 'realiad_256/toy.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 183950189, 'sha256': '3b91d0eb5d2adfc7178662ea35b4cbd494d3933f8a3f6674cf0ea9895be4d2ac', 'seconds': 6.9}
+{'file': 'realiad_256/toy_brick.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 206839927, 'sha256': '39b980177ea8ff8536910b15545ecee6717485372231c788d7b40847f1c6d3d6', 'seconds': 7.9}
+{'file': 'realiad_256/transistor1.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 91537556, 'sha256': 'e36484433b37e713ea70142e0ae973bce475c8450f5c1f459d1d9e0bfb39d9af', 'seconds': 5.5}
+{'file': 'realiad_256/u_block.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 117096102, 'sha256': '494abad8c71dd53c35a88314ae10d095fc8454999da88e3b8d2aab309b8c9001', 'seconds': 6.5}
+{'file': 'realiad_256/usb.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 121919689, 'sha256': 'afdf853ea0630a0b397296f1e87cae3b7948af5fa7e6fea518b90fab99110187', 'seconds': 6.1}
+{'file': 'realiad_256/usb_adaptor.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 202169407, 'sha256': 'a71cfd397a25660f2646853cdb2ddb1b541ed4cb6fa933532ad00674f4a4a58b', 'seconds': 8.9}
+{'file': 'realiad_256/vcpill.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 90762481, 'sha256': 'd6c8d1936404dcea757dc3881f7aec8a05bfd2044eddf2e357971748a8da7b6c', 'seconds': 6.6}
+{'file': 'realiad_256/woodstick.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 240357291, 'sha256': '9ce406c88b33afbf17b19b3969d22b722f6d19dc934cfea0fe8846da38d904df', 'seconds': 9.0}
+{'file': 'realiad_256/zipper.zip', 'revision': '6713deac4c5fb286c2139b2d674258a25af5ddde', 'bytes': 166493270, 'sha256': 'eacfb7539c319de74e230d53612d6d4ccae6b338e77ac98ee77288568cd752fd', 'seconds': 7.8}
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:   0%|          | 0/6 [00:41<?, ?it/s]
+Traceback (most recent call last):
+  File "C:\Users\tueyc\CMKL\Year 3\[URD-401] - Honors Undergraduate Research Thesis (1)\runs\_download_realiad_rest.py", line 20, in <module>
+    p = snapshot_download("facebook/dinov2-large"); print("dinov2-large at", p, flush=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 529, in snapshot_download
+    hf_thread_map(
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\utils\tqdm.py", line 441, in hf_thread_map
+    results[future_to_index[future]] = future.result()
+                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\_snapshot_download.py", line 509, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\utils\_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py", line 1035, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py", line 1270, in _hf_hub_download_to_cache_dir
+    _create_symlink(blob_path, pointer_path, new_blob=True)
+  File "C:\Users\tueyc\AppData\Local\Programs\Python\Python311\Lib\site-packages\huggingface_hub\file_download.py", line 691, in _create_symlink
+    os.symlink(src_rel_or_abs, abs_dst)
+OSError: [WinError 1314] A required privilege is not held by the client: '..\\..\\blobs\\ff5b47c2edcd1d3556d63c01a65d93b58b9efce1' -> 'C:\\Users\\tueyc\\.cache\\huggingface\\hub\\models--facebook--dinov2-large\\snapshots\\47b73eefe95e8d44ec3623f8890bd894b6ea2d6c\\preprocessor_config.json'
