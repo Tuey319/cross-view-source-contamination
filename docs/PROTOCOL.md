@@ -245,3 +245,19 @@ Code: `notebooks/j2_layers.ipynb`. Motivation: R1-IJ compared the encoders only 
 
 ## J2.3 Known limits
 Frozen encoders only; kNN detector only; a ViT-H vs ViT-B size difference (so "I-JEPA" here means this released checkpoint, not the JEPA objective in isolation); synthetic validation defects.
+
+# Protocol M1 — Why does adaptation (especially cross-view JEPA) hurt? Feature-mechanism measurements (registered 2026-11-16, before any M1 output)
+
+Exploratory and mechanistic, on saved audiojack 256 px features of F0 (frozen DINOv2), A-jepa, A-inv and A-xjepa (D028). Code: `notebooks/mechanism.ipynb`. No training.
+
+## M1.1 Measurements (test images; unit = numeric id, 95% id-cluster bootstrap with 2,000 resamples)
+1. **Within-image homogeneity H:** mean pairwise cosine similarity between the object patches of one image (higher = local detail washed out).
+2. **Cross-view set identity R:** retrieval accuracy@1 of mean-pooled object features. A query image's nearest neighbour among all other test images is counted as correct when it comes from the same capture set (a different camera of the same part). Higher = more view-invariant, object-level features.
+3. **Defect-patch contrast C:** in defect images, using the saved kNN patch-score maps, (mean score of patches with defect fraction > 0.25) minus (mean score of the other object patches), divided by the standard deviation of the other object patches; averaged per image (higher = local defect sensitivity).
+
+## M1.2 Predictions of the view-invariance hypothesis (D028), stated before computing
+- P1: R(A-xjepa) > R(F0), and A-xjepa has the highest R of the four.
+- P2: H(A-xjepa) > H(F0).
+- P3: C(A-xjepa) < C(A-jepa) < C(F0).
+
+Each prediction holds if the paired difference's interval excludes 0 in the stated direction. Supporting all three = mechanism supported; any reversed = hypothesis contradicted. Mixed results are reported as mixed. No other quantities are added after seeing the results without an "added post hoc" label.

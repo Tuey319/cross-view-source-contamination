@@ -1,0 +1,23 @@
+diff --git a/runs/_j1_ijepa_probe.log b/runs/_j1_ijepa_probe.log
+index 80e355a..bc18ca2 100644
+--- a/runs/_j1_ijepa_probe.log
++++ b/runs/_j1_ijepa_probe.log
+@@ -12,3 +12,6 @@
+ 
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 517/517 [00:00<00:00, 8613.80it/s]
+ {"layout": "a", "batch": 4, "peak_gb": 6.86, "sec_per_step": 0.557}
+ 
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]
+Loading weights:  92%|#########2| 476/517 [00:00<00:00, 4724.84it/s]
+Loading weights: 100%|##########| 517/517 [00:00<00:00, 4871.16it/s]
++{"layout": "a", "batch": 8, "peak_gb": 7.29, "sec_per_step": 4.238}
++
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 517/517 [00:00<00:00, 8096.45it/s]
++{"layout": "a", "batch": 12, "peak_gb": 7.74, "sec_per_step": 30.954}
+ M runs/_j1_ijepa_probe.log
+?? results/20261116T091416Z_riad-analyze_4a5814/
+?? results/20261116T125926Z_riad-analyze_182c49/
+?? results/20261116T165827Z_riad-analyze_f15ce3/
+?? runs/_j2_full.log

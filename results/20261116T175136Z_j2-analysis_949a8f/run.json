@@ -1,0 +1,14 @@
+{
+ "run_id": "20261116T175136Z_j2-analysis_949a8f",
+ "notebook": "notebooks/j2_layers.ipynb",
+ "git_commit": "57200c84d5de67300318776e15cfef0f353302bc",
+ "git_dirty": true,
+ "categories": [
+  "audiojack",
+  "wooden_beads",
+  "porcelain_doll",
+  "switch",
+  "mint"
+ ],
+ "smoke": false
+}

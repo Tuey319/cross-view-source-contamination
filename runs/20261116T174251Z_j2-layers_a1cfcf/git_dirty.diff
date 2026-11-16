@@ -1,0 +1,44 @@
+diff --git a/runs/_j1_ijepa_probe.log b/runs/_j1_ijepa_probe.log
+index 80e355a..bc18ca2 100644
+--- a/runs/_j1_ijepa_probe.log
++++ b/runs/_j1_ijepa_probe.log
+@@ -12,3 +12,6 @@
+ 
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 517/517 [00:00<00:00, 8613.80it/s]
+ {"layout": "a", "batch": 4, "peak_gb": 6.86, "sec_per_step": 0.557}
+ 
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]
+Loading weights:  92%|#########2| 476/517 [00:00<00:00, 4724.84it/s]
+Loading weights: 100%|##########| 517/517 [00:00<00:00, 4871.16it/s]
++{"layout": "a", "batch": 8, "peak_gb": 7.29, "sec_per_step": 4.238}
++
+Loading weights:   0%|          | 0/517 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 517/517 [00:00<00:00, 8096.45it/s]
++{"layout": "a", "batch": 12, "peak_gb": 7.74, "sec_per_step": 30.954}
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index ebf1294..86e5017 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -564,3 +564,11 @@
+ {"run_id": "20261116T165822Z_riad-gate_e6e25f", "utc": "2026-11-16T16:58:27.584071+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 1.2, "peak_gpu_mb": 42, "error": null}
+ {"run_id": "20261116T165827Z_riad-analyze_f15ce3", "utc": "2026-11-16T16:58:29.031102+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T165827Z_riad-analyze_f15ce3", "utc": "2026-11-16T16:58:50.972616+00:00", "name": "riad-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "eaf878200ad7b69b5a2051e07700c4875a81fcd9", "git_dirty": true, "status": "completed", "seconds": 21.9, "peak_gpu_mb": 42, "error": null}
++{"run_id": "20261116T170437Z_j2-layers_7e796a", "utc": "2026-11-16T17:04:41.615210+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T170437Z_j2-layers_7e796a", "utc": "2026-11-16T17:14:56.524037+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "completed", "seconds": 614.9, "peak_gpu_mb": 4214, "error": null}
++{"run_id": "20261116T171457Z_j2-layers_618791", "utc": "2026-11-16T17:14:58.020050+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T171457Z_j2-layers_618791", "utc": "2026-11-16T17:24:27.529905+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "completed", "seconds": 569.5, "peak_gpu_mb": 3832, "error": null}
++{"run_id": "20261116T172428Z_j2-layers_bfec80", "utc": "2026-11-16T17:24:29.215269+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T172428Z_j2-layers_bfec80", "utc": "2026-11-16T17:33:21.385129+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "completed", "seconds": 532.2, "peak_gpu_mb": 3762, "error": null}
++{"run_id": "20261116T173322Z_j2-layers_213a5a", "utc": "2026-11-16T17:33:23.956292+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T173322Z_j2-layers_213a5a", "utc": "2026-11-16T17:42:50.252575+00:00", "name": "j2-layers", "command": "notebooks/realiad.ipynb", "git_commit": "57200c84d5de67300318776e15cfef0f353302bc", "git_dirty": true, "status": "completed", "seconds": 566.3, "peak_gpu_mb": 3824, "error": null}
+ M runs/_j1_ijepa_probe.log
+ M runs/ledger.jsonl
+?? results/20261116T091416Z_riad-analyze_4a5814/
+?? results/20261116T125926Z_riad-analyze_182c49/
+?? results/20261116T165827Z_riad-analyze_f15ce3/
+?? runs/20261116T170437Z_j2-layers_7e796a/
+?? runs/20261116T171457Z_j2-layers_618791/
+?? runs/20261116T172428Z_j2-layers_bfec80/
+?? runs/20261116T173322Z_j2-layers_213a5a/
+?? runs/_j2_full.log
