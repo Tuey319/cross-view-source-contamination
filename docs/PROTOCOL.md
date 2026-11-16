@@ -218,3 +218,30 @@ Each adapted encoder runs the unchanged R1 pipeline (`realiad.ipynb`): feature e
 
 ## J1.4 Known limits
 One seed per arm (training cost); a single fixed budget; VIC weights taken from the VICReg ratio rather than tuned; ViT-B only. A negative result means "this JEPA-style recipe at this budget does not beat frozen DINOv2", not that JEPA cannot.
+
+# Protocol J2 — Frozen I-JEPA vs frozen DINOv2 with a shared, validation-selected layer menu (registered 2026-11-16, before any J2 output)
+
+Code: `notebooks/j2_layers.ipynb`. Motivation: R1-IJ compared the encoders only at their last layer (I-JEPA kNN 0.835 vs DINOv2 0.868 on audiojack), but I-JEPA's own evaluations use averaged deep layers, and intermediate layers often carry more local detail. J2 gives both encoders the same options and the same selection rule, so that a JEPA advantage, if any, is not produced by test-set choice.
+
+## J2.1 Design
+- Encoders: DINOv2 ViT-B/14 (`facebook/dinov2-base`) and I-JEPA ViT-H/14 (`facebook/ijepa_vith14_1k` at revision f157467), both frozen, both at 448 px on the R1 object crop (with each encoder's own normalisation).
+- Feature options (identical menu, depths relative to each encoder's number of blocks):
+  - `last` (final normed output, as R1);
+  - `mean_last4` (mean of the last 4 hidden states);
+  - `d50`, `d67`, `d75` (the hidden state at 1/2, 2/3 and 3/4 depth);
+  - `cat50_75` (the L2-normalised d50 and d75 concatenated).
+- Detector: kNN exactly as R1:
+  - bank = 10% of the patches (rng seed 0) of every training-set image;
+  - patch score = 1 − max cosine similarity;
+  - image score = mean of the top 1% of object patches.
+- **Selection (validation only):** per encoder and category, the option with the highest kNN image AUROC on validation-id normal images vs the same images with one seeded synthetic defect (`synth_defect`, seed (7, idx)). Ties go to the earlier option in the list.
+- Categories: audiojack, wooden_beads, porcelain_doll, switch, mint (256 px release).
+
+## J2.2 Endpoints
+- **Primary, per category:** test image AUROC on real defects, I-JEPA (selected option) minus DINOv2 (selected option); paired 95% id-cluster bootstrap with 2,000 resamples.
+- **"I-JEPA beats DINOv2" in a category** = the interval is above 0.
+- **Overall claim:** only if at least 3 of the 5 categories show it and none shows the reverse (interval below 0).
+- Secondary: the same comparison at the last layer (the R1-IJ setting) and every option's test AUROC for both encoders, labelled exploratory. A synthetic-defect selection set may favour options that suit darkened-patch defects; this is reported as a limit.
+
+## J2.3 Known limits
+Frozen encoders only; kNN detector only; a ViT-H vs ViT-B size difference (so "I-JEPA" here means this released checkpoint, not the JEPA objective in isolation); synthetic validation defects.
