@@ -1,0 +1,9 @@
+arm,source_path,output,endpoint,value,ci_lo,ci_hi
+S-unrestricted,cross-attention only,unrestricted,SR,0.0030105376707712,0.0021394093528702,0.0039647706770594
+S-unrestricted,cross-attention only,unrestricted,TDE,0.1067238273560811,0.1024668164480481,0.1113026025469224
+S-prototype,cross-attention only,prototype,SR,0.000240309221556,-0.0002889899095391,0.0007598728236381
+S-prototype,cross-attention only,prototype,TDE,0.0885169058960918,0.0843837049525333,0.0922874168038905
+L-unrestricted,aligned query + copy path,unrestricted,SR,0.1906835075649791,0.1821372428767569,0.1994294744297067
+L-unrestricted,aligned query + copy path,unrestricted,TDE,0.1113620167812596,0.1071759286963284,0.1160068532539299
+L-prototype,aligned query,prototype,SR,0.0106199419508776,0.0090312723800219,0.01228736099384
+L-prototype,aligned query,prototype,TDE,0.0950447361602576,0.0911340187303676,0.0992988941938393
