@@ -1,6 +1,26 @@
 Draft reply to Dr. Etienne's 2026-11-16 message (he suggested a JEPA-style predictor). Not sent yet. Every number is from `docs/STATUS.md` and the result folders it cites. Fill in the brackets, attach the slide PDF (deck: Share › Export › PDF), then send.
 
----
+## Short version (recommended; works as email or chat)
+
+Subject: Thesis update and a call before the final presentation
+
+Dear Dr. Etienne,
+
+Thank you for the JEPA suggestion. I have tested it along with the rest of my proposal, and I would like to show you the results before the final presentation. Could we meet for 30 minutes at [option 1], [option 2] or [option 3]?
+
+The short version:
+- On real defects (Real-IAD, 5 categories), a defective source camera did not measurably change the target's anomaly score. All 28 effects were between -1.1% and +3.7% of the target-defect effect, smaller than the clean camera-swap noise, so the normal-prototype defence had nothing to fix.
+- A material leak (19.1% of the defect signal) appeared only in a synthetic test where I gave the predictor a direct copy path from the source. The prototype predictor, which cannot copy, leaked 1.1%. But a control without the copy path leaked only 5.1%, below the 10% threshold I set in advance, so the defence was not shown to be needed.
+- None of the three JEPA routes (JEPA adaptation of DINOv2, frozen I-JEPA ViT-H, a JEPA-style masked predictor) beat frozen DINOv2, including on 16 categories not used in development.
+
+I also found that neither M2AD nor Real-IAD allows the exact same-part swap from the proposal. The slides are attached. I would especially value your view on presenting this as a measurement study with a negative main result.
+
+[Keep or edit to match what you did: I used Claude Code, an AI coding assistant, for much of the implementation, the experiment runs and the write-ups.]
+
+Best regards,
+[Your name]
+
+## Long version
 
 Subject: Thesis update: semester results, the JEPA follow-up, and a short call before the final presentation
 
