@@ -2,14 +2,16 @@ Draft reply to Dr. Etienne's 2026-11-16 message (he suggested a JEPA-style predi
 
 ## Slack reply (to his Slack message: proposal praise, "lean more into JEPA ... will probably outperform DINOv2", "What are you currently working on? Should we have a call soon?")
 
-Thank you! Yes, a call would be great. Would [time 1] or [time 2] ([time zone]) work for you?
+Final wording (the user's edit, tidied 2026-11-18):
 
-Quick update: the experiments are done and I'm preparing the final presentation. What you describe is what I tested: predict the normal target representation from the source in frozen DINOv2 feature space, score by prediction error, and restrict the prediction to normal prototypes. I also tried JEPA training of the encoder and frozen I-JEPA.
-• On real defects (Real-IAD), a defective source didn't measurably change the target score, so the prototype part had nothing to fix.
-• No variant beat plain DINOv2 kNN (one early exploratory win didn't replicate).
-• A sizeable leak only appeared in a synthetic test where I gave the predictor a direct copy path from the source.
+Thank you! The experiments are done and I'm now preparing the final presentation. I tested the setup you suggested: predicting the normal target representation from the source in frozen DINOv2 feature space, scoring by prediction error, and restricting the prediction to normal prototypes. I also tried JEPA training of the encoder and frozen I-JEPA.
 
-I'd value your view on presenting this as a measurement study with a negative result. Slides attached.
+Main results:
+1. On real defects, a defective source didn't measurably change the target score, so the prototype part had nothing to fix.
+2. None of the variants beat plain DINOv2 kNN (one early win didn't replicate).
+3. A sizeable leak only appeared in a synthetic test where I gave the predictor a direct copy path from the source.
+
+The final presentation is next Monday (23 Nov), so could we have a call before then?
 
 ## Short email version
 
