@@ -405,3 +405,50 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - Borderline on H-P1a: audiojack, wooden_beads and switch (an interval end within 0.005 of 0). Under the literal reading, every category is borderline on H-P1d.
   - For H-P1a to change, the seeds would have to lift porcelain_doll's fusion from -0.028 (upper bound -0.022) to non-negative **and** move two more categories above 0. I judge this very unlikely.
   - So the seeds stay "if time allows", behind B1 and the presentation work. If they are run, the D037 combination rule applies.
+
+### D039 — B1 result: the engineered predictor leaks 19% of the synthetic defect signal and the prototype restriction removes 94% of that leak (H1-B SUPPORTED; SYNTHETIC); control arm B1.4 registered (2026-11-17, 07:35 UTC)
+- B1 ran as registered: smoke 05:14 to 05:19 UTC (passed), full run 05:21 to 07:22 UTC, no errors. Executed copies: `notebooks/b1_smoke.ipynb`, `notebooks/b1_run.ipynb`.
+  - Training (120 epochs each, seeds 0, 1, 2): L-unrestricted `e32acf`, `4f4c07`, `87de35` (best validation loss 0.0888 to 0.0891); L-prototype `dc6dd7`, `70b5ed`, `ed8209` (0.1269 to 0.1277).
+  - Scoring: `b1-score_{b66e62, a7087e, 0e6200, e6eb36, 5f6322, 97ad46}`. Analysis: `results/20261117T071246Z_b1-analyze_bf1d00/`. Decision: `results/20261117T072238Z_b1-decision_c4e797/`.
+  - The S1 reference rows reproduce the point values of the S1 analysis exactly (same code path, existing `s1-score` runs).
+- **Synthetic defects and synthetic overlap (self-copy source). Not evidence about physical contamination.**
+- **Registered endpoints** (313 ids, 2,519 targets; scores averaged over 3 seeds; 95% id-cluster bootstrap):
+
+  | Arm | TDE | SUP | SR = SUP / TDE | FAS |
+  |---|---|---|---|---|
+  | L-unrestricted | 0.1114 [0.1072, 0.1160] | 0.0212 [0.0203, 0.0222] | **19.1% [18.2, 19.9]** | 0.0006 [0.0005, 0.0008] |
+  | L-prototype | 0.0950 [0.0911, 0.0993] | 0.0010 [0.0009, 0.0012] | **1.06% [0.90, 1.23]** | 0.0002 [0.0001, 0.0004] |
+  | S-unrestricted (S1 reference) | 0.1067 | 0.0003 | 0.30% [0.21, 0.40] | 0.0002 |
+  | S-prototype (S1 reference) | 0.0885 | 0.00002 | 0.02% [-0.03, 0.08] | 0.0001 |
+
+- **Instrument check: PASS.** The lower bound of SR(L-unrestricted) is 18.2%, above the registered 10%. The position-matched residual path creates the leak that S1 could not (0.3%).
+- **H1-B: SUPPORTED.**
+  - SR(L-prototype) - SR(L-unrestricted) = -0.180 [-0.188, -0.172], paired by id; the interval is below 0.
+  - Reduction (SR_u - SR_p) / SR_u = 94.4%, above the registered 50%.
+  - Absolute: SUP difference -0.0202 [-0.0212, -0.0193].
+- Ratio check: both TDE intervals are far from 0 (lower bounds 0.107 and 0.091), so the ratios are well defined.
+- **The restriction reduces the leak; it does not remove it.** SR(L-prototype) is 1.06% and its interval excludes 0.
+- **The false-alarm shift is small in both arms:** 0.6% and 0.3% of the target-defect effect. In this design a defective source hides a target defect far more than it raises the score of a normal target.
+- **Cost (registered):**
+  - Synthetic defect signal: TDE is 15% smaller for the prototype arm (0.0950 against 0.1114). The S1 gap is about the same (0.0885 against 0.1067).
+  - Image AUROC on physical defects, no source: L-prototype 0.785, L-unrestricted 0.790.
+  - Image AUROC on physical defects with the self-copy source A(t): L-prototype 0.764, L-unrestricted 0.732 (S1 references: 0.767 and 0.774). A(t) of a defective view contains the same physical defect, so this is a both-views case. Intervals for these changes are exploratory analysis X3 of B1.4.
+  - Within-NG-set gate statistic: every interval is above 0. With A(t) against no source: L-unrestricted 0.0376 against 0.0446; L-prototype 0.0447 against 0.0404.
+- **Secondary check with real other-camera sources (seed 0; R1 E1 definitions): no material leakage in either arm.**
+  - Defective target (suppression stratum, 107 ids): L-unrestricted +0.0003 [-0.0010, +0.0015], which is 0.6% of the within-set target-defect effect (0.0458); L-prototype -0.0009 [-0.0019, +0.00002].
+  - Defect-free target in an NG set (false-alarm stratum, 135 ids): L-unrestricted -0.0011 [-0.0020, -0.0003]; L-prototype -0.0005 [-0.0013, +0.0003]. The L-unrestricted interval excludes 0, but the effect is a tenth of the clean camera-swap noise proxy (0.0108) and has the opposite sign of a false alarm.
+  - Both arms pass the R1 validity gate: 0.0458 [0.0396, 0.0518] and 0.0407 [0.0345, 0.0470].
+  - This is what B1.2 expected: p' = p is not a correspondence across cameras, so the copy path has nothing aligned to copy. Runs: `riad-score_401d75`, `riad-score_211dee`, `riad-gate_d2d589`, `riad-gate_eec1a4`.
+- **What this supports:** when a predictor can copy an aligned source token, a defect present in both views is partly explained away (19% of its signal). Restricting the prediction to normal prototypes removes 94% of that effect, at a cost of 15% of the synthetic defect signal. This is the first registered positive result of the project.
+- **What it does not support:**
+  - That real multi-view systems leak. R1, R2, P1 and the secondary check above found no material leak with real camera pairs.
+  - That the output restriction alone is responsible. The two arms also differ in the residual path (B1.4, next point).
+  - Generality: one category (audiojack), one encoder (DINOv2-B), one defect generator, an engineered copy path.
+- **Control arm B1.4 registered** (`docs/PROTOCOL.md` B1.4, saved 07:30:35 UTC; after the result above and before any output of the new arm, whose first smoke run started 07:33:19 UTC).
+  - Q-unrestricted = L-unrestricted without the residual path: the same source paths as L-prototype, a free output layer.
+  - Rules fixed in the protocol: the B1 instrument check (lower bound of SR(Q-unrestricted) above 10%), then H1-B2 (interval below 0 and at least half removed). If the instrument check fails, the B1 leak is attributed to the residual path and the conclusion is limited accordingly.
+  - Exploratory analyses X1 to X4 are listed in the protocol: SR per seed, source use, physical-defect AUROC change, within-set change.
+  - Code: `notebooks/b1_addendum.ipynb`. `LeakyPredictor` gets a `residual` flag with B1's behaviour as the default; the change to the registered notebook is confined to cell 3 (constructor flag, forward condition, `load_model`). Expected cost: about 55 min of GPU.
+  - My call, under the user's delegation: the control is cheap, and without it the B1 claim cannot separate the restriction from the missing copy path.
+  - Smoke (2 epochs, seed 0, tagged smoke; pipeline check, numbers carry no information): 07:31 to 07:36 UTC, passed. Runs `b1q-train-unrestricted_bc5a8c`, `b1-score_d399de`, `b1q-analyze_2a694d`, `b1q-decision_a3fe14`; executed copy `notebooks/b1q_smoke.ipynb`. The existing B1 smoke runs were cache hits (nothing retrained).
+  - Checkpoint hashes: `runs/_hash_models.py` now also records `runs/*/checkpoints/best.pt` (the checkpoint that scoring loads) in `runs/_model_sha256.jsonl`. Until now only `model.pt` files were hashed, so the R1, S1 and B1 predictor checkpoints had no recorded hash. They are hashed as they exist today.

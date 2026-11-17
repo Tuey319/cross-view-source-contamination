@@ -1,0 +1,2 @@
+model,seed,n_ids,n_sets,within_set_diff,ci_lo,ci_hi,frac_ids_positive,auroc_within_mixed_sets,auroc_cleanview_ng_vs_ok,gate,run
+prototype,0,135,406,0.04073397840254407,0.03446052167684399,0.046963148791603584,0.8888888888888888,0.7104012044194152,0.5456564930273042,PASS,20261117T071745Z_riad-score_211dee

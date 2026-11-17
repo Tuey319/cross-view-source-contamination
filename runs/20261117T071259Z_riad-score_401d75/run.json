@@ -1,0 +1,24 @@
+{
+ "run_id": "20261117T071259Z_riad-score_401d75",
+ "name": "riad-score",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-17T07:13:07.019178+00:00",
+ "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "be867571ae60f7ce2901259a2b20abbc37d0047304b0055e0783fe72b40a87cf",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "model": "20261117T052113Z_b1-train-unrestricted_e32acf",
+  "feat": "realiad_audiojack_256_dinov2_448crop",
+  "eval_seed": 0,
+  "score": "object top-1%"
+ }
+}

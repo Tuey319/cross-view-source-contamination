@@ -401,3 +401,31 @@ Code: training by `notebooks/jepa_adapt.ipynb` (variant `inv:short`, with `J1_LI
 ## B1.3 Known limits
 - Synthetic defects and synthetic overlap; audiojack only; DINOv2-B only.
 - The residual path is an engineered leak, not a published model. B1 tests whether the prototype restriction can remove a leak when one exists, not whether real systems leak.
+
+## B1.4 Addendum: control arm with matched source paths (registered 2026-11-17, after the B1 primary result of D039 and before any output of the new arm)
+
+**Synthetic, as B1. A follow-up control, not part of the original registration.**
+- Reason: the two B1 arms differ in two ways.
+  - The output restriction (prototype span against free token space).
+  - The residual path U·src[p]: L-unrestricted has it, L-prototype cannot (its output must stay in the prototype span).
+  - So B1 shows that the prototype predictor leaks far less than a predictor with a copy path. It does not show which of the two differences is responsible.
+- **New arm, Q-unrestricted:** L-unrestricted without the residual path.
+  - Query at p = q_pos[p] + target-camera embedding + W·src[p]; pred[p] = head(h[p]), a linear head to token space.
+  - Its source paths (cross-attention and the query term) are exactly L-prototype's. The two differ only in the output layer.
+- Everything else as B1.1: data, self-copy pairs, hyperparameters, 120 epochs, best checkpoint by validation loss, seeds 0, 1, 2, scoring a to h, S1.4 analysis code.
+- Code: `notebooks/b1_addendum.ipynb`. It executes the definition cells of `b1_leaky.ipynb`; the existing B1 runs are reused from the cache. `LeakyPredictor` gets a `residual` flag whose default is B1's behaviour.
+- **Endpoints** (S1.4 definitions): TDE, SUP, SR, FAS for Q-unrestricted; SR(L-prototype) − SR(Q-unrestricted), paired by id, using the existing L-prototype score runs.
+- **Decision rules, fixed now:**
+  - Instrument check, as B1.2: the lower bound of the SR(Q-unrestricted) interval is above 0.10.
+  - **H1-B2 (output restriction with matched source paths):** tested only if the instrument check passes. Supported if the interval of SR(L-prototype) − SR(Q-unrestricted) is below 0 **and** the reduction (SR_q − SR_p) / SR_q is at least 0.5.
+  - If the instrument check fails: H1-B2 is "not tested (no material leak without the residual path)". The B1 leak is then attributed to the residual path, and the B1 conclusion is limited to: a predictor restricted to normal prototypes, which cannot contain a copy path, leaks far less than an unrestricted predictor that has one. The SR difference is still reported with its interval, labelled descriptive.
+  - Descriptive in both cases: SR(L-unrestricted) − SR(Q-unrestricted), paired by id (what the residual path adds).
+- **Cost:** as B1.2 (image AUROC on physical defects with A(t) and with no source; within-NG-set gate statistic).
+- No real-camera secondary check for this arm. B1's seed-0 check already covers the stronger L-unrestricted.
+- **Exploratory analyses of the B1 and B1.4 outputs** (post hoc: the B1 point estimates were known when these were listed; not hypothesis tests; id-cluster bootstrap, 2,000 resamples, seed-averaged per target first):
+  - X1: SR per training seed, per arm.
+  - X2, source use: normal benefit NB = mean(f − d) (how much a clean source lowers a normal target's score) and TDE gain = mean((a − d) − (e − f)), per arm.
+  - X3, physical defects: image AUROC with A(t) minus image AUROC with no source, per arm, and the prototype-minus-unrestricted difference of those changes (ids resampled, AUROC recomputed).
+  - X4: change in the within-NG-set gate statistic, A(t) minus none, per arm, and the same between-arm difference.
+- `B1_SMOKE=1`: 2 epochs, seed 0, tagged smoke.
+- Limits: as B1.3.

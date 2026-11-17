@@ -1,13 +1,20 @@
 # Status report
 
-Last updated 2026-11-17 (05:20 UTC). Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 and I-JEPA ViT-H/14; M2AD Tube; Real-IAD 5 categories).
+Last updated 2026-11-17 (07:40 UTC). Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 and I-JEPA ViT-H/14; M2AD Tube; Real-IAD 5 categories).
 
-## Headline (2026-11-16; D023, D024)
+## Headline (2026-11-16; D023, D024; item 5 added 2026-11-17, D039)
 
 1. **Real data, physical defects (R1, R1-IJ, R2):** across 5 Real-IAD categories (audiojack, wooden_beads, porcelain_doll, switch, mint), 2 resolutions (audiojack 256 and 512 px) and 2 encoders (audiojack), every method passes the validity gate in every seed, and **no defect-showing source camera measurably contaminates the target score**. All 28 seed-averaged effects lie within -1.1% to +3.7% of the target-defect effect, below every clean camera-swap noise proxy; only 1 of 5 intervals that exclude zero points toward suppression (wooden_beads unrestricted, -1.1%). Summary: `results/20261115T223822Z_riad-summary_fdc319/`.
 2. **Synthetic stress test (S1, SYNTHETIC):** with a near-copy source carrying the same synthetic defect and predictors trained on such sources, the registered H1 is met (prototype suppression ratio lower than unrestricted, -0.28 percentage points [-0.37, -0.19]), **but the suppression removed is only 0.3% of the target-defect effect** (about 1/10 of the noise proxy). The stress condition did not create material contamination, so the method's resistance to strong leakage remains undemonstrated. `results/20261115T223709Z_s1-analyze_ab21d0/`.
 3. **Standard metrics:** single-view kNN is best in every category (image AUROC 0.80 to 0.92). Cross-view predictors do not beat the no-source predictor; the prototype method costs 0.01 to 0.03 image AUROC against unrestricted. I-JEPA is weaker than DINOv2 on audiojack.
 4. **What this means for the thesis question:** with frozen-encoder feature predictors on Real-IAD, source contamination is not a material failure mode, so the proposed defence has nothing material to fix. Not shown: behaviour of higher-capacity or end-to-end cross-view models, other datasets, a true same-specimen clean-to-defective swap (no public data), or a true re-capture noise floor.
+5. **A predictor built to leak (B1, SYNTHETIC; D039): the first registered positive result.** S1 (item 2) could not create a leak, so B1 gives the predictor a direct copy path from the aligned source token.
+   - The unrestricted arm then leaks: a synthetic defect present in both views loses **19.1% [18.2, 19.9]** of its signal (instrument check passed; registered threshold 10%).
+   - The normal-prototype arm leaks **1.06% [0.90, 1.23]**. Difference -0.180 [-0.188, -0.172]; **94% of the leak removed** (registered H1-B supported; threshold 50%). The interval excludes 0, so the leak is reduced, not eliminated.
+   - Cost: the prototype arm's synthetic defect signal is 15% smaller (0.0950 against 0.1114); image AUROC on physical defects with no source is 0.785 against 0.790.
+   - With real other-camera sources neither arm leaks (suppression effect 0.6% of the target-defect effect or less, intervals include 0). The leak needs aligned overlap, which real camera pairs do not provide.
+   - Not yet separated: the two arms differ in the output restriction **and** in the copy path. Control arm B1.4 (registered, running) removes the copy path from the unrestricted arm.
+   - `results/20261117T071246Z_b1-analyze_bf1d00/`, `results/20261117T072238Z_b1-decision_c4e797/`; 313 ids, 2,519 targets, 3 seeds.
 
 | R2 category | Ids (defective / defect-free targets) | Gate (unrestricted / prototype) | Largest E1 effect, % of target-defect effect | kNN / unrestricted / prototype image AUROC |
 |---|---|---|---|---|
@@ -46,12 +53,12 @@ Figures (reproducible from saved CSVs): `notebooks/figures.ipynb` writes `result
 ## To-do (agreed with the user 2026-11-16)
 
 GPU work order:
-1. B1 (running since 05:14 UTC: smoke, then the full run; `runs/_b1_chain.done`; expected about 08:00 UTC).
+1. B1.4 control arm (registered 07:30 UTC, D039; `notebooks/b1_addendum.ipynb`; `runs/_b1q_chain.done`; about 55 min).
 2. P1 seeds 1 and 2 (P1.4, if time allows; very unlikely to change the verdict; D038).
 
-P1 and J3 are done (D037, D038).
+P1, J3 and B1 are done (D037, D038, D039).
 
-1. **B1, a predictor that can leak** (protocol B1 registered 2026-11-17; `notebooks/b1_leaky.ipynb`) (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`). The user approved the draft on 2026-11-16 with the proposed thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 threshold = at least half of the leak removed. Register the protocol before running. About 2.5 h of GPU.
+1. **B1, a predictor that can leak: DONE (D039; headline item 5).** Protocol B1 registered 2026-11-17; `notebooks/b1_leaky.ipynb`; design `docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`, approved by the user on 2026-11-16 with the thresholds used (instrument check 10%; at least half of the leak removed). Open: control arm B1.4.
 2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h.
 3. **J1 replication on wooden_beads and mint** (registered in J1.3). About 12 to 14 h per category with the full pipeline.
 4. **Own same-part before/after capture (user, physical).** Photograph the same parts clean and then with a real defect, from fixed camera positions, plus repeated clean captures for a true re-capture noise floor. Claude writes the capture protocol; the user takes the photos.

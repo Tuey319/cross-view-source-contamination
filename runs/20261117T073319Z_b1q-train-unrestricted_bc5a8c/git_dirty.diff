@@ -1,0 +1,270 @@
+diff --git a/docs/PROTOCOL.md b/docs/PROTOCOL.md
+index 7c0c5a6..f6fd381 100644
+--- a/docs/PROTOCOL.md
++++ b/docs/PROTOCOL.md
+@@ -401,3 +401,31 @@ Code: training by `notebooks/jepa_adapt.ipynb` (variant `inv:short`, with `J1_LI
+ ## B1.3 Known limits
+ - Synthetic defects and synthetic overlap; audiojack only; DINOv2-B only.
+ - The residual path is an engineered leak, not a published model. B1 tests whether the prototype restriction can remove a leak when one exists, not whether real systems leak.
++
++## B1.4 Addendum: control arm with matched source paths (registered 2026-11-17, after the B1 primary result of D039 and before any output of the new arm)
++
++**Synthetic, as B1. A follow-up control, not part of the original registration.**
++- Reason: the two B1 arms differ in two ways.
++  - The output restriction (prototype span against free token space).
++  - The residual path UÂ·src[p]: L-unrestricted has it, L-prototype cannot (its output must stay in the prototype span).
++  - So B1 shows that the prototype predictor leaks far less than a predictor with a copy path. It does not show which of the two differences is responsible.
++- **New arm, Q-unrestricted:** L-unrestricted without the residual path.
++  - Query at p = q_pos[p] + target-camera embedding + WÂ·src[p]; pred[p] = head(h[p]), a linear head to token space.
++  - Its source paths (cross-attention and the query term) are exactly L-prototype's. The two differ only in the output layer.
++- Everything else as B1.1: data, self-copy pairs, hyperparameters, 120 epochs, best checkpoint by validation loss, seeds 0, 1, 2, scoring a to h, S1.4 analysis code.
++- Code: `notebooks/b1_addendum.ipynb`. It executes the definition cells of `b1_leaky.ipynb`; the existing B1 runs are reused from the cache. `LeakyPredictor` gets a `residual` flag whose default is B1's behaviour.
++- **Endpoints** (S1.4 definitions): TDE, SUP, SR, FAS for Q-unrestricted; SR(L-prototype) âˆ’ SR(Q-unrestricted), paired by id, using the existing L-prototype score runs.
++- **Decision rules, fixed now:**
++  - Instrument check, as B1.2: the lower bound of the SR(Q-unrestricted) interval is above 0.10.
++  - **H1-B2 (output restriction with matched source paths):** tested only if the instrument check passes. Supported if the interval of SR(L-prototype) âˆ’ SR(Q-unrestricted) is below 0 **and** the reduction (SR_q âˆ’ SR_p) / SR_q is at least 0.5.
++  - If the instrument check fails: H1-B2 is "not tested (no material leak without the residual path)". The B1 leak is then attributed to the residual path, and the B1 conclusion is limited to: a predictor restricted to normal prototypes, which cannot contain a copy path, leaks far less than an unrestricted predictor that has one. The SR difference is still reported with its interval, labelled descriptive.
++  - Descriptive in both cases: SR(L-unrestricted) âˆ’ SR(Q-unrestricted), paired by id (what the residual path adds).
++- **Cost:** as B1.2 (image AUROC on physical defects with A(t) and with no source; within-NG-set gate statistic).
++- No real-camera secondary check for this arm. B1's seed-0 check already covers the stronger L-unrestricted.
++- **Exploratory analyses of the B1 and B1.4 outputs** (post hoc: the B1 point estimates were known when these were listed; not hypothesis tests; id-cluster bootstrap, 2,000 resamples, seed-averaged per target first):
++  - X1: SR per training seed, per arm.
++  - X2, source use: normal benefit NB = mean(f âˆ’ d) (how much a clean source lowers a normal target's score) and TDE gain = mean((a âˆ’ d) âˆ’ (e âˆ’ f)), per arm.
++  - X3, physical defects: image AUROC with A(t) minus image AUROC with no source, per arm, and the prototype-minus-unrestricted difference of those changes (ids resampled, AUROC recomputed).
++  - X4: change in the within-NG-set gate statistic, A(t) minus none, per arm, and the same between-arm difference.
++- `B1_SMOKE=1`: 2 epochs, seed 0, tagged smoke.
++- Limits: as B1.3.
+diff --git a/notebooks/b1_leaky.ipynb b/notebooks/b1_leaky.ipynb
+index caec0b0..e075551 100644
+--- a/notebooks/b1_leaky.ipynb
++++ b/notebooks/b1_leaky.ipynb
+@@ -2,7 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
+-   "id": "a85c33f8",
++   "id": "117a4b76",
+    "metadata": {},
+    "source": [
+     "# Protocol B1: a predictor that can leak (SYNTHETIC stress test of the normal-prototype defence)\n",
+@@ -18,7 +18,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "c2123da0",
++   "id": "148d104a",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -37,7 +37,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "f1e10fa9",
++   "id": "987554aa",
+    "metadata": {},
+    "source": [
+     "## 1. Leaky predictor"
+@@ -46,17 +46,19 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "b192b2cd",
++   "id": "8b3b4bab",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+     "class LeakyPredictor(Predictor):\n",
+     "    \"\"\"query[p] = q_pos[p] + t_view + W src[p];  unrestricted: pred[p] = U src[p] + head(h[p]) with U = I at init;\n",
+-    "    prototype: pred[p] = softmax(head(h[p]) / tau) @ prototypes (no residual). Dropped or absent sources remove both source paths.\"\"\"\n",
+-    "    def __init__(self, mode, tokens, d_in, d=384, layers=4, heads=6, prototypes=None, tau=1.0, n_view=N_CAM):\n",
++    "    prototype: pred[p] = softmax(head(h[p]) / tau) @ prototypes (no residual). Dropped or absent sources remove both source paths.\n",
++    "    residual=False (protocol B1.4 control arm, Q-unrestricted): unrestricted without U, so pred[p] = head(h[p]); the default is B1's behaviour.\"\"\"\n",
++    "    def __init__(self, mode, tokens, d_in, d=384, layers=4, heads=6, prototypes=None, tau=1.0, n_view=N_CAM, residual=True):\n",
+     "        super().__init__(mode, tokens, d_in, d, layers, heads, prototypes, tau, n_view)\n",
+     "        self.q_src = nn.Linear(d_in, d)\n",
+-    "        if mode == \"unrestricted\":\n",
++    "        self.residual = residual and mode == \"unrestricted\"\n",
++    "        if self.residual:\n",
+     "            self.res = nn.Linear(d_in, d_in, bias=False)\n",
+     "            with torch.no_grad():\n",
+     "                self.res.weight.copy_(torch.eye(d_in))\n",
+@@ -74,7 +76,7 @@
+     "            mask[:, :-1] = drop[:, None]\n",
+     "        mask[:, -1] = True if drop is None else ~drop\n",
+     "        o = self._out(self.norm(self.dec(q, torch.cat([mem, null], 1), memory_key_padding_mask=mask)))\n",
+-    "        if self.mode == \"unrestricted\":\n",
++    "        if self.residual:\n",
+     "            o = o + self.res(src.to(o.dtype)) * keep[:, None, None]\n",
+     "        return o\n",
+     "\n",
+@@ -87,8 +89,9 @@
+     "    if cfg.get(\"protocol\") != \"B1\":\n",
+     "        return _load_model_r1(run_dir)\n",
+     "    st = torch.load(run_dir / \"checkpoints/best.pt\", weights_only=True)[\"model\"]\n",
+-    "    m = LeakyPredictor(cfg[\"mode\"], T_TOK, D_TOK, cfg[\"width\"], cfg[\"layers\"], cfg[\"heads\"], st.get(\"protos\"), cfg[\"tau\"])\n",
+-    "    m.load_state_dict(st)\n",
++    "    m = LeakyPredictor(cfg[\"mode\"], T_TOK, D_TOK, cfg[\"width\"], cfg[\"layers\"], cfg[\"heads\"], st.get(\"protos\"), cfg[\"tau\"],\n",
++    "                       residual=cfg[\"b1\"].get(\"residual\", True))\n",
++    "    m.load_state_dict(st)                                      # strict: a checkpoint with or without U only loads into the matching architecture\n",
+     "    return m.cuda().eval(), cfg\n",
+     "\n",
+     "\n",
+@@ -108,7 +111,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "f48a9a69",
++   "id": "77a378df",
+    "metadata": {},
+    "source": [
+     "## 2. Train and score (S1 code with the predictor swapped; stage names b1-*)"
+@@ -117,7 +120,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "dc8a0c03",
++   "id": "84e718da",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -143,7 +146,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "c2263b35",
++   "id": "f6c8cf86",
+    "metadata": {},
+    "source": [
+     "## 3. Analysis (S1.4 code; families leaky and stress) and registered decision (B1.2)"
+@@ -152,7 +155,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "bd6dcbd6",
++   "id": "19659bb6",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -176,7 +179,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "d137d135",
++   "id": "a56119b1",
+    "metadata": {},
+    "source": [
+     "## 4. Secondary check (seed 0): real other-camera sources (R1 score() and E1)"
+@@ -185,7 +188,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "0bbb9e12",
++   "id": "a9ffa0db",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -210,7 +213,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "8271be35",
++   "id": "4facb3b7",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+diff --git a/runs/_b1_smoke.log b/runs/_b1_smoke.log
+index 60d50cc..f2b2c64 100644
+--- a/runs/_b1_smoke.log
++++ b/runs/_b1_smoke.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook b1_leaky.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 452571 bytes to b1_smoke.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 28bce8a..fd1e512 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -765,3 +765,44 @@
+ {"run_id": "20261117T051516Z_b1-score_cbc062", "utc": "2026-11-17T05:15:20.390418+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
+ {"run_id": "20261117T051516Z_b1-score_cbc062", "utc": "2026-11-17T05:16:52.172023+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 91.8, "peak_gpu_mb": 1375, "error": null}
+ {"run_id": "20261117T051652Z_b1-score_1f1911", "utc": "2026-11-17T05:16:54.857431+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T051652Z_b1-score_1f1911", "utc": "2026-11-17T05:18:42.626559+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 107.7, "peak_gpu_mb": 2031, "error": null}
++{"run_id": "20261117T051843Z_b1-analyze_32e61e", "utc": "2026-11-17T05:18:59.639972+00:00", "name": "b1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T051843Z_b1-analyze_32e61e", "utc": "2026-11-17T05:19:12.379717+00:00", "name": "b1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 12.7, "peak_gpu_mb": 17, "error": null}
++{"run_id": "20261117T051912Z_b1-decision_6db02b", "utc": "2026-11-17T05:19:25.872095+00:00", "name": "b1-decision", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T051912Z_b1-decision_6db02b", "utc": "2026-11-17T05:19:26.017799+00:00", "name": "b1-decision", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 0.1, "peak_gpu_mb": 17, "error": null}
++{"run_id": "20261117T052113Z_b1-train-unrestricted_e32acf", "utc": "2026-11-17T05:21:18.061163+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T052113Z_b1-train-unrestricted_e32acf", "utc": "2026-11-17T05:38:14.114592+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 1016.1, "peak_gpu_mb": 2510, "error": null}
++{"run_id": "20261117T053814Z_b1-train-prototype_dc6dd7", "utc": "2026-11-17T05:38:16.766192+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T053814Z_b1-train-prototype_dc6dd7", "utc": "2026-11-17T05:55:56.779799+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 1060.0, "peak_gpu_mb": 2814, "error": null}
++{"run_id": "20261117T055556Z_b1-train-unrestricted_4f4c07", "utc": "2026-11-17T05:55:58.285677+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T055556Z_b1-train-unrestricted_4f4c07", "utc": "2026-11-17T06:12:31.723764+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 993.4, "peak_gpu_mb": 2511, "error": null}
++{"run_id": "20261117T061231Z_b1-train-prototype_70b5ed", "utc": "2026-11-17T06:12:33.699480+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T061231Z_b1-train-prototype_70b5ed", "utc": "2026-11-17T06:30:07.202812+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 1053.5, "peak_gpu_mb": 2813, "error": null}
++{"run_id": "20261117T063007Z_b1-train-unrestricted_87de35", "utc": "2026-11-17T06:30:08.780329+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T063007Z_b1-train-unrestricted_87de35", "utc": "2026-11-17T06:46:56.735969+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 1008.0, "peak_gpu_mb": 2511, "error": null}
++{"run_id": "20261117T064656Z_b1-train-prototype_ed8209", "utc": "2026-11-17T06:46:57.055896+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T064656Z_b1-train-prototype_ed8209", "utc": "2026-11-17T07:04:37.454988+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 1060.4, "peak_gpu_mb": 2812, "error": null}
++{"run_id": "20261117T070437Z_b1-score_b66e62", "utc": "2026-11-17T07:04:39.843411+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T070437Z_b1-score_b66e62", "utc": "2026-11-17T07:06:02.488876+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 82.6, "peak_gpu_mb": 1375, "error": null}
++{"run_id": "20261117T070602Z_b1-score_a7087e", "utc": "2026-11-17T07:06:04.366159+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T070602Z_b1-score_a7087e", "utc": "2026-11-17T07:07:32.832450+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 88.5, "peak_gpu_mb": 2030, "error": null}
++{"run_id": "20261117T070733Z_b1-score_0e6200", "utc": "2026-11-17T07:07:33.891853+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T070733Z_b1-score_0e6200", "utc": "2026-11-17T07:08:50.765258+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 76.9, "peak_gpu_mb": 1375, "error": null}
++{"run_id": "20261117T070850Z_b1-score_e6eb36", "utc": "2026-11-17T07:08:51.864176+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T070850Z_b1-score_e6eb36", "utc": "2026-11-17T07:10:09.360716+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 77.5, "peak_gpu_mb": 2031, "error": null}
++{"run_id": "20261117T071009Z_b1-score_5f6322", "utc": "2026-11-17T07:10:10.741280+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T071009Z_b1-score_5f6322", "utc": "2026-11-17T07:11:25.844696+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 75.1, "peak_gpu_mb": 1375, "error": null}
++{"run_id": "20261117T071125Z_b1-score_97ad46", "utc": "2026-11-17T07:11:26.857866+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T071125Z_b1-score_97ad46", "utc": "2026-11-17T07:12:46.462557+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 79.6, "peak_gpu_mb": 2031, "error": null}
++{"run_id": "20261117T071246Z_b1-analyze_bf1d00", "utc": "2026-11-17T07:12:47.519508+00:00", "name": "b1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T071246Z_b1-analyze_bf1d00", "utc": "2026-11-17T07:12:57.491672+00:00", "name": "b1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 10.0, "peak_gpu_mb": 17, "error": null}
++{"run_id": "20261117T071259Z_riad-score_401d75", "utc": "2026-11-17T07:13:08.006298+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T071259Z_riad-score_401d75", "utc": "2026-11-17T07:17:37.767051+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 269.8, "peak_gpu_mb": 1446, "error": null}
++{"run_id": "20261117T071737Z_riad-gate_d2d589", "utc": "2026-11-17T07:17:40.799365+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T071737Z_riad-gate_d2d589", "utc": "2026-11-17T07:17:41.171605+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 0.4, "peak_gpu_mb": 41, "error": null}
++{"run_id": "20261117T071745Z_riad-score_211dee", "utc": "2026-11-17T07:17:54.378125+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T071745Z_riad-score_211dee", "utc": "2026-11-17T07:22:33.593406+00:00", "name": "riad-score", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 279.2, "peak_gpu_mb": 2224, "error": null}
++{"run_id": "20261117T072233Z_riad-gate_eec1a4", "utc": "2026-11-17T07:22:36.063790+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T072233Z_riad-gate_eec1a4", "utc": "2026-11-17T07:22:36.420188+00:00", "name": "riad-gate", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 0.3, "peak_gpu_mb": 41, "error": null}
++{"run_id": "20261117T072238Z_b1-decision_c4e797", "utc": "2026-11-17T07:22:45.976320+00:00", "name": "b1-decision", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T072238Z_b1-decision_c4e797", "utc": "2026-11-17T07:22:46.060186+00:00", "name": "b1-decision", "command": "notebooks/realiad.ipynb", "git_commit": "e458ff1e276fdd3402b8a06bfb1387e194bf3392", "git_dirty": true, "status": "completed", "seconds": 0.1, "peak_gpu_mb": 41, "error": null}
+ M docs/PROTOCOL.md
+ M notebooks/b1_leaky.ipynb
+ M runs/_b1_smoke.log
+ M runs/ledger.jsonl
+?? notebooks/b1_addendum.ipynb
+?? notebooks/b1_run.ipynb
+?? notebooks/b1_smoke.ipynb
+?? results/20261117T051843Z_b1-analyze_32e61e/
+?? results/20261117T051912Z_b1-decision_6db02b/
+?? results/20261117T071246Z_b1-analyze_bf1d00/
+?? results/20261117T072238Z_b1-decision_c4e797/
+?? runs/20261117T051652Z_b1-score_1f1911/end.json
+?? runs/20261117T051652Z_b1-score_1f1911/metrics.json
+?? runs/20261117T051652Z_b1-score_1f1911/predictions/
+?? runs/20261117T051843Z_b1-analyze_32e61e/
+?? runs/20261117T051912Z_b1-decision_6db02b/
+?? runs/20261117T052113Z_b1-train-unrestricted_e32acf/
+?? runs/20261117T053814Z_b1-train-prototype_dc6dd7/
+?? runs/20261117T055556Z_b1-train-unrestricted_4f4c07/
+?? runs/20261117T061231Z_b1-train-prototype_70b5ed/
+?? runs/20261117T063007Z_b1-train-unrestricted_87de35/
+?? runs/20261117T064656Z_b1-train-prototype_ed8209/
+?? runs/20261117T070437Z_b1-score_b66e62/
+?? runs/20261117T070602Z_b1-score_a7087e/
+?? runs/20261117T070733Z_b1-score_0e6200/
+?? runs/20261117T070850Z_b1-score_e6eb36/
+?? runs/20261117T071009Z_b1-score_5f6322/
+?? runs/20261117T071125Z_b1-score_97ad46/
+?? runs/20261117T071246Z_b1-analyze_bf1d00/
+?? runs/20261117T071259Z_riad-score_401d75/
+?? runs/20261117T071737Z_riad-gate_d2d589/
+?? runs/20261117T071745Z_riad-score_211dee/
+?? runs/20261117T072233Z_riad-gate_eec1a4/
+?? runs/20261117T072238Z_b1-decision_c4e797/
+?? runs/_b1.log
+?? runs/_b1_chain.done
+?? runs/_b1q_smoke.log

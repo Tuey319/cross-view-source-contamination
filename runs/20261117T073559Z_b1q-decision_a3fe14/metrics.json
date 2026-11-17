@@ -1,0 +1,28 @@
+{
+ "instrument_check": "FAIL (no material leak without the residual path)",
+ "tde_interval_above_0": true,
+ "sr_q_unrestricted": [
+  -0.0001962303837927,
+  -0.0003352762961206,
+  -6.061989419761993e-05
+ ],
+ "sr_l_prototype": [
+  -0.0012401733771344,
+  -0.0015414025275923,
+  -0.0009712206963678
+ ],
+ "sr_diff_prototype_minus_q": [
+  -0.0010439429933417,
+  -0.0013467809125053,
+  -0.0007612792650059
+ ],
+ "reduction_fraction": -5.319986503438393,
+ "H1B2": "not tested (instrument check failed); the SR difference is descriptive",
+ "descriptive_sr_l_unrestricted_minus_q": [
+  0.14247150082489654,
+  0.13144732488970204,
+  0.15271991771617682
+ ],
+ "smoke": true,
+ "analysis": "20261117T073526Z_b1q-analyze_2a694d"
+}

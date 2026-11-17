@@ -1,0 +1,22 @@
+| family | model | endpoint | value | ci_lo | ci_hi | n_ids | n_targets | seeds | instrument_ok |
+|---|---|---|---|---|---|---|---|---|---|
+| leaky | prototype | TDE | 0.0158 | 0.0142 | 0.0173 | 313 | 2519 | 1 | True |
+| leaky | prototype | SUP | -0.0000 | -0.0000 | -0.0000 | 313 | 2519 | 1 | True |
+| leaky | prototype | SR | -0.0012 | -0.0015 | -0.0010 | 313 | 2519 | 1 | True |
+| leaky | prototype | FAS | 0.0000 | 0.0000 | 0.0000 | 313 | 2519 | 1 | True |
+| leaky | prototype | TDE_nosource | 0.0147 | 0.0132 | 0.0162 | 313 | 2519 | 1 | True |
+| leaky | unrestricted | TDE | 0.0266 | 0.0246 | 0.0286 | 313 | 2519 | 1 | True |
+| leaky | unrestricted | SUP | 0.0038 | 0.0034 | 0.0041 | 313 | 2519 | 1 | True |
+| leaky | unrestricted | SR | 0.1423 | 0.1324 | 0.1523 | 313 | 2519 | 1 | True |
+| leaky | unrestricted | FAS | 0.0010 | 0.0009 | 0.0012 | 313 | 2519 | 1 | True |
+| leaky | unrestricted | TDE_nosource | 0.0161 | 0.0144 | 0.0177 | 313 | 2519 | 1 | True |
+| stress | prototype | TDE | 0.0885 | 0.0844 | 0.0923 | 313 | 2519 | 3 | True |
+| stress | prototype | SUP | 0.0000 | -0.0000 | 0.0001 | 313 | 2519 | 3 | True |
+| stress | prototype | SR | 0.0002 | -0.0003 | 0.0008 | 313 | 2519 | 3 | True |
+| stress | prototype | FAS | 0.0001 | 0.0001 | 0.0002 | 313 | 2519 | 3 | True |
+| stress | prototype | TDE_nosource | 0.0850 | 0.0810 | 0.0888 | 313 | 2519 | 3 | True |
+| stress | unrestricted | TDE | 0.1067 | 0.1025 | 0.1113 | 313 | 2519 | 3 | True |
+| stress | unrestricted | SUP | 0.0003 | 0.0002 | 0.0004 | 313 | 2519 | 3 | True |
+| stress | unrestricted | SR | 0.0030 | 0.0021 | 0.0040 | 313 | 2519 | 3 | True |
+| stress | unrestricted | FAS | 0.0002 | 0.0002 | 0.0003 | 313 | 2519 | 3 | True |
+| stress | unrestricted | TDE_nosource | 0.1004 | 0.0960 | 0.1047 | 313 | 2519 | 3 | True |

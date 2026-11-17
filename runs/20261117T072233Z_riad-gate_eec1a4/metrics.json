@@ -1,0 +1,18 @@
+{
+ "gates": [
+  {
+   "model": "prototype",
+   "seed": 0,
+   "n_ids": 135,
+   "n_sets": 406,
+   "within_set_diff": 0.04073397840254407,
+   "ci_lo": 0.03446052167684399,
+   "ci_hi": 0.046963148791603584,
+   "frac_ids_positive": 0.8888888888888888,
+   "auroc_within_mixed_sets": 0.7104012044194152,
+   "auroc_cleanview_ng_vs_ok": 0.5456564930273042,
+   "gate": "PASS",
+   "run": "20261117T071745Z_riad-score_211dee"
+  }
+ ]
+}
