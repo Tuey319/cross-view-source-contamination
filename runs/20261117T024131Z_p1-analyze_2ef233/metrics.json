@@ -1,0 +1,206 @@
+{
+ "primary": [
+  {
+   "category": "wooden_beads",
+   "comparison": "WV minus kNN-b8",
+   "auroc_a": 0.7534128257515829,
+   "auroc_b": 0.9023326831698875,
+   "diff": -0.1489198574183046,
+   "ci_lo": -0.16601762846875642,
+   "ci_hi": -0.13290722498919133,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "XV minus kNN-b8",
+   "auroc_a": 0.7261932646332024,
+   "auroc_b": 0.9023326831698875,
+   "diff": -0.17613941853668502,
+   "ci_lo": -0.19489645590043936,
+   "ci_hi": -0.15793498263332897,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "XV-nosrc minus kNN-b8",
+   "auroc_a": 0.7258546969872803,
+   "auroc_b": 0.9023326831698875,
+   "diff": -0.17647798618260713,
+   "ci_lo": -0.19540202772157397,
+   "ci_hi": -0.15825923105591053,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "kNN+WV minus kNN-b8",
+   "auroc_a": 0.8971813711137917,
+   "auroc_b": 0.9023326831698875,
+   "diff": -0.005151312056095758,
+   "ci_lo": -0.011665954063331724,
+   "ci_hi": 0.0014718186014656047,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "kNN+XV minus kNN-b8",
+   "auroc_a": 0.8930254000261911,
+   "auroc_b": 0.9023326831698875,
+   "diff": -0.009307283143696332,
+   "ci_lo": -0.015845782120557945,
+   "ci_hi": -0.0025447968144932907,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "kNN-last minus kNN-b8",
+   "auroc_a": 0.922941657767732,
+   "auroc_b": 0.9023326831698875,
+   "diff": 0.020608974597844498,
+   "ci_lo": 0.012854386904734607,
+   "ci_hi": 0.028627143130534077,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "XV minus WV",
+   "auroc_a": 0.7261932646332024,
+   "auroc_b": 0.7534128257515829,
+   "diff": -0.02721956111838042,
+   "ci_lo": -0.033912736516318626,
+   "ci_hi": -0.020602694531049324,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "XV (all 4 sources) minus XV (no source)",
+   "auroc_a": 0.7261932646332024,
+   "auroc_b": 0.7258546969872803,
+   "diff": 0.0003385676459221054,
+   "ci_lo": -0.00011720144351031747,
+   "ci_hi": 0.0008377793828265005,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "kNN+WV minus kNN-last",
+   "auroc_a": 0.8971813711137917,
+   "auroc_b": 0.922941657767732,
+   "diff": -0.025760286653940256,
+   "ci_lo": -0.035535345341954114,
+   "ci_hi": -0.016770779361814682,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "WV minus kNN-last",
+   "auroc_a": 0.7534128257515829,
+   "auroc_b": 0.922941657767732,
+   "diff": -0.1695288320161491,
+   "ci_lo": -0.18703874077985846,
+   "ci_hi": -0.15340035804763913,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "kNN+XV minus kNN-last",
+   "auroc_a": 0.8930254000261911,
+   "auroc_b": 0.922941657767732,
+   "diff": -0.02991625774154083,
+   "ci_lo": -0.0392693547105104,
+   "ci_hi": -0.020883256505302948,
+   "n_eval_images": 3915
+  },
+  {
+   "category": "wooden_beads",
+   "comparison": "XV minus kNN-last",
+   "auroc_a": 0.7261932646332024,
+   "auroc_b": 0.922941657767732,
+   "diff": -0.19674839313452952,
+   "ci_lo": -0.21557903352773866,
+   "ci_hi": -0.17940007196008445,
+   "n_eval_images": 3915
+  }
+ ],
+ "gates": [
+  {
+   "method": "kNN-b8",
+   "n_ids": 192,
+   "within_set_diff": 0.060823692475592155,
+   "ci_lo": 0.054301396280330934,
+   "ci_hi": 0.06705607005081858,
+   "gate": "PASS"
+  },
+  {
+   "method": "WV",
+   "n_ids": 192,
+   "within_set_diff": 0.03678925314064448,
+   "ci_lo": 0.03132295952506226,
+   "ci_hi": 0.04256588936369991,
+   "gate": "PASS"
+  },
+  {
+   "method": "XV",
+   "n_ids": 192,
+   "within_set_diff": 0.034752201403198006,
+   "ci_lo": 0.029182422221115473,
+   "ci_hi": 0.040621649997208596,
+   "gate": "PASS"
+  },
+  {
+   "method": "XV-nosrc",
+   "n_ids": 192,
+   "within_set_diff": 0.034555419739465125,
+   "ci_lo": 0.0289389891555065,
+   "ci_hi": 0.04048536431911526,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN+WV",
+   "n_ids": 192,
+   "within_set_diff": 2.826733464759533,
+   "ci_lo": 2.5670493351838615,
+   "ci_hi": 3.0935192445761825,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN+XV",
+   "n_ids": 192,
+   "within_set_diff": 2.7343759514087593,
+   "ci_lo": 2.4690979363174193,
+   "ci_hi": 2.996952619289724,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN-last",
+   "n_ids": 192,
+   "within_set_diff": 0.0807941294414276,
+   "ci_lo": 0.0724968391753565,
+   "ci_hi": 0.08896571607349163,
+   "gate": "PASS"
+  }
+ ],
+ "e1": [
+  {
+   "stratum": "defective target (suppression)",
+   "n_ids": 141,
+   "n_targets": 1144,
+   "mean": 1.4917856644418681e-05,
+   "ci_lo": -2.1418959809823292e-05,
+   "ci_hi": 5.1855218171694616e-05,
+   "wilcoxon_p": 0.23788125346063949,
+   "noise": 0.00048543931262959425,
+   "pct_of_tde": 0.04292636449513064
+  },
+  {
+   "stratum": "defect-free target in NG set (false alarm)",
+   "n_ids": 185,
+   "n_targets": 991,
+   "mean": 3.743117847464797e-05,
+   "ci_lo": -7.593088235908118e-07,
+   "ci_hi": 7.753198162708559e-05,
+   "wilcoxon_p": 0.06231589798910495,
+   "noise": 0.00048543931262959425,
+   "pct_of_tde": 0.10770879818624507
+  }
+ ]
+}

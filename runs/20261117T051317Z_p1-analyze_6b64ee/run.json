@@ -1,0 +1,28 @@
+{
+ "run_id": "20261117T051317Z_p1-analyze_6b64ee",
+ "name": "p1-analyze",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-17T05:13:17.886103+00:00",
+ "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "0f3f8ba82c8c15860f23da81b35713c339aa0d3e23d075f480cbed599d4a68cc",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "category": "mint",
+  "knn": "20261117T042409Z_p1-knn_54fe9e",
+  "scores": {
+   "wv|0": "20261117T050555Z_p1-score_226f2f",
+   "xv|0": "20261117T050639Z_p1-score_b4e6c4"
+  },
+  "eval": "full test",
+  "smoke": false
+ }
+}

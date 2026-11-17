@@ -1,0 +1,13 @@
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 9f6473d..9a784f9 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -713,3 +713,4 @@
+ {"run_id": "20261117T023442Z_p1-score_e42ca0", "utc": "2026-11-17T02:34:54.293448+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "started"}
+ {"run_id": "20261117T023442Z_p1-score_e42ca0", "utc": "2026-11-17T02:35:47.536960+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "completed", "seconds": 53.3, "peak_gpu_mb": 373, "error": null}
+ {"run_id": "20261117T023547Z_p1-score_535884", "utc": "2026-11-17T02:35:48.167812+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T023547Z_p1-score_535884", "utc": "2026-11-17T02:41:08.424168+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "completed", "seconds": 320.3, "peak_gpu_mb": 613, "error": null}
+ M runs/ledger.jsonl
+?? runs/20261117T023547Z_p1-score_535884/end.json
+?? runs/20261117T023547Z_p1-score_535884/metrics.json
+?? runs/20261117T023547Z_p1-score_535884/predictions/

@@ -1,0 +1,13 @@
+{
+ "run_id": "20261117T051336Z_p1-summary_4d9053",
+ "notebook": "notebooks/p1_summary.ipynb",
+ "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c",
+ "git_dirty": true,
+ "inputs": {
+  "audiojack": "20261117T011120Z_p1-analyze_655d40",
+  "wooden_beads": "20261117T024131Z_p1-analyze_2ef233",
+  "porcelain_doll": "20261117T033124Z_p1-analyze_9d6210",
+  "switch": "20261117T042150Z_p1-analyze_2e0b19",
+  "mint": "20261117T051317Z_p1-analyze_6b64ee"
+ }
+}

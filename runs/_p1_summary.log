@@ -1,0 +1,39 @@
+[NbConvertApp] Converting notebook p1_summary.ipynb to notebook
+C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+ERROR:tornado.general:Uncaught exception in ZMQStream callback
+Traceback (most recent call last):
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\eventloop\zmqstream.py", line 565, in _log_error
+    f.result()
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\kernelbase.py", line 348, in dispatch_control
+    await self.process_control(msg)
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\kernelbase.py", line 385, in process_control
+    self._publish_status_and_flush("idle", "control", self.control_stream)
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\kernelbase.py", line 661, in _publish_status_and_flush
+    self._publish_status(status, channel, parent)
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\kernelbase.py", line 651, in _publish_status
+    self.session.send(
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\jupyter_client\session.py", line 867, in send
+    stream.send_multipart(to_send, copy=copy)
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\iostream.py", line 418, in send_multipart
+    return self.io_thread.send_multipart(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\iostream.py", line 348, in send_multipart
+    self.schedule(lambda: self._really_send(*args, **kwargs))
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\iostream.py", line 341, in schedule
+    f()
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\iostream.py", line 348, in <lambda>
+    self.schedule(lambda: self._really_send(*args, **kwargs))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\ipykernel\iostream.py", line 359, in _really_send
+    self.socket.send_multipart(msg, *args, **kwargs)
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\sugar\socket.py", line 749, in send_multipart
+    self.send(msg, zmq.SNDMORE | flags, copy=copy, track=track)
+  File "C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\sugar\socket.py", line 698, in send
+    return super().send(data, flags=flags, copy=copy, track=track)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "zmq/backend/cython/_zmq.py", line 1152, in zmq.backend.cython._zmq.Socket.send
+  File "zmq/backend/cython/_zmq.py", line 1194, in zmq.backend.cython._zmq.Socket.send
+  File "zmq/backend/cython/_zmq.py", line 1339, in zmq.backend.cython._zmq._check_closed
+zmq.error.ZMQError: not a socket
+[NbConvertApp] Writing 73714 bytes to p1_summary_run.ipynb

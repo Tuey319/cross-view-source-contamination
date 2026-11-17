@@ -1,0 +1,26 @@
+{
+ "run_id": "20261117T033149Z_p1-extract_6955c3",
+ "name": "p1-extract",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-17T03:31:54.686207+00:00",
+ "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "a400fef0805f1a90d32a18807d7094e1b37f52af40cd4ac574ba47a949e8d0b3",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "feat": "p1_switch_256_dinov2b_b8",
+  "base": "facebook/dinov2-base",
+  "layer": 8,
+  "res": 448,
+  "n": 4600,
+  "boxes_sha": "3cc095564511599bcdefa3208d3311a36f0ea06a989e75bc5e7cdee388888f33"
+ }
+}

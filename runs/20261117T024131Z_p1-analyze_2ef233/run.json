@@ -1,0 +1,28 @@
+{
+ "run_id": "20261117T024131Z_p1-analyze_2ef233",
+ "name": "p1-analyze",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-17T02:41:31.191431+00:00",
+ "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "10d4502752653a25b2a475b0b36eebc4e8afcab32b739b96fe8ecad10104e00f",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "category": "wooden_beads",
+  "knn": "20261117T011409Z_p1-knn_cc3cb5",
+  "scores": {
+   "wv|0": "20261117T023442Z_p1-score_e42ca0",
+   "xv|0": "20261117T023547Z_p1-score_535884"
+  },
+  "eval": "full test",
+  "smoke": false
+ }
+}

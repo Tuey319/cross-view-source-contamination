@@ -1,0 +1,206 @@
+{
+ "primary": [
+  {
+   "category": "porcelain_doll",
+   "comparison": "WV minus kNN-b8",
+   "auroc_a": 0.7294446670910049,
+   "auroc_b": 0.8994874938117353,
+   "diff": -0.17004282672073046,
+   "ci_lo": -0.1879779939002438,
+   "ci_hi": -0.15298842326169962,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "XV minus kNN-b8",
+   "auroc_a": 0.7113082973824623,
+   "auroc_b": 0.8994874938117353,
+   "diff": -0.18817919642927305,
+   "ci_lo": -0.2065719776353566,
+   "ci_hi": -0.17065449393486143,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "XV-nosrc minus kNN-b8",
+   "auroc_a": 0.7117239916075344,
+   "auroc_b": 0.8994874938117353,
+   "diff": -0.1877635022042009,
+   "ci_lo": -0.20602865106784382,
+   "ci_hi": -0.1700132527603163,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "kNN+WV minus kNN-b8",
+   "auroc_a": 0.8716314230258453,
+   "auroc_b": 0.8994874938117353,
+   "diff": -0.02785607078589003,
+   "ci_lo": -0.03433651530703054,
+   "ci_hi": -0.021655313687503553,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "kNN+XV minus kNN-b8",
+   "auroc_a": 0.8662621309633262,
+   "auroc_b": 0.8994874938117353,
+   "diff": -0.03322536284840916,
+   "ci_lo": -0.040078869638885156,
+   "ci_hi": -0.026624426470359917,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "kNN-last minus kNN-b8",
+   "auroc_a": 0.8739011606434224,
+   "auroc_b": 0.8994874938117353,
+   "diff": -0.025586333168312936,
+   "ci_lo": -0.03500379661874545,
+   "ci_hi": -0.016594385131756238,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "XV minus WV",
+   "auroc_a": 0.7113082973824623,
+   "auroc_b": 0.7294446670910049,
+   "diff": -0.0181363697085426,
+   "ci_lo": -0.02526474209839282,
+   "ci_hi": -0.01132367192693509,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "XV (all 4 sources) minus XV (no source)",
+   "auroc_a": 0.7113082973824623,
+   "auroc_b": 0.7117239916075344,
+   "diff": -0.0004156942250721496,
+   "ci_lo": -0.001146466242858607,
+   "ci_hi": 0.00035564452341438574,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "kNN+WV minus kNN-last",
+   "auroc_a": 0.8716314230258453,
+   "auroc_b": 0.8739011606434224,
+   "diff": -0.0022697376175770945,
+   "ci_lo": -0.012202438182049233,
+   "ci_hi": 0.007756378695781986,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "WV minus kNN-last",
+   "auroc_a": 0.7294446670910049,
+   "auroc_b": 0.8739011606434224,
+   "diff": -0.14445649355241752,
+   "ci_lo": -0.16221434817927163,
+   "ci_hi": -0.12671876428089554,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "kNN+XV minus kNN-last",
+   "auroc_a": 0.8662621309633262,
+   "auroc_b": 0.8739011606434224,
+   "diff": -0.007639029680096221,
+   "ci_lo": -0.017878598123376305,
+   "ci_hi": 0.0024998997005715243,
+   "n_eval_images": 3790
+  },
+  {
+   "category": "porcelain_doll",
+   "comparison": "XV minus kNN-last",
+   "auroc_a": 0.7113082973824623,
+   "auroc_b": 0.8739011606434224,
+   "diff": -0.16259286326096012,
+   "ci_lo": -0.1815491928296281,
+   "ci_hi": -0.14434823827662524,
+   "n_eval_images": 3790
+  }
+ ],
+ "gates": [
+  {
+   "method": "kNN-b8",
+   "n_ids": 187,
+   "within_set_diff": 0.08448435048297694,
+   "ci_lo": 0.0778395418235141,
+   "ci_hi": 0.09110659063703519,
+   "gate": "PASS"
+  },
+  {
+   "method": "WV",
+   "n_ids": 187,
+   "within_set_diff": 0.03162077653863143,
+   "ci_lo": 0.02611751330859264,
+   "ci_hi": 0.037342854196330794,
+   "gate": "PASS"
+  },
+  {
+   "method": "XV",
+   "n_ids": 187,
+   "within_set_diff": 0.02994716211719592,
+   "ci_lo": 0.024533347837545034,
+   "ci_hi": 0.035528539217935466,
+   "gate": "PASS"
+  },
+  {
+   "method": "XV-nosrc",
+   "n_ids": 187,
+   "within_set_diff": 0.030411266191102748,
+   "ci_lo": 0.024963004650759485,
+   "ci_hi": 0.03598095099046047,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN+WV",
+   "n_ids": 187,
+   "within_set_diff": 2.1795093938139014,
+   "ci_lo": 2.0040321242820496,
+   "ci_hi": 2.3609692005991216,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN+XV",
+   "n_ids": 187,
+   "within_set_diff": 2.1752440070194976,
+   "ci_lo": 2.005407959249221,
+   "ci_hi": 2.3533544026421653,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN-last",
+   "n_ids": 187,
+   "within_set_diff": 0.08127021611642161,
+   "ci_lo": 0.07273664228705025,
+   "ci_hi": 0.0899611729644604,
+   "gate": "PASS"
+  }
+ ],
+ "e1": [
+  {
+   "stratum": "defective target (suppression)",
+   "n_ids": 152,
+   "n_targets": 696,
+   "mean": -4.211684392402394e-05,
+   "ci_lo": -0.00010440719197062972,
+   "ci_hi": 1.855681762147633e-05,
+   "wilcoxon_p": 0.5635425996040575,
+   "noise": 0.0006146417352151256,
+   "pct_of_tde": -0.1406371787724089
+  },
+  {
+   "stratum": "defect-free target in NG set (false alarm)",
+   "n_ids": 181,
+   "n_targets": 1251,
+   "mean": 4.749656177728145e-06,
+   "ci_lo": -2.9049589473844194e-05,
+   "ci_hi": 4.063172299298887e-05,
+   "wilcoxon_p": 0.875603336801194,
+   "noise": 0.0006146417352151256,
+   "pct_of_tde": 0.015860121099758068
+  }
+ ]
+}

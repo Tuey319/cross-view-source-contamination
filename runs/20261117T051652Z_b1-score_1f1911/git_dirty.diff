@@ -1,0 +1,477 @@
+diff --git a/docs/DECISION_LOG.md b/docs/DECISION_LOG.md
+index 339cc30..5edec16 100644
+--- a/docs/DECISION_LOG.md
++++ b/docs/DECISION_LOG.md
+@@ -370,3 +370,38 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
+   - I do not reinterpret the rule. Seeds run after B1 (B1 is the thesis-central test): audiojack first, then the other categories as time permits.
+   - Fixed now, before any seed-1/2 output: the P1.3 rules are evaluated on the predictor score averaged per image over seeds 0 to 2, then z-standardised and fused exactly as in P1.1. Per-seed results are reported alongside.
+ - **Chain logs.** `runs/_j3_train_bottle_cap.log` and `runs/_p1_audiojack.log` were committed while their runs were still writing (fdd84d5). The later changes only append to them; no run was overwritten.
++
++### D038 â€” P1 result: no P1 method beats DINOv2 kNN; the cross-view predictor ignores its sources, so there is nothing to contaminate (2026-11-17, 05:20 UTC)
++- P1 completed all 5 categories: chain 23:48 to 05:13 UTC; P1 ran alone after 02:36.
++  - Summary: `results/20261117T051336Z_p1-summary_4d9053/`. Per category: `results/*_p1-analyze_*`.
++  - Figure 5: `results/20261117T051543Z_figures_e016f2/fig5_p1.png`.
++- **Image AUROC** (audiojack on its eval half; other categories on the full test set):
++
++  | Category | kNN-b8 | kNN-last | WV | XV | kNN+WV |
++  |---|---|---|---|---|---|
++  | audiojack | 0.905 | 0.862 | 0.856 | 0.856 | 0.911 |
++  | wooden_beads | 0.902 | 0.923 | 0.753 | 0.726 | 0.897 |
++  | porcelain_doll | 0.900 | 0.874 | 0.729 | 0.711 | 0.872 |
++  | switch | 0.942 | 0.915 | 0.887 | 0.889 | 0.944 |
++  | mint | 0.769 | 0.799 | 0.760 | 0.760 | 0.783 |
++
++- **H-P1a** (kNN+WV minus kNN-b8): **NOT SUPPORTED.** Mean -0.002.
++  - Above 0 in 1 of 5: mint +0.015 [+0.009, +0.020].
++  - Below 0 in 1: porcelain_doll -0.028 [-0.034, -0.022].
++- **H-P1b** (WV minus kNN-b8): **NOT SUPPORTED.** Above 0 in 0 of 5, below in 4; mean -0.086.
++- **P1.5 (against kNN-last):** kNN+WV is above 0 in 2 (audiojack, switch) and below in 2 (wooden_beads, mint); mean +0.007. **The composite "beats DINOv2 kNN (both layers)" is NOT SUPPORTED for kNN+WV, WV, kNN+XV and XV.**
++- **Descriptive, post hoc** (the better layer is picked on test results): against the better of the two DINOv2 layers in each category, the fusion is never significantly better. It is significantly worse in 3 of 5: wooden_beads -0.026, porcelain_doll -0.028, mint -0.016.
++- **H-P1c:**
++  - XV minus WV: above 0 in 1 (switch +0.002), below in 2 (wooden_beads -0.027, porcelain_doll -0.018); mean -0.009.
++  - XV with 4 sources minus XV with no source: |difference| <= 0.0004 in every category (mean -0.00002). Only switch's interval excludes 0 (-0.0002).
++  - **The cross-view predictor makes no material use of the other cameras.**
++- **H-P1d:** no material contamination in any category. Suppression effect |% of target-defect effect| <= 0.14%, below the clean camera-swap noise proxy (0.0004 to 0.0006). Every method passes the gate in every category.
++- **kNN-last minus kNN-b8:** above 0 in 2 (wooden_beads +0.021, mint +0.030), below in 3. Which DINOv2 layer is better depends on the category, as in J2c.
++- **Interpretation:**
++  - The JEPA-style masked latent predictor on frozen DINOv2 features is a weaker anomaly scorer than kNN on the same features (-0.009 to -0.17). Fusing it with kNN does not reliably help.
++  - The cross-view predictor learns to ignore the other cameras, so no source information reaches the target score, and a defective source cannot contaminate it. This repeats R1 (D021 to D024) with a different architecture.
++  - Contamination needs a model that actually uses its source. B1 builds one on purpose.
++- **Seeds (P1.4).**
++  - Borderline on H-P1a: audiojack, wooden_beads and switch (an interval end within 0.005 of 0). Under the literal reading, every category is borderline on H-P1d.
++  - For H-P1a to change, the seeds would have to lift porcelain_doll's fusion from -0.028 (upper bound -0.022) to non-negative **and** move two more categories above 0. I judge this very unlikely.
++  - So the seeds stay "if time allows", behind B1 and the presentation work. If they are run, the D037 combination rule applies.
+diff --git a/docs/STATUS.md b/docs/STATUS.md
+index e5f5a2e..be503bc 100644
+--- a/docs/STATUS.md
++++ b/docs/STATUS.md
+@@ -30,12 +30,14 @@ The advisor suggested a JEPA approach; the user asked for a JEPA or own method t
+ | Diagnosis (exploratory, D035) | Is the damage from VIC or from training length? | Removing VIC is worse (0.595, 0.629). Short JEPA is bad (0.683). **Short invariance (10% of steps) beats frozen: 0.891, +0.022 [+0.011, +0.033]**: 1 of 4 variants, development category, noticed after the fact | same as J1 |
+ | J2 (registered, D029) | Does frozen I-JEPA ViT-H beat frozen DINOv2-B (validation-selected layer, 5 categories)? | **No** (0 of 5 above, 3 below). Exploratory pattern: I-JEPA wins at 2/3 depth on black backgrounds | `results/20261116T175136Z_j2-analysis_949a8f/` |
+ | J2c (registered, D033) | Does that black-background pattern hold on 16 untouched categories, with DINOv2-L as a size control? | **No.** Black: -0.006 [-0.032, +0.023] vs DINOv2-B and -0.009 [-0.034, +0.018] vs DINOv2-L; 4 of 12 positive. At the last layer I-JEPA loses in 15 of 16 | `results/20261116T233759Z_j2c-analysis_e3e0ae/` |
+-| P1 (registered; **running**, 1 of 5 done) | Does a frozen-DINOv2 masked latent predictor (JEPA-style scorer, within-view WV and cross-view XV), alone or fused with kNN, beat DINOv2 kNN? Does XV show contamination? | **audiojack (D037):** fusion kNN+WV +0.006 [-0.003, +0.015] vs kNN-b8 (not above 0); +0.048 [+0.034, +0.063] vs kNN-last. WV alone -0.049 vs kNN-b8. Sources add nothing (+0.00008); E1 contamination 0.04% of the target-defect effect, below noise. Must beat **both** kNN-b8 and kNN-last in at least 3 of 5 categories (P1.5) | `results/20261117T011120Z_p1-analyze_655d40/`; `runs/_p1_chain.done`; `notebooks/p1_summary.ipynb` |
++| P1 (registered, D038) | Does a frozen-DINOv2 masked latent predictor (JEPA-style scorer, within-view WV and cross-view XV), alone or fused with kNN, beat DINOv2 kNN? Does XV show contamination? | **No.** Fusion kNN+WV vs kNN-b8: above 0 in 1 of 5 (mint), below in 1 (porcelain_doll); mean -0.002. WV alone: below in 4 of 5 (mean -0.086). Not better than the better DINOv2 layer in any category. **XV ignores its sources** (<= 0.0004 AUROC), and E1 contamination is <= 0.14% of the target-defect effect, below noise, in all 5 | `results/20261117T051336Z_p1-summary_4d9053/`; figure 5 in `results/20261117T051543Z_figures_e016f2/` |
+ | J3 (registered; **stopped early for futility**, D037) | Does the short-invariance gain replicate on the 16 J2c categories? | **No.** 6 categories: mean **-0.026 [-0.050, -0.008]**; 0 of 6 positive, 4 significantly negative (end_cap -0.081, fire_hood -0.034, eraser -0.021, mounts -0.009). After 5 the sign test could no longer reach p < 0.05, so the run was stopped | `results/20261117T023616Z_j3-analysis_cce383/`; figure 4 in `results/20261117T023835Z_figures_3e1f0e/` |
+ 
+ **Verified so far:**
+ - Frozen DINOv2 is not beaten by any JEPA variant, whether adapted DINOv2 (J1, J3) or frozen I-JEPA (J2, J2c), under registered rules. This includes 16 categories never used in development.
+ - The one exploratory win (short invariance adaptation on audiojack, +0.022) did not replicate on new categories (J3).
++- A JEPA-style masked latent predictor on frozen DINOv2 features, alone or fused with kNN, does not beat DINOv2 kNN either (P1).
++- In P1, as in R1, the cross-view predictor learns to ignore the other cameras. So there is no channel for a defective source to contaminate the target score. Contamination needs a model that uses its source, which is what B1 builds.
+ - The J2 to J2c sequence (an exploratory subgroup pattern that failed its registered confirmation) is a negative result worth reporting.
+ - The general risk of collapse when adapting pretrained features is known prior art (PANDA, CVPR 2021; Mean-Shifted Contrastive, AAAI 2023; LITERATURE_LOG). The predictive vs invariance comparison under the same budget, and the cross-view case, are not found in this screen.
+ 
+@@ -44,9 +46,10 @@ Figures (reproducible from saved CSVs): `notebooks/figures.ipynb` writes `result
+ ## To-do (agreed with the user 2026-11-16)
+ 
+ GPU work order:
+-1. P1 (running; alone once the last J3 category is scored, about 02:40 UTC; expected to finish about 05:30 UTC).
+-2. B1 (registered, built, queued automatically: smoke, then full run; `runs/_b1_chain.done`; expected about 08:00 UTC).
+-3. P1 seeds 1 and 2 (P1.4, if time allows; D037).
++1. B1 (running since 05:14 UTC: smoke, then the full run; `runs/_b1_chain.done`; expected about 08:00 UTC).
++2. P1 seeds 1 and 2 (P1.4, if time allows; very unlikely to change the verdict; D038).
++
++P1 and J3 are done (D037, D038).
+ 
+ 1. **B1, a predictor that can leak** (protocol B1 registered 2026-11-17; `notebooks/b1_leaky.ipynb`) (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`). The user approved the draft on 2026-11-16 with the proposed thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 threshold = at least half of the leak removed. Register the protocol before running. About 2.5 h of GPU.
+ 2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h.
+diff --git a/notebooks/figures.ipynb b/notebooks/figures.ipynb
+index 551c72a..2de972f 100644
+--- a/notebooks/figures.ipynb
++++ b/notebooks/figures.ipynb
+@@ -2,7 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
+-   "id": "7dae4577",
++   "id": "59f5cdf7",
+    "metadata": {},
+    "source": [
+     "# Thesis figures from saved results\n",
+@@ -13,13 +13,13 @@
+   {
+    "cell_type": "code",
+    "execution_count": 1,
+-   "id": "b6db4a6f",
++   "id": "c5e1938b",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-17T02:38:35.085616Z",
+-     "iopub.status.busy": "2026-11-17T02:38:35.085616Z",
+-     "iopub.status.idle": "2026-11-17T02:38:35.839264Z",
+-     "shell.execute_reply": "2026-11-17T02:38:35.839264Z"
++     "iopub.execute_input": "2026-11-17T05:15:42.991328Z",
++     "iopub.status.busy": "2026-11-17T05:15:42.991328Z",
++     "iopub.status.idle": "2026-11-17T05:15:43.546695Z",
++     "shell.execute_reply": "2026-11-17T05:15:43.546165Z"
+     }
+    },
+    "outputs": [
+@@ -27,7 +27,7 @@
+      "name": "stdout",
+      "output_type": "stream",
+      "text": [
+-      "{'j1': '20261116T234801Z_j1-analysis_86a937', 'm1': '20261116T180106Z_m1-mechanism_91fce2', 'j2c': '20261116T233759Z_j2c-analysis_e3e0ae', 'j3': '20261117T023616Z_j3-analysis_cce383'} -> 20261117T023835Z_figures_3e1f0e\n"
++      "{'j1': '20261116T234801Z_j1-analysis_86a937', 'm1': '20261116T180106Z_m1-mechanism_91fce2', 'j2c': '20261116T233759Z_j2c-analysis_e3e0ae', 'j3': '20261117T023616Z_j3-analysis_cce383', 'p1': '20261117T051336Z_p1-summary_4d9053'} -> 20261117T051543Z_figures_e016f2\n"
+      ]
+     }
+    ],
+@@ -73,7 +73,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "5dbd2c8d",
++   "id": "9c712c42",
+    "metadata": {},
+    "source": [
+     "## Figure 1. JEPA-style adaptation of DINOv2 vs frozen DINOv2 (audiojack, kNN image AUROC, paired id-cluster bootstrap)"
+@@ -82,13 +82,13 @@
+   {
+    "cell_type": "code",
+    "execution_count": 2,
+-   "id": "44f86928",
++   "id": "89d58d90",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-17T02:38:35.841817Z",
+-     "iopub.status.busy": "2026-11-17T02:38:35.841817Z",
+-     "iopub.status.idle": "2026-11-17T02:38:36.075911Z",
+-     "shell.execute_reply": "2026-11-17T02:38:36.074833Z"
++     "iopub.execute_input": "2026-11-17T05:15:43.548007Z",
++     "iopub.status.busy": "2026-11-17T05:15:43.548007Z",
++     "iopub.status.idle": "2026-11-17T05:15:43.688089Z",
++     "shell.execute_reply": "2026-11-17T05:15:43.687369Z"
+     }
+    },
+    "outputs": [
+@@ -96,7 +96,7 @@
+      "name": "stderr",
+      "output_type": "stream",
+      "text": [
+-      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_118160\\766662237.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
++      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_56324\\766662237.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
+       "  fig.tight_layout(); fig.savefig(OUT / \"fig1_j1_adaptation.png\", dpi=200); j1.to_csv(OUT / \"fig1_j1_adaptation.csv\", index=False); plt.show()\n"
+      ]
+     }
+@@ -127,7 +127,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "a69b0d12",
++   "id": "92fbf33f",
+    "metadata": {},
+    "source": [
+     "## Figure 2. Mechanism measures M1 (per-id means, 95% CI)"
+@@ -136,13 +136,13 @@
+   {
+    "cell_type": "code",
+    "execution_count": 3,
+-   "id": "b0ca5a57",
++   "id": "50f88994",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-17T02:38:36.078992Z",
+-     "iopub.status.busy": "2026-11-17T02:38:36.077975Z",
+-     "iopub.status.idle": "2026-11-17T02:38:36.272643Z",
+-     "shell.execute_reply": "2026-11-17T02:38:36.272643Z"
++     "iopub.execute_input": "2026-11-17T05:15:43.689948Z",
++     "iopub.status.busy": "2026-11-17T05:15:43.689219Z",
++     "iopub.status.idle": "2026-11-17T05:15:43.815925Z",
++     "shell.execute_reply": "2026-11-17T05:15:43.815227Z"
+     }
+    },
+    "outputs": [
+@@ -150,7 +150,7 @@
+      "name": "stderr",
+      "output_type": "stream",
+      "text": [
+-      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_118160\\1718205264.py:12: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
++      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_56324\\1718205264.py:12: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
+       "  fig.tight_layout(); fig.savefig(OUT / \"fig2_m1_mechanism.png\", dpi=200); m1.to_csv(OUT / \"fig2_m1_mechanism.csv\", index=False); plt.show()\n"
+      ]
+     }
+@@ -172,7 +172,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "6dedd9ce",
++   "id": "cd39a10f",
+    "metadata": {},
+    "source": [
+     "## Figure 3. J2c: frozen I-JEPA ViT-H minus frozen DINOv2-B, 16 untouched categories (registered confirmatory test)"
+@@ -181,13 +181,13 @@
+   {
+    "cell_type": "code",
+    "execution_count": 4,
+-   "id": "c1992501",
++   "id": "22c48283",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-17T02:38:36.276955Z",
+-     "iopub.status.busy": "2026-11-17T02:38:36.274948Z",
+-     "iopub.status.idle": "2026-11-17T02:38:36.614599Z",
+-     "shell.execute_reply": "2026-11-17T02:38:36.613556Z"
++     "iopub.execute_input": "2026-11-17T05:15:43.817943Z",
++     "iopub.status.busy": "2026-11-17T05:15:43.817943Z",
++     "iopub.status.idle": "2026-11-17T05:15:44.145375Z",
++     "shell.execute_reply": "2026-11-17T05:15:44.145375Z"
+     }
+    },
+    "outputs": [
+@@ -195,7 +195,7 @@
+      "name": "stderr",
+      "output_type": "stream",
+      "text": [
+-      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_118160\\416753216.py:18: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
++      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_56324\\416753216.py:18: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
+       "  pd.concat([d67.assign(panel=\"d67\"), last.assign(panel=\"last\")]).to_csv(OUT / \"fig3_j2c_ijepa_vs_dinov2.csv\", index=False); plt.show()\n"
+      ]
+     }
+@@ -223,7 +223,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "755c23d8",
++   "id": "dac1b93e",
+    "metadata": {},
+    "source": [
+     "## Figure 4. J3: brief invariance adaptation (inv.short) minus frozen DINOv2-B on untouched categories (newest multi-category J3 analysis; J3 was stopped for futility after 6 of 16, D037)"
+@@ -232,13 +232,13 @@
+   {
+    "cell_type": "code",
+    "execution_count": 5,
+-   "id": "3e862bf9",
++   "id": "dd92d8b8",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-17T02:38:36.617119Z",
+-     "iopub.status.busy": "2026-11-17T02:38:36.617119Z",
+-     "iopub.status.idle": "2026-11-17T02:38:36.924073Z",
+-     "shell.execute_reply": "2026-11-17T02:38:36.923535Z"
++     "iopub.execute_input": "2026-11-17T05:15:44.151112Z",
++     "iopub.status.busy": "2026-11-17T05:15:44.150112Z",
++     "iopub.status.idle": "2026-11-17T05:15:44.390940Z",
++     "shell.execute_reply": "2026-11-17T05:15:44.390415Z"
+     }
+    },
+    "outputs": [
+@@ -246,7 +246,7 @@
+      "name": "stderr",
+      "output_type": "stream",
+      "text": [
+-      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_118160\\802613601.py:20: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
++      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_56324\\802613601.py:20: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
+       "  fig.tight_layout(rect=(0, 0.03, 1, 0.96)); fig.savefig(OUT / \"fig4_j3_inv_short.png\", dpi=200); t3.to_csv(OUT / \"fig4_j3_inv_short.csv\", index=False); plt.show()\n"
+      ]
+     }
+@@ -278,7 +278,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "7e08aee5",
++   "id": "d29832c5",
+    "metadata": {},
+    "source": [
+     "## Figure 5. P1: JEPA-style masked latent predictor on frozen DINOv2 features (drawn only when a P1 summary exists)"
+@@ -287,21 +287,22 @@
+   {
+    "cell_type": "code",
+    "execution_count": 6,
+-   "id": "63065522",
++   "id": "faf3a7a3",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-17T02:38:36.927409Z",
+-     "iopub.status.busy": "2026-11-17T02:38:36.927409Z",
+-     "iopub.status.idle": "2026-11-17T02:38:36.959783Z",
+-     "shell.execute_reply": "2026-11-17T02:38:36.958696Z"
++     "iopub.execute_input": "2026-11-17T05:15:44.394701Z",
++     "iopub.status.busy": "2026-11-17T05:15:44.394701Z",
++     "iopub.status.idle": "2026-11-17T05:15:44.785418Z",
++     "shell.execute_reply": "2026-11-17T05:15:44.784367Z"
+     }
+    },
+    "outputs": [
+     {
+-     "name": "stdout",
++     "name": "stderr",
+      "output_type": "stream",
+      "text": [
+-      "no P1 summary yet: figure 5 skipped\n"
++      "C:\\Users\\tueyc\\AppData\\Local\\Temp\\ipykernel_56324\\527337007.py:20: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown\n",
++      "  fig.tight_layout(rect=(0, 0.04, 1, 0.93)); fig.savefig(OUT / \"fig5_p1.png\", dpi=200); p1.to_csv(OUT / \"fig5_p1.csv\", index=False); plt.show()\n"
+      ]
+     }
+    ],
+@@ -320,8 +321,12 @@
+     "                ax.plot([r.ci_lo, r.ci_hi], [i, i], color=BLUE, lw=2); ax.plot(r[\"diff\"], i, \"o\", ms=7, color=BLUE)\n",
+     "        ax.axvline(0, color=INK2, lw=1); ax.set_title(comp.replace(\" minus \", \"\\nminus \"), loc=\"left\", fontsize=8); ax.grid(axis=\"y\", visible=False)\n",
+     "    axs[0].set_yticks(range(len(cats)), cats)\n",
+-    "    fig.suptitle(\"P1: paired image-AUROC differences per category (95% id-cluster CI)\", x=0.01, ha=\"left\", fontsize=10)\n",
+-    "    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(OUT / \"fig5_p1.png\", dpi=200); p1.to_csv(OUT / \"fig5_p1.csv\", index=False); plt.show()\n",
++    "    dec = pd.read_csv(IN[\"p1\"] / \"decisions.csv\"); won = dec[dec.comparison.str.contains(\"beats DINOv2 kNN\") & (dec.verdict == \"SUPPORTED\")]\n",
++    "    head = \"No P1 method beats DINOv2 kNN under the registered rule\" if won.empty else \"Registered rule met: \" + \", \".join(won.comparison)\n",
++    "    fig.suptitle(f\"{head} (paired image-AUROC differences, 95% id-cluster CI)\", x=0.01, ha=\"left\", fontsize=10)\n",
++    "    fig.text(0.01, 0.01, \"x-axis scales differ between panels. Fusion = z(kNN-b8) + z(predictor). audiojack: eval half only. Rule: CI above 0 in >= 3 of 5, below 0 in none.\",\n",
++    "             fontsize=7, color=MUTED)\n",
++    "    fig.tight_layout(rect=(0, 0.04, 1, 0.93)); fig.savefig(OUT / \"fig5_p1.png\", dpi=200); p1.to_csv(OUT / \"fig5_p1.csv\", index=False); plt.show()\n",
+     "else:\n",
+     "    print(\"no P1 summary yet: figure 5 skipped\")"
+    ]
+@@ -329,13 +334,13 @@
+   {
+    "cell_type": "code",
+    "execution_count": 7,
+-   "id": "8dc207c4",
++   "id": "b1153886",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-17T02:38:36.962897Z",
+-     "iopub.status.busy": "2026-11-17T02:38:36.962371Z",
+-     "iopub.status.idle": "2026-11-17T02:38:40.136259Z",
+-     "shell.execute_reply": "2026-11-17T02:38:40.135736Z"
++     "iopub.execute_input": "2026-11-17T05:15:44.788063Z",
++     "iopub.status.busy": "2026-11-17T05:15:44.787546Z",
++     "iopub.status.idle": "2026-11-17T05:15:48.761807Z",
++     "shell.execute_reply": "2026-11-17T05:15:48.760222Z"
+     }
+    },
+    "outputs": [
+@@ -343,7 +348,7 @@
+      "name": "stdout",
+      "output_type": "stream",
+      "text": [
+-      "saved ['end.json', 'fig1_j1_adaptation.csv', 'fig1_j1_adaptation.png', 'fig2_m1_mechanism.csv', 'fig2_m1_mechanism.png', 'fig3_j2c_ijepa_vs_dinov2.csv', 'fig3_j2c_ijepa_vs_dinov2.png', 'fig4_j3_inv_short.csv', 'fig4_j3_inv_short.png', 'run.json']\n"
++      "saved ['end.json', 'fig1_j1_adaptation.csv', 'fig1_j1_adaptation.png', 'fig2_m1_mechanism.csv', 'fig2_m1_mechanism.png', 'fig3_j2c_ijepa_vs_dinov2.csv', 'fig3_j2c_ijepa_vs_dinov2.png', 'fig4_j3_inv_short.csv', 'fig4_j3_inv_short.png', 'fig5_p1.csv', 'fig5_p1.png', 'run.json']\n"
+      ]
+     }
+    ],
+diff --git a/runs/_p1_chain.done b/runs/_p1_chain.done
+index 0653575..36b9cf5 100644
+--- a/runs/_p1_chain.done
++++ b/runs/_p1_chain.done
+@@ -1 +1,6 @@
+ p1 audiojack 0 2026-11-17T01:11:23Z
++p1 wooden_beads 0 2026-11-17T02:41:34Z
++p1 porcelain_doll 0 2026-11-17T03:31:28Z
++p1 switch 0 2026-11-17T04:21:54Z
++p1 mint 0 2026-11-17T05:13:21Z
++ALL 0 2026-11-17T05:13:37Z
+diff --git a/runs/_p1_wooden_beads.log b/runs/_p1_wooden_beads.log
+index f2708b2..59785c6 100644
+--- a/runs/_p1_wooden_beads.log
++++ b/runs/_p1_wooden_beads.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook p1_masked.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 323947 bytes to p1_wooden_beads.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 9f6473d..f7f38f1 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -713,3 +713,54 @@
+ {"run_id": "20261117T023442Z_p1-score_e42ca0", "utc": "2026-11-17T02:34:54.293448+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "started"}
+ {"run_id": "20261117T023442Z_p1-score_e42ca0", "utc": "2026-11-17T02:35:47.536960+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "completed", "seconds": 53.3, "peak_gpu_mb": 373, "error": null}
+ {"run_id": "20261117T023547Z_p1-score_535884", "utc": "2026-11-17T02:35:48.167812+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T023547Z_p1-score_535884", "utc": "2026-11-17T02:41:08.424168+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "6bb105225042265105f896b853c0ad46d7de8108", "git_dirty": true, "status": "completed", "seconds": 320.3, "peak_gpu_mb": 613, "error": null}
++{"run_id": "20261117T024131Z_p1-analyze_2ef233", "utc": "2026-11-17T02:41:31.217056+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T024131Z_p1-analyze_2ef233", "utc": "2026-11-17T02:41:31.262206+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 0.0, "peak_gpu_mb": 18, "error": null}
++{"run_id": "20261117T024148Z_p1-extract_cf8e14", "utc": "2026-11-17T02:41:52.377794+00:00", "name": "p1-extract", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T024148Z_p1-extract_cf8e14", "utc": "2026-11-17T02:43:35.278084+00:00", "name": "p1-extract", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 102.9, "peak_gpu_mb": 836, "error": null}
++{"run_id": "20261117T024336Z_p1-knn_6ba50c", "utc": "2026-11-17T02:43:39.320986+00:00", "name": "p1-knn", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T024336Z_p1-knn_6ba50c", "utc": "2026-11-17T02:44:00.964698+00:00", "name": "p1-knn", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 21.6, "peak_gpu_mb": 414, "error": null}
++{"run_id": "20261117T024401Z_p1-train-wv_1b5a6f", "utc": "2026-11-17T02:44:01.197428+00:00", "name": "p1-train-wv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T024401Z_p1-train-wv_1b5a6f", "utc": "2026-11-17T02:55:49.351107+00:00", "name": "p1-train-wv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 708.1, "peak_gpu_mb": 1659, "error": null}
++{"run_id": "20261117T025549Z_p1-train-xv_b67482", "utc": "2026-11-17T02:55:50.026050+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T025549Z_p1-train-xv_b67482", "utc": "2026-11-17T03:25:11.751340+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 1761.7, "peak_gpu_mb": 2846, "error": null}
++{"run_id": "20261117T032511Z_p1-score_63e9d2", "utc": "2026-11-17T03:25:13.879399+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T032511Z_p1-score_63e9d2", "utc": "2026-11-17T03:25:50.833031+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 37.0, "peak_gpu_mb": 373, "error": null}
++{"run_id": "20261117T032550Z_p1-score_522027", "utc": "2026-11-17T03:25:51.350489+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T032550Z_p1-score_522027", "utc": "2026-11-17T03:31:03.020273+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 311.7, "peak_gpu_mb": 614, "error": null}
++{"run_id": "20261117T033124Z_p1-analyze_9d6210", "utc": "2026-11-17T03:31:24.483336+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T033124Z_p1-analyze_9d6210", "utc": "2026-11-17T03:31:24.519787+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 0.0, "peak_gpu_mb": 18, "error": null}
++{"run_id": "20261117T033149Z_p1-extract_6955c3", "utc": "2026-11-17T03:31:54.716130+00:00", "name": "p1-extract", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T033149Z_p1-extract_6955c3", "utc": "2026-11-17T03:33:43.743602+00:00", "name": "p1-extract", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 109.0, "peak_gpu_mb": 836, "error": null}
++{"run_id": "20261117T033345Z_p1-knn_cabfba", "utc": "2026-11-17T03:33:47.877372+00:00", "name": "p1-knn", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T033345Z_p1-knn_cabfba", "utc": "2026-11-17T03:34:10.840056+00:00", "name": "p1-knn", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 23.0, "peak_gpu_mb": 430, "error": null}
++{"run_id": "20261117T033410Z_p1-train-wv_b09e78", "utc": "2026-11-17T03:34:11.129235+00:00", "name": "p1-train-wv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T033410Z_p1-train-wv_b09e78", "utc": "2026-11-17T03:46:01.542537+00:00", "name": "p1-train-wv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 710.4, "peak_gpu_mb": 1659, "error": null}
++{"run_id": "20261117T034601Z_p1-train-xv_3f3e5e", "utc": "2026-11-17T03:46:02.194433+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T034601Z_p1-train-xv_3f3e5e", "utc": "2026-11-17T04:15:34.023334+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 1771.8, "peak_gpu_mb": 2847, "error": null}
++{"run_id": "20261117T041534Z_p1-score_c405b3", "utc": "2026-11-17T04:15:36.036450+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T041534Z_p1-score_c405b3", "utc": "2026-11-17T04:16:12.554596+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 36.5, "peak_gpu_mb": 374, "error": null}
++{"run_id": "20261117T041612Z_p1-score_b68869", "utc": "2026-11-17T04:16:12.957941+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T041612Z_p1-score_b68869", "utc": "2026-11-17T04:21:27.945760+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 315.0, "peak_gpu_mb": 614, "error": null}
++{"run_id": "20261117T042150Z_p1-analyze_2e0b19", "utc": "2026-11-17T04:21:50.638444+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T042150Z_p1-analyze_2e0b19", "utc": "2026-11-17T04:21:50.669920+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 0.0, "peak_gpu_mb": 18, "error": null}
++{"run_id": "20261117T042210Z_p1-extract_03dfee", "utc": "2026-11-17T04:22:15.812080+00:00", "name": "p1-extract", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T042210Z_p1-extract_03dfee", "utc": "2026-11-17T04:24:07.566867+00:00", "name": "p1-extract", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 111.7, "peak_gpu_mb": 836, "error": null}
++{"run_id": "20261117T042409Z_p1-knn_54fe9e", "utc": "2026-11-17T04:24:14.798718+00:00", "name": "p1-knn", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T042409Z_p1-knn_54fe9e", "utc": "2026-11-17T04:24:39.255125+00:00", "name": "p1-knn", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 24.4, "peak_gpu_mb": 266, "error": null}
++{"run_id": "20261117T042439Z_p1-train-wv_f0c49f", "utc": "2026-11-17T04:24:46.323872+00:00", "name": "p1-train-wv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T042439Z_p1-train-wv_f0c49f", "utc": "2026-11-17T04:36:33.612792+00:00", "name": "p1-train-wv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 707.3, "peak_gpu_mb": 1659, "error": null}
++{"run_id": "20261117T043633Z_p1-train-xv_609d53", "utc": "2026-11-17T04:36:34.647774+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T043633Z_p1-train-xv_609d53", "utc": "2026-11-17T05:05:55.066148+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 1760.4, "peak_gpu_mb": 2846, "error": null}
++{"run_id": "20261117T050555Z_p1-score_226f2f", "utc": "2026-11-17T05:05:57.085416+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T050555Z_p1-score_226f2f", "utc": "2026-11-17T05:06:39.753895+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 42.7, "peak_gpu_mb": 373, "error": null}
++{"run_id": "20261117T050639Z_p1-score_b4e6c4", "utc": "2026-11-17T05:06:40.210447+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T050639Z_p1-score_b4e6c4", "utc": "2026-11-17T05:12:49.183441+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 369.0, "peak_gpu_mb": 614, "error": null}
++{"run_id": "20261117T051317Z_p1-analyze_6b64ee", "utc": "2026-11-17T05:13:17.917926+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T051317Z_p1-analyze_6b64ee", "utc": "2026-11-17T05:13:17.955005+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 0.0, "peak_gpu_mb": 18, "error": null}
++{"run_id": "20261117T051417Z_b1-train-unrestricted_3e657e", "utc": "2026-11-17T05:14:22.317431+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T051417Z_b1-train-unrestricted_3e657e", "utc": "2026-11-17T05:14:49.110649+00:00", "name": "b1-train-unrestricted", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 26.8, "peak_gpu_mb": 2510, "error": null}
++{"run_id": "20261117T051449Z_b1-train-prototype_882463", "utc": "2026-11-17T05:14:52.404066+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T051449Z_b1-train-prototype_882463", "utc": "2026-11-17T05:15:15.860379+00:00", "name": "b1-train-prototype", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 23.5, "peak_gpu_mb": 2814, "error": null}
++{"run_id": "20261117T051516Z_b1-score_cbc062", "utc": "2026-11-17T05:15:20.390418+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T051516Z_b1-score_cbc062", "utc": "2026-11-17T05:16:52.172023+00:00", "name": "b1-score", "command": "notebooks/realiad.ipynb", "git_commit": "96a7332aa61ca4d49e421b908ba797d91a63d44c", "git_dirty": true, "status": "completed", "seconds": 91.8, "peak_gpu_mb": 1375, "error": null}
+ M docs/DECISION_LOG.md
+ M docs/STATUS.md
+ M notebooks/figures.ipynb
+ M runs/_p1_chain.done
+ M runs/_p1_wooden_beads.log
+ M runs/ledger.jsonl
+?? notebooks/p1_mint.ipynb
+?? notebooks/p1_porcelain_doll.ipynb
+?? notebooks/p1_summary_run.ipynb
+?? notebooks/p1_switch.ipynb
+?? notebooks/p1_wooden_beads.ipynb
+?? results/20261117T024131Z_p1-analyze_2ef233/
+?? results/20261117T033124Z_p1-analyze_9d6210/
+?? results/20261117T042150Z_p1-analyze_2e0b19/
+?? results/20261117T051317Z_p1-analyze_6b64ee/
+?? results/20261117T051336Z_p1-summary_4d9053/
+?? results/20261117T051543Z_figures_e016f2/
+?? runs/20261117T023547Z_p1-score_535884/end.json
+?? runs/20261117T023547Z_p1-score_535884/metrics.json
+?? runs/20261117T023547Z_p1-score_535884/predictions/
+?? runs/20261117T024131Z_p1-analyze_2ef233/
+?? runs/20261117T024148Z_p1-extract_cf8e14/
+?? runs/20261117T024336Z_p1-knn_6ba50c/
+?? runs/20261117T024401Z_p1-train-wv_1b5a6f/
+?? runs/20261117T025549Z_p1-train-xv_b67482/
+?? runs/20261117T032511Z_p1-score_63e9d2/
+?? runs/20261117T032550Z_p1-score_522027/
+?? runs/20261117T033124Z_p1-analyze_9d6210/
+?? runs/20261117T033149Z_p1-extract_6955c3/
+?? runs/20261117T033345Z_p1-knn_cabfba/
+?? runs/20261117T033410Z_p1-train-wv_b09e78/
+?? runs/20261117T034601Z_p1-train-xv_3f3e5e/
+?? runs/20261117T041534Z_p1-score_c405b3/
+?? runs/20261117T041612Z_p1-score_b68869/
+?? runs/20261117T042150Z_p1-analyze_2e0b19/
+?? runs/20261117T042210Z_p1-extract_03dfee/
+?? runs/20261117T042409Z_p1-knn_54fe9e/
+?? runs/20261117T042439Z_p1-train-wv_f0c49f/
+?? runs/20261117T043633Z_p1-train-xv_609d53/
+?? runs/20261117T050555Z_p1-score_226f2f/
+?? runs/20261117T050639Z_p1-score_b4e6c4/
+?? runs/20261117T051317Z_p1-analyze_6b64ee/
+?? runs/20261117T051417Z_b1-train-unrestricted_3e657e/
+?? runs/20261117T051449Z_b1-train-prototype_882463/
+?? runs/20261117T051516Z_b1-score_cbc062/
+?? runs/_b1_smoke.log
+?? runs/_p1_mint.log
+?? runs/_p1_porcelain_doll.log
+?? runs/_p1_summary.log
+?? runs/_p1_switch.log

@@ -370,3 +370,38 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - I do not reinterpret the rule. Seeds run after B1 (B1 is the thesis-central test): audiojack first, then the other categories as time permits.
   - Fixed now, before any seed-1/2 output: the P1.3 rules are evaluated on the predictor score averaged per image over seeds 0 to 2, then z-standardised and fused exactly as in P1.1. Per-seed results are reported alongside.
 - **Chain logs.** `runs/_j3_train_bottle_cap.log` and `runs/_p1_audiojack.log` were committed while their runs were still writing (fdd84d5). The later changes only append to them; no run was overwritten.
+
+### D038 — P1 result: no P1 method beats DINOv2 kNN; the cross-view predictor ignores its sources, so there is nothing to contaminate (2026-11-17, 05:20 UTC)
+- P1 completed all 5 categories: chain 23:48 to 05:13 UTC; P1 ran alone after 02:36.
+  - Summary: `results/20261117T051336Z_p1-summary_4d9053/`. Per category: `results/*_p1-analyze_*`.
+  - Figure 5: `results/20261117T051543Z_figures_e016f2/fig5_p1.png`.
+- **Image AUROC** (audiojack on its eval half; other categories on the full test set):
+
+  | Category | kNN-b8 | kNN-last | WV | XV | kNN+WV |
+  |---|---|---|---|---|---|
+  | audiojack | 0.905 | 0.862 | 0.856 | 0.856 | 0.911 |
+  | wooden_beads | 0.902 | 0.923 | 0.753 | 0.726 | 0.897 |
+  | porcelain_doll | 0.900 | 0.874 | 0.729 | 0.711 | 0.872 |
+  | switch | 0.942 | 0.915 | 0.887 | 0.889 | 0.944 |
+  | mint | 0.769 | 0.799 | 0.760 | 0.760 | 0.783 |
+
+- **H-P1a** (kNN+WV minus kNN-b8): **NOT SUPPORTED.** Mean -0.002.
+  - Above 0 in 1 of 5: mint +0.015 [+0.009, +0.020].
+  - Below 0 in 1: porcelain_doll -0.028 [-0.034, -0.022].
+- **H-P1b** (WV minus kNN-b8): **NOT SUPPORTED.** Above 0 in 0 of 5, below in 4; mean -0.086.
+- **P1.5 (against kNN-last):** kNN+WV is above 0 in 2 (audiojack, switch) and below in 2 (wooden_beads, mint); mean +0.007. **The composite "beats DINOv2 kNN (both layers)" is NOT SUPPORTED for kNN+WV, WV, kNN+XV and XV.**
+- **Descriptive, post hoc** (the better layer is picked on test results): against the better of the two DINOv2 layers in each category, the fusion is never significantly better. It is significantly worse in 3 of 5: wooden_beads -0.026, porcelain_doll -0.028, mint -0.016.
+- **H-P1c:**
+  - XV minus WV: above 0 in 1 (switch +0.002), below in 2 (wooden_beads -0.027, porcelain_doll -0.018); mean -0.009.
+  - XV with 4 sources minus XV with no source: |difference| <= 0.0004 in every category (mean -0.00002). Only switch's interval excludes 0 (-0.0002).
+  - **The cross-view predictor makes no material use of the other cameras.**
+- **H-P1d:** no material contamination in any category. Suppression effect |% of target-defect effect| <= 0.14%, below the clean camera-swap noise proxy (0.0004 to 0.0006). Every method passes the gate in every category.
+- **kNN-last minus kNN-b8:** above 0 in 2 (wooden_beads +0.021, mint +0.030), below in 3. Which DINOv2 layer is better depends on the category, as in J2c.
+- **Interpretation:**
+  - The JEPA-style masked latent predictor on frozen DINOv2 features is a weaker anomaly scorer than kNN on the same features (-0.009 to -0.17). Fusing it with kNN does not reliably help.
+  - The cross-view predictor learns to ignore the other cameras, so no source information reaches the target score, and a defective source cannot contaminate it. This repeats R1 (D021 to D024) with a different architecture.
+  - Contamination needs a model that actually uses its source. B1 builds one on purpose.
+- **Seeds (P1.4).**
+  - Borderline on H-P1a: audiojack, wooden_beads and switch (an interval end within 0.005 of 0). Under the literal reading, every category is borderline on H-P1d.
+  - For H-P1a to change, the seeds would have to lift porcelain_doll's fusion from -0.028 (upper bound -0.022) to non-negative **and** move two more categories above 0. I judge this very unlikely.
+  - So the seeds stay "if time allows", behind B1 and the presentation work. If they are run, the D037 combination rule applies.
