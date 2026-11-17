@@ -1,0 +1,49 @@
+diff --git a/runs/_j3_chain.done b/runs/_j3_chain.done
+index b6b83c0..16ef26a 100644
+--- a/runs/_j3_chain.done
++++ b/runs/_j3_chain.done
+@@ -10,3 +10,4 @@ train fire_hood 0 2026-11-17T02:00:58Z
+ score fire_hood 0 2026-11-17T02:06:59Z
+ STOP loop 2026-11-17T02:24:25Z futility (D037): chain loop PID 34520 stopped during mounts training; mounts finished and scored by the replacement job
+ train mounts ? 2026-11-17T02:27:06Z (exit code not observable after the loop stop; ledger status of 20261117T020757Z_j1-adapt-inv_3a5261: completed)
++score mounts 0 2026-11-17T02:33:24Z
+diff --git a/runs/_j3_deleted.log b/runs/_j3_deleted.log
+index c53f0c4..8abc6ce 100644
+--- a/runs/_j3_deleted.log
++++ b/runs/_j3_deleted.log
+@@ -3,3 +3,4 @@
+ {"utc": "2026-11-17T01:14:57.307073+00:00", "category": "end_cap", "run": "20261117T005133Z_j1-adapt-inv_126163", "deleted": null, "scored": true, "exists": false}
+ {"utc": "2026-11-17T01:41:17.802938+00:00", "category": "eraser", "run": "20261117T011606Z_j1-adapt-inv_489464", "deleted": null, "scored": true, "exists": false}
+ {"utc": "2026-11-17T02:07:04.352566+00:00", "category": "fire_hood", "run": "20261117T014159Z_j1-adapt-inv_005ad2", "deleted": null, "scored": true, "exists": false}
++{"utc": "2026-11-17T02:33:34.545707+00:00", "category": "mounts", "run": "20261117T020757Z_j1-adapt-inv_3a5261", "deleted": null, "scored": true, "exists": false}
+diff --git a/runs/_j3_score_mounts.log b/runs/_j3_score_mounts.log
+index 09e784e..68769b0 100644
+--- a/runs/_j3_score_mounts.log
++++ b/runs/_j3_score_mounts.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook j3_confirm.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 50983 bytes to j3_exec\j3_mounts.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 675d494..fa9a3f2 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -708,3 +708,5 @@
+ {"run_id": "20261117T020757Z_j1-adapt-inv_3a5261", "utc": "2026-11-17T02:08:03.525348+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
+ {"run_id": "20261117T020757Z_j1-adapt-inv_3a5261", "utc": "2026-11-17T02:26:50.095549+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 1126.6, "peak_gpu_mb": 1732, "error": null}
+ {"run_id": "20261117T022736Z_j3_57b4c0", "utc": "2026-11-17T02:27:36.590302+00:00", "name": "j3", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T022736Z_j3_57b4c0", "utc": "2026-11-17T02:33:08.932926+00:00", "name": "j3", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 332.3, "peak_gpu_mb": 600, "error": null}
++{"run_id": "20261117T013812Z_p1-train-xv_ce503c", "utc": "2026-11-17T02:34:41.962163+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 3388.7, "peak_gpu_mb": 2845, "error": null}
+ M runs/_j3_chain.done
+ M runs/_j3_deleted.log
+ M runs/_j3_score_mounts.log
+ M runs/ledger.jsonl
+?? notebooks/j3_exec/j3_mounts.ipynb
+?? results/20261117T023313Z_j3-analysis_058f9f/
+?? runs/20261117T013812Z_p1-train-xv_ce503c/end.json
+?? runs/20261117T013812Z_p1-train-xv_ce503c/history.json
+?? runs/20261117T013812Z_p1-train-xv_ce503c/metrics.json
+?? runs/20261117T022736Z_j3_57b4c0/end.json
+?? runs/20261117T022736Z_j3_57b4c0/results.json
+?? runs/_j3_analysis.log

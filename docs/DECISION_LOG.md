@@ -335,9 +335,13 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
     - At 02:23 UTC I stopped only the chain loop process (PID 34520, `bash runs/_j3_chain.sh`, identified by its command line). The running mounts training (PID 71280) continued.
     - A replacement background job then scores mounts, runs the cleanup and runs the final analysis (`notebooks/j3_run.ipynb`). It writes `ALL ... stopped early` in `runs/_j3_chain.done`, which also releases the B1 waiter (B1 still waits for P1).
   - The 10 remaining categories can be run later with `J3_CATS="<categories>" bash runs/_j3_chain.sh`.
-- **J3 conclusion: H-J3 NOT SUPPORTED** (to be confirmed by the 6-category analysis).
-  - The exploratory audiojack gain of inv.short (D035) did not replicate: 0 of 5 positive, 3 of 5 significantly negative.
-  - Brief invariance adaptation is not a route to beating frozen DINOv2.
+- **J3 conclusion: H-J3 NOT SUPPORTED.** Final analysis over the 6 scored categories: `results/20261117T023616Z_j3-analysis_cce383/` (marked incomplete).
+  - mounts: -0.009 [-0.018, -0.002].
+  - Over the 6 categories, adapted minus frozen last layer: mean **-0.026 [-0.050, -0.008]** (bootstrap over categories). 0 of 6 positive; 4 of 6 per-category intervals below 0; none above.
+  - Against frozen d67 (secondary): mean -0.014 [-0.050, +0.016]; 2 of 6 positive (bottle_cap, button_battery); 3 of 6 below 0.
+  - All 6 reproducibility checks pass. None collapsed.
+  - The exploratory audiojack gain of inv.short (D035) did not replicate. Brief invariance adaptation lowers DINOv2 kNN AUROC on average.
+  - Figure: `results/20261117T023835Z_figures_3e1f0e/fig4_j3_inv_short.png`. The figures notebook now draws figure 4 from the newest multi-category J3 analysis, and the title states the early stop.
 - **The J3 cleanup was a no-op.** The 1,220-step runs write no resume checkpoint: their `checkpoints/` directories are empty, as was the exploratory audiojack run `1d87aa`.
   - `runs/_j3_deleted.log` therefore records `deleted: null` for every category.
   - Each category keeps only its 108 MB `encoder.pt` (gitignored; sha256 in `metrics.json`).

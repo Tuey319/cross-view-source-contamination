@@ -1,0 +1,2 @@
+category,polarity,n_test,auc_frozen_last,auc_frozen_d67,auc_adapted_last,j2c_check_ok,adapt_zstd,adapt_collapsed,adapt_run,adapted_minus_frozen_last,ci_lo_last,ci_hi_last,adapted_minus_frozen_d67,ci_lo_d67,ci_hi_d67
+mounts,black,3800,0.8583615955042809,0.8739073073649214,0.8490337130360553,True,1.016147255897522,False,20261117T020757Z_j1-adapt-inv_3a5261,-0.009327882468225579,-0.01747214207897977,-0.0014903625064052943,-0.024873594328866044,-0.03297499817713179,-0.016860466358331883

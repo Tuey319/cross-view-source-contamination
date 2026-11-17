@@ -1,0 +1,17 @@
+{
+ "run_id": "20261117T023751Z_figures_4b4504",
+ "notebook": "notebooks/figures.ipynb",
+ "git_commit": "6bb105225042265105f896b853c0ad46d7de8108",
+ "git_dirty": true,
+ "inputs": {
+  "j1": "20261116T234801Z_j1-analysis_86a937",
+  "m1": "20261116T180106Z_m1-mechanism_91fce2",
+  "j2c": "20261116T233759Z_j2c-analysis_e3e0ae",
+  "j3": "20261117T023616Z_j3-analysis_cce383"
+ },
+ "palette": {
+  "slot1": "#2a78d6",
+  "slot2": "#eb6834",
+  "validated": "validate_palette.js light: all checks pass"
+ }
+}
