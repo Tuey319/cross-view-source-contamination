@@ -52,4 +52,20 @@ Environment used: Python 3.11.9, torch 2.11.0+cu128, transformers 5.6.2, numpy 2
 
 4. Synthetic stress test (protocol S1; needs the audiojack 256 px R1 run cached): `cd notebooks && python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 stress.ipynb` (about 2 hours).
 
+5. Later protocols (registered in `docs/PROTOCOL.md`; results and run ids in `docs/DECISION_LOG.md` D025 to D040). Each chain script runs its notebooks sequentially, writes executed copies next to the source notebook, logs to `runs/_<name>*.log` and done markers to `runs/_<name>_chain.done`:
+
+   | Protocol | Command (from the repository root) | Needs first |
+   |---|---|---|
+   | J1 JEPA adaptation of DINOv2 | `bash runs/_j1_chain.sh`, then execute `notebooks/j1_analysis.ipynb` | R1 audiojack |
+   | M1 mechanism | execute `notebooks/mechanism.ipynb` | J1 |
+   | J2 frozen I-JEPA layers / J2c confirmation | execute `notebooks/j2_layers.ipynb` / `notebooks/j2c_confirm.ipynb` | I-JEPA ViT-H weights; Real-IAD categories |
+   | J3 brief invariance on untouched categories | `bash runs/_j3_chain.sh` | J2c analysis |
+   | P1 masked latent predictor | `bash runs/_p1_chain.sh` | R1/R2 feature caches |
+   | B1 predictor with a copy path | `bash runs/_b1_chain.sh` (smoke, then full; about 2 h) | S1 runs cached |
+   | B1.4 control arm | `bash runs/_b1q_chain.sh` (smoke, then full; about 1 h) | B1 runs cached |
+
+   Execute a notebook headless with `cd notebooks && python -m nbconvert --to notebook --execute --output <name>_run.ipynb --ExecutePreprocessor.timeout=-1 <name>.ipynb`.
+
+6. Figures and records (no training): `cd notebooks && python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 figures.ipynb` writes `results/<UTC>_figures_<id>/` from the newest completed analyses. The ledger cell of `notebooks/realiad.ipynb` regenerates `docs/LEDGER.md`. `python runs/_hash_models.py` appends sha256 of new checkpoints to `runs/_model_sha256.jsonl`.
+
 Seeds fix the validation split (always seed 0), prototype k-means, pair sampling, synthetic defects and control sampling. GPU nondeterminism is not disabled, so retrained models differ slightly.
