@@ -497,5 +497,18 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - `runs/_b1_smoke.log` was overwritten by the B1 chain's own smoke step; the earlier version is in git history.
   - Figure render `results/20261117T073920Z_figures_08b8ab/` predates the figure-6 label fix (its threshold label sits next to the panel title).
   - Figure 6 now takes its title from the B1.4 decision when that exists (the limited conclusion above) instead of from D039's.
-  - `docs/LEDGER.md` was regenerated from all run directories; it had not been regenerated since J1. The ledger cell (`notebooks/realiad.ipynb`) now also marks runs whose config sets `smoke`, and lists `protocol`.
+  - `docs/LEDGER.md` was regenerated from all run directories; it had not been regenerated since J1. The ledger cell (`notebooks/realiad.ipynb`) now also marks runs whose config sets `smoke` (at any level), and lists `protocol`.
+  - **Entry-point gap in run records.** Every notebook-era run records `command = notebooks/realiad.ipynb`: the notebook that defines the `Run` class, not the notebook that launched the run. Past records are not rewritten. The launching notebook follows from the stage prefix:
+
+    | Stage prefix | Launching notebook |
+    |---|---|
+    | `riad-*` | `realiad.ipynb` or its executed copies (`realiad_<category>.ipynb`, `realiad_ijepa.ipynb`, `realiad_audiojack_512.ipynb`, `realiad_j1_*.ipynb`, `realiad_knn_only.ipynb`) |
+    | `s1-*` | `stress.ipynb` |
+    | `j1-*` | `jepa_adapt.ipynb` |
+    | `j2-layers` | `j2_layers.ipynb` |
+    | `j2c` | `j2c_confirm.ipynb` |
+    | `p1-*` | `p1_masked.ipynb` |
+    | `j3` | `j3_confirm.ipynb` |
+    | `b1-*` | `b1_leaky.ipynb`, except the three `b1-score` runs of family `queryonly` (`ca2972`, `27f6ab`, `16cb16`), launched by `b1_addendum.ipynb` |
+    | `b1q-*` | `b1_addendum.ipynb` |
   - My call, under the user's delegation: no further B1 arms. The registered rule has settled the question this control was built for.
