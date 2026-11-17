@@ -42,9 +42,9 @@ Figures (reproducible from saved CSVs): `notebooks/figures.ipynb` writes `result
 
 ## To-do (agreed with the user 2026-11-16)
 
-GPU work order: P1 and J3 (running), then B1.
+GPU work order: P1 and J3 (running together), then B1 (registered, built, queued automatically: smoke, then full run; `runs/_b1_chain.done`).
 
-1. **B1, a predictor that can leak** (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`). The user approved the draft on 2026-11-16 with the proposed thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 threshold = at least half of the leak removed. Register the protocol before running. About 2.5 h of GPU.
+1. **B1, a predictor that can leak** (protocol B1 registered 2026-11-17; `notebooks/b1_leaky.ipynb`) (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`). The user approved the draft on 2026-11-16 with the proposed thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 threshold = at least half of the leak removed. Register the protocol before running. About 2.5 h of GPU.
 2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h.
 3. **J1 replication on wooden_beads and mint** (registered in J1.3). About 12 to 14 h per category with the full pipeline.
 4. **Own same-part before/after capture (user, physical).** Photograph the same parts clean and then with a real defect, from fixed camera positions, plus repeated clean captures for a true re-capture noise floor. Claude writes the capture protocol; the user takes the photos.

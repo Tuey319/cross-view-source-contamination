@@ -369,3 +369,35 @@ Code: training by `notebooks/jepa_adapt.ipynb` (variant `inv:short`, with `J1_LI
 - One seed; one step budget (1,220, not tuned); kNN detector only; DINOv2-B only.
 - **Disk:** after a category's training run completes **and** its scoring succeeds, that run's resume checkpoint `checkpoints/last.pt` (about 0.97 GB) is deleted. The final EMA teacher `encoder.pt`, whose sha256 is in `metrics.json`, is kept. Each deletion is logged in `runs/_j3_deleted.log`.
 - **Scheduling:** J3 runs alongside P1; together they use about 5 GB of the 8 GB GPU. J3 is paused if P1's training rate drops below 1/2.5 of its rate when running alone (sign of memory paging, D032).
+
+# Protocol B1 — A predictor that can leak: does the normal-prototype restriction remove a real leak? (SYNTHETIC; registered 2026-11-17, before any B1 output)
+
+**Synthetic stress test, not evidence about physical contamination.**
+- Design approved by the user on 2026-11-16 (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`), with these thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 = at least half of the leak removed.
+- Code: `notebooks/b1_leaky.ipynb`. It executes the definition cells of `stress.ipynb`, so S1's data, self-copy sources A(x), synthetic defects, scoring (a to f, g, h) and analysis code are unchanged.
+- Reason: S1 could not create material leakage (0.3% of the target-defect effect), so the defence was never tested against a leak.
+
+## B1.1 The one change from S1: position-matched residual queries
+- Query at grid position p = q_pos[p] + target-camera embedding + W·src[p].
+  - p' = p, because the self-copy source is aligned up to the S1 augmentation (shift ±5%, rotation ±8°, scale 0.93 to 1.07).
+- **L-unrestricted:** pred[p] = U·src[p] + head(h[p]).
+  - **U is initialised to the identity.** This is my call; the design did not fix it. The model starts as a copy of the aligned source token, so leaking is possible from step 0, and training decides how much copying to keep.
+- **L-prototype:** the queries also see src[p], but the output stays softmax(head(h)/τ)·prototypes (k = 2048, τ = 1.0, k-means as in R1 and S1). There is no residual path.
+- Source dropout (0.1) and no-source scoring remove both source paths (query term and residual).
+- **Everything else is as S1:**
+  - R1 hyperparameters: 120 epochs, batch 24, lr 3e-4, width 384, 4 decoder layers, 6 heads; best checkpoint by validation loss.
+  - Self-copy training pairs (2 precomputed augmentations per training image).
+  - Seeds 0, 1, 2.
+
+## B1.2 Endpoints and decision rules (S1.4 definitions: seed-averaged per target, per-id means, 95% id-cluster bootstrap with 2,000 resamples)
+- Reported for L-unrestricted, L-prototype, and the S1 stress-trained references (existing `s1-score` runs reused): TDE = a − d, SUP = a − b, SR = SUP / TDE, FAS = c − d.
+- **Instrument check:** the lower bound of the SR(L-unrestricted) interval is above 0.10. If not, B1 reports "could not induce material leakage" and H1-B is not tested.
+- **H1-B (primary):** SR(L-prototype) − SR(L-unrestricted), paired by id, interval below 0, **and** the point estimate of the reduction (SR_u − SR_p) / SR_u is at least 0.5.
+- **Cost:**
+  - Image AUROC on physical defects with the self-copy source A(t) and with no source.
+  - The within-NG-set gate statistic, for every arm.
+- **Secondary check (seed 0 only):** the R1 E1 evaluation with real other-camera sources (R1 `score()` and E1 definitions; seed-0 models). Expected: little leakage, because p' = p is not a correspondence across cameras. This is a check that the leak needs alignment, not a hypothesis test.
+
+## B1.3 Known limits
+- Synthetic defects and synthetic overlap; audiojack only; DINOv2-B only.
+- The residual path is an engineered leak, not a published model. B1 tests whether the prototype restriction can remove a leak when one exists, not whether real systems leak.

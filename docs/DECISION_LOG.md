@@ -292,3 +292,18 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - Engineering needed: `J1_LITE=1` computes crop boxes and object masks directly instead of reading the frozen-feature cache.
   - The polarity rule in `realiad.ipynb` for categories outside the original 5 now comes from the background audit (the J2c rule). The original 5 are unchanged.
 - **Scheduling:** J3 runs alongside P1. J3 training peaked at 1.7 GB and P1 at 2.9 GB, against the 7.5 GB at which paging appeared (D032). P1's step rate is monitored, and J3 is paused if P1 slows beyond 2.5×.
+
+### D036 — B1 (approved leaky predictor) registered, built and queued after P1 and J3; J3 launched alongside P1
+- **J3 launched** at 2026-11-16 23:59 UTC (`runs/_j3_chain.sh`, background), alongside P1.
+  - Combined GPU memory is 5.5 GB, with no paging.
+  - Each job runs at roughly half its solo speed (fair sharing): P1 cross-view training about 0.68 s/step; J3 inv.short training about 0.94 s/step vs 0.41 solo.
+  - This is within the 2.5× pause threshold registered in J3.3.
+- **B1 registered** (PROTOCOL.md, before any B1 output) from the design the user approved on 2026-11-16.
+  - **My call (not fixed by the design):** the unrestricted residual map U is initialised to the identity. The model then starts as a copy of the aligned source token, which gives the instrument check (SR > 10%) its best chance. Training decides how much copying to keep.
+  - Built as `notebooks/b1_leaky.ipynb`. It reuses S1's training, scoring and analysis code through checked string substitutions (stage names `b1-*`, `LeakyPredictor`), plus a `load_model` override for B1 runs.
+  - Unit checks run inside the notebook: the identity residual copies the source; a dropped source equals the no-source path; prototype outputs stay in the prototype span.
+  - The derived code was checked to parse, with no S1 stage names left, before queueing.
+- **Queued:** a background waiter starts `runs/_b1_chain.sh` (smoke first, then the full run only if the smoke passes) once both P1 and J3 have written `ALL`.
+  - Reason: B1's secondary check loads about 6 GB of test tokens into RAM, and 8.4 of 31.6 GB was free with P1 and J3 running.
+  - The smoke was not run now because of GPU memory (about 3 GB more on top of 5.5 GB risks paging, D032).
+- `runs/*/model.pt` (P1 predictor weights, 48 MB each) is now gitignored. Hashes go in `runs/_model_sha256.jsonl` (`runs/_hash_models.py`). The two smoke-run weights committed earlier stay in history.
