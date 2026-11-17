@@ -1,0 +1,60 @@
+{
+ "run_id": "20261117T073805Z_b1q-train-unrestricted_61baa4",
+ "name": "b1q-train-unrestricted",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-17T07:38:07.298412+00:00",
+ "git_commit": "32eaf537322c2dd253170ae4e7a9cb343dffd038",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "068276147a2cd90982ca0dd376a6373c0a6c8a39cb89795e161bc15c302718db",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "protocol": "B1",
+  "b1": {
+   "predictor": "position-matched residual queries",
+   "U_init": "identity",
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "smoke": false,
+   "arm": "Q-unrestricted: position-matched queries, no residual path",
+   "residual": false
+  },
+  "mode": "unrestricted",
+  "seed": 0,
+  "feat": "realiad_audiojack_256_dinov2_448crop",
+  "source": "augmented self copy",
+  "aug": {
+   "rot": 8.0,
+   "shift": 0.05,
+   "scale": [
+    0.93,
+    1.07
+   ],
+   "bright": 0.1,
+   "contrast": 0.1
+  },
+  "loss": "object patches",
+  "train_sets": 170,
+  "val_sets": 19,
+  "epochs": 120,
+  "batch": 24,
+  "lr": 0.0003,
+  "width": 384,
+  "layers": 4,
+  "heads": 6,
+  "k": 2048,
+  "tau": 1.0,
+  "src_drop": 0.1,
+  "n_aug": 2
+ }
+}

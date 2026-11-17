@@ -110,3 +110,6 @@
 {"path": "runs/20261117T063007Z_b1-train-unrestricted_87de35/checkpoints/best.pt", "bytes": 140898293, "sha256": "2a06522100460640f6a65c14e5b7a5d94279d7fc6fbecaf7cf815eb416b76390"}
 {"path": "runs/20261117T064656Z_b1-train-prototype_ed8209/checkpoints/best.pt", "bytes": 146024644, "sha256": "7cf0fa337445ea626d4458f8aaccf7a090c165f2260a7de9d463208c88372b7a"}
 {"path": "runs/20261117T073319Z_b1q-train-unrestricted_bc5a8c/checkpoints/best.pt", "bytes": 133814409, "sha256": "02b226ac10133b3f3ce47e2c6d21630a9adf70a2acfb305e9b3fbe864f0d6b06"}
+{"path": "runs/20261117T073805Z_b1q-train-unrestricted_61baa4/checkpoints/best.pt", "bytes": 133819337, "sha256": "5592828d27578d480073b2407826fd9dd3a28987a2be9bf45995a79b8180fbc3"}
+{"path": "runs/20261117T075427Z_b1q-train-unrestricted_5bf613/checkpoints/best.pt", "bytes": 133819337, "sha256": "84d13889938bde8105188b05be8ff6a867741987ce054db41430b57efb0d209a"}
+{"path": "runs/20261117T081041Z_b1q-train-unrestricted_9d6914/checkpoints/best.pt", "bytes": 133819337, "sha256": "8eadb9f239f5e87b1a9f8bbd73606710b1f12397d66cccefb9d031373caa9f44"}

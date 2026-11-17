@@ -1,0 +1,7 @@
+{
+ "mode": "unrestricted",
+ "train_seed": 2,
+ "family": "queryonly",
+ "n_synthetic": 2519,
+ "n_physical": 3815
+}

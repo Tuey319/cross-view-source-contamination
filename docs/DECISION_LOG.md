@@ -452,3 +452,50 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - My call, under the user's delegation: the control is cheap, and without it the B1 claim cannot separate the restriction from the missing copy path.
   - Smoke (2 epochs, seed 0, tagged smoke; pipeline check, numbers carry no information): 07:31 to 07:36 UTC, passed. Runs `b1q-train-unrestricted_bc5a8c`, `b1-score_d399de`, `b1q-analyze_2a694d`, `b1q-decision_a3fe14`; executed copy `notebooks/b1q_smoke.ipynb`. The existing B1 smoke runs were cache hits (nothing retrained).
   - Checkpoint hashes: `runs/_hash_models.py` now also records `runs/*/checkpoints/best.pt` (the checkpoint that scoring loads) in `runs/_model_sha256.jsonl`. Until now only `model.pt` files were hashed, so the R1, S1 and B1 predictor checkpoints had no recorded hash. They are hashed as they exist today.
+
+### D040 — B1.4 result: without the copy path the unrestricted predictor leaks 5.1%, below the 10% threshold. Instrument check FAIL, H1-B2 not tested; the B1 leak is attributed to the residual path and D039's conclusion is limited (SYNTHETIC) (2026-11-17, 09:20 UTC)
+- B1.4 ran as registered: full run 07:38 to 08:31 UTC (`runs/_b1q_chain.done`, log `runs/_b1q.log`), no errors or warnings in the executed copy `notebooks/b1q_run.ipynb`. All B1 runs were cache hits (nothing retrained).
+  - Training, Q-unrestricted (120 epochs; seeds 0, 1, 2): `b1q-train-unrestricted_61baa4`, `_5bf613`, `_9d6914`; 966 to 981 s each; peak GPU 2.48 GB. Best validation loss 0.0865 to 0.0871, slightly lower than L-unrestricted (0.0888 to 0.0891), so the copy path does not help fit normal data.
+  - Scoring (family `queryonly`): `b1-score_ca2972`, `_27f6ab`, `_16cb16`. Analysis: `results/20261117T083041Z_b1q-analyze_4323bb/`. Decision and X1 to X4: `results/20261117T083109Z_b1q-decision_69932d/`.
+  - Code state: commit `dcedceb` plus the uncommitted run outputs (dirty-diff hash in each `run.json`).
+- **Synthetic defects and synthetic overlap (self-copy source), as B1. Not evidence about physical contamination.**
+- **Registered endpoints** (313 ids, 2,519 targets; seed-averaged; 95% id-cluster bootstrap):
+
+  | Arm | Source paths | TDE | SUP | SR = SUP / TDE | FAS |
+  |---|---|---|---|---|---|
+  | L-unrestricted (B1) | aligned query + copy path | 0.1114 [0.1072, 0.1160] | 0.0212 [0.0203, 0.0222] | 19.1% [18.2, 19.9] | 0.0006 [0.0005, 0.0008] |
+  | **Q-unrestricted (B1.4)** | aligned query | 0.1103 [0.1059, 0.1149] | 0.0057 [0.0053, 0.0060] | **5.14% [4.81, 5.51]** | 0.0006 [0.0004, 0.0008] |
+  | L-prototype (B1) | aligned query | 0.0950 [0.0911, 0.0993] | 0.0010 [0.0009, 0.0012] | 1.06% [0.90, 1.23] | 0.0002 [0.0001, 0.0004] |
+
+- **Instrument check: FAIL.** The lower bound of SR(Q-unrestricted), 4.81%, is below the registered 10%. The notebook also requires the TDE interval above 0 (the S1.4 ratio rule); it is (0.106 to 0.115).
+- **H1-B2: not tested (no material leak without the residual path).**
+- **Registered consequence, applied:** the B1 leak is attributed to the residual path. D039's conclusion is limited to: *a predictor restricted to normal prototypes, which cannot contain a copy path, leaks far less than an unrestricted predictor that has one.* D039's "the prototype restriction removes 94% of that leak" is to be read in this limited sense. It is not evidence that the output restriction itself stops a material leak.
+- Descriptive, as registered:
+  - What the copy path adds: SR(L-unrestricted) - SR(Q-unrestricted) = +0.139 [+0.133, +0.146], 77% of the B1 gap of 0.180.
+  - Output restriction with matched source paths: SR(L-prototype) - SR(Q-unrestricted) = -0.041 [-0.044, -0.038] (79% less); SUP -0.0047 [-0.0050, -0.0044]. The leak reduced here is below the materiality threshold.
+- **Cost** (registered, as B1.2): image AUROC on physical defects with no source, Q-unrestricted 0.792 and L-prototype 0.785; with A(t), 0.765 and 0.764. Within-NG-set gate statistic for Q-unrestricted: 0.0463 [0.0394, 0.0528] with A(t), 0.0441 [0.0374, 0.0506] with no source.
+- **Exploratory X1 to X4** (listed in the protocol before any B1.4 output but after B1's were known; not hypothesis tests):
+  - X1, SR per seed: Q-unrestricted 5.36%, 5.08%, 4.99%; L-unrestricted 19.05% to 19.10%; L-prototype 0.92% to 1.24%. The ordering holds in every seed.
+  - X2, source use (score units). TDE gain, how much a clean source sharpens the defect signal over no source: L-unrestricted 0.0107 [0.0097, 0.0118], Q-unrestricted 0.0101 [0.0090, 0.0111], L-prototype 0.0053 [0.0046, 0.0061]. Normal benefit: 0.0133, 0.0098, 0.0077.
+  - So, against Q-unrestricted, the prototype output gives up 0.0048 of TDE gain and removes 0.0047 of suppression. My reading: in this design it reduces useful and harmful source influence by about the same absolute amount. It does not selectively remove the harmful part.
+  - X3, physical defects. A(t) of a defective view shows the same physical defect, so this is a both-views case. AUROC change, A(t) minus none: L-unrestricted -0.058 [-0.067, -0.050]; Q-unrestricted -0.027 [-0.033, -0.020]; L-prototype -0.022 [-0.028, -0.016].
+  - L-prototype minus Q-unrestricted: with A(t) -0.002 [-0.006, +0.003]; with no source -0.007 [-0.010, -0.003]. So D039's physical-AUROC advantage of L-prototype with A(t) (0.764 against 0.732) also comes from the copy path.
+  - X4, within-NG-set statistic, A(t) minus none: L-unrestricted -0.0069 [-0.0099, -0.0042]; Q-unrestricted +0.0022 [+0.0001, +0.0044]; L-prototype +0.0043 [+0.0025, +0.0061].
+- **Leak by source path** (synthetic; summary across S1, B1 and B1.4):
+
+  | Source paths | Unrestricted output | Prototype output |
+  |---|---|---|
+  | cross-attention only (S1) | 0.30% | 0.02% |
+  | plus the position-matched query term | 5.1% | 1.06% |
+  | plus the copy path | 19.1% | not possible |
+
+  Only the copy path produced a material leak.
+- **Thesis consequence (my reading; state it as such).** No tested configuration, real or synthetic, shows a material leak that the normal-prototype output stops and that a predictor without a copy path does not already avoid. So the proposal's defence is not shown to be needed. The supported claim is the limited one above.
+- Not tested: higher-capacity or end-to-end predictors, which might learn an equivalent of the copy path when views are aligned.
+- Notes:
+  - The `queryonly`/prototype rows of the B1.4 analysis reuse the L-prototype score runs. Their point values are identical to the `leaky`/prototype rows; interval ends differ by at most 0.0004 because the bootstrap draws differ between the two rows.
+  - `runs/_b1_smoke.log` was overwritten by the B1 chain's own smoke step; the earlier version is in git history.
+  - Figure render `results/20261117T073920Z_figures_08b8ab/` predates the figure-6 label fix (its threshold label sits next to the panel title).
+  - Figure 6 now takes its title from the B1.4 decision when that exists (the limited conclusion above) instead of from D039's.
+  - `docs/LEDGER.md` was regenerated from all run directories; it had not been regenerated since J1. The ledger cell (`notebooks/realiad.ipynb`) now also marks runs whose config sets `smoke`, and lists `protocol`.
+  - My call, under the user's delegation: no further B1 arms. The registered rule has settled the question this control was built for.
