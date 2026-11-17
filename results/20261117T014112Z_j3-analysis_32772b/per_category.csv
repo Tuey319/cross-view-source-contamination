@@ -1,0 +1,2 @@
+category,polarity,n_test,auc_frozen_last,auc_frozen_d67,auc_adapted_last,j2c_check_ok,adapt_zstd,adapt_collapsed,adapt_run,adapted_minus_frozen_last,ci_lo_last,ci_hi_last,adapted_minus_frozen_d67,ci_lo_d67,ci_hi_d67
+eraser,black,3835,0.9482714435266252,0.9295107916305877,0.9274197843506466,True,1.0161150693893433,False,20261117T011606Z_j1-adapt-inv_489464,-0.020851659175978532,-0.029217742913483388,-0.012621580975868947,-0.0020910072799410484,-0.011612017236709687,0.006726507690044118

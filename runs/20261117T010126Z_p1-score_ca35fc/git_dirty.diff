@@ -1,0 +1,249 @@
+diff --git a/notebooks/figures.ipynb b/notebooks/figures.ipynb
+index e722127..c0de9c6 100644
+--- a/notebooks/figures.ipynb
++++ b/notebooks/figures.ipynb
+@@ -2,7 +2,7 @@
+  "cells": [
+   {
+    "cell_type": "markdown",
+-   "id": "8acefd3c",
++   "id": "db57dd41",
+    "metadata": {},
+    "source": [
+     "# Thesis figures from saved results\n",
+@@ -13,7 +13,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "b58339b5",
++   "id": "a02b46a3",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -33,14 +33,24 @@
+     "                     \"axes.axisbelow\": True, \"text.color\": INK})\n",
+     "\n",
+     "\n",
+-    "def newest(pattern, need):\n",
++    "def newest(pattern, need, ok=lambda run: True):\n",
+     "    for d in sorted(RESULTS.glob(pattern), reverse=True):\n",
+-    "        if (d / need).exists() and json.loads((d / \"end.json\").read_text()).get(\"status\") in (\"ok\", \"completed\"):\n",
++    "        if (d / need).exists() and (d / \"end.json\").exists() and json.loads((d / \"end.json\").read_text()).get(\"status\") in (\"ok\", \"completed\")                 and ok(json.loads((d / \"run.json\").read_text()) if (d / \"run.json\").exists() else {}):\n",
+     "            return d\n",
+     "    raise FileNotFoundError(pattern)\n",
+     "\n",
+     "\n",
+-    "IN = dict(j1=newest(\"*_j1-analysis_*\", \"primary.csv\"), m1=newest(\"*_m1-mechanism_*\", \"summary.csv\"), j2c=newest(\"*_j2c-analysis_*\", \"per_category.csv\"))\n",
++    "def optional(pattern, need, ok=lambda run: True):\n",
++    "    try:\n",
++    "        return newest(pattern, need, ok)\n",
++    "    except FileNotFoundError:\n",
++    "        return None\n",
++    "\n",
++    "\n",
++    "IN = dict(j1=newest(\"*_j1-analysis_*\", \"primary.csv\"), m1=newest(\"*_m1-mechanism_*\", \"summary.csv\"), j2c=newest(\"*_j2c-analysis_*\", \"per_category.csv\"),\n",
++    "          j3=optional(\"*_j3-analysis_*\", \"per_category.csv\", lambda r: not r.get(\"smoke\") and r.get(\"complete\")),\n",
++    "          p1=optional(\"*_p1-summary_*\", \"primary_all.csv\"))\n",
++    "IN = {k: v for k, v in IN.items() if v is not None}\n",
+     "rid = f\"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}_figures_{uuid.uuid4().hex[:6]}\"\n",
+     "OUT = RESULTS / rid; OUT.mkdir(parents=True)\n",
+     "print({k: v.name for k, v in IN.items()}, \"->\", OUT.name)"
+@@ -48,7 +58,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "f9f41144",
++   "id": "55adf002",
+    "metadata": {},
+    "source": [
+     "## Figure 1. JEPA-style adaptation of DINOv2 vs frozen DINOv2 (audiojack, kNN image AUROC, paired id-cluster bootstrap)"
+@@ -57,7 +67,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "8d9dbb1b",
++   "id": "25ab0152",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -86,7 +96,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "0e862f15",
++   "id": "72796809",
+    "metadata": {},
+    "source": [
+     "## Figure 2. Mechanism measures M1 (per-id means, 95% CI)"
+@@ -95,7 +105,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "212eec76",
++   "id": "5577fba9",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -115,7 +125,7 @@
+   },
+   {
+    "cell_type": "markdown",
+-   "id": "e59703fd",
++   "id": "f887d2e0",
+    "metadata": {},
+    "source": [
+     "## Figure 3. J2c: frozen I-JEPA ViT-H minus frozen DINOv2-B, 16 untouched categories (registered confirmatory test)"
+@@ -124,7 +134,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "07e94d9f",
++   "id": "c9cc5a62",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+@@ -148,10 +158,83 @@
+     "pd.concat([d67.assign(panel=\"d67\"), last.assign(panel=\"last\")]).to_csv(OUT / \"fig3_j2c_ijepa_vs_dinov2.csv\", index=False); plt.show()"
+    ]
+   },
++  {
++   "cell_type": "markdown",
++   "id": "8096ec08",
++   "metadata": {},
++   "source": [
++    "## Figure 4. J3: brief invariance adaptation (inv.short) minus frozen DINOv2-B, 16 untouched categories (drawn only when the complete J3 analysis exists)"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": null,
++   "id": "23a3277a",
++   "metadata": {},
++   "outputs": [],
++   "source": [
++    "if \"j3\" in IN:\n",
++    "    t3 = pd.read_csv(IN[\"j3\"] / \"per_category.csv\").sort_values(\"adapted_minus_frozen_last\").reset_index(drop=True)\n",
++    "    s3 = pd.read_csv(IN[\"j3\"] / \"category_level.csv\")\n",
++    "    fig, axs = plt.subplots(1, 2, figsize=(7.6, 5.0), sharey=True)\n",
++    "    for ax, ref, title in ((axs[0], \"last\", \"vs frozen last layer (primary)\"), (axs[1], \"d67\", \"vs frozen 2/3-depth layer (secondary)\")):\n",
++    "        for i, r in t3.iterrows():\n",
++    "            c = BLUE if r.polarity == \"black\" else ORANGE\n",
++    "            ax.plot([r[f\"ci_lo_{ref}\"], r[f\"ci_hi_{ref}\"]], [i, i], color=c, lw=2); ax.plot(r[f\"adapted_minus_frozen_{ref}\"], i, \"o\", ms=7, color=c, mec=SURF, mew=1)\n",
++    "        ax.axvline(0, color=INK2, lw=1); ax.set_title(title, loc=\"left\", fontsize=9); ax.grid(axis=\"y\", visible=False)\n",
++    "        ax.set_xlabel(\"Adapted minus frozen image AUROC (95% CI)\")\n",
++    "    axs[0].set_yticks(range(len(t3)), t3.category)\n",
++    "    axs[0].plot([], [], \"o\", color=BLUE, label=\"black background\"); axs[0].plot([], [], \"o\", color=ORANGE, label=\"white background\")\n",
++    "    axs[0].legend(loc=\"lower right\", frameon=False, fontsize=8)\n",
++    "    a = s3[(s3.reference == \"frozen_last\") & (s3.subset == \"all\")].iloc[0]\n",
++    "    verdict = json.loads((IN[\"j3\"] / \"run.json\").read_text())[\"H_J3\"]\n",
++    "    fig.suptitle(f\"Brief invariance adaptation vs frozen DINOv2-B (registered H-J3 {'supported' if verdict else 'not supported'})\", x=0.01, ha=\"left\", fontsize=10)\n",
++    "    fig.text(0.01, 0.01, f\"All 16 categories, primary: {a.mean_diff:+.3f} [{a.ci_lo:+.3f}, {a.ci_hi:+.3f}], {int(a.n_positive)} of {int(a.n_categories)} positive, \"\n",
++    "             f\"sign p = {a.sign_p:.3f}. kNN detector, 448 px object crop.\", fontsize=7, color=MUTED)\n",
++    "    fig.tight_layout(rect=(0, 0.03, 1, 0.96)); fig.savefig(OUT / \"fig4_j3_inv_short.png\", dpi=200); t3.to_csv(OUT / \"fig4_j3_inv_short.csv\", index=False); plt.show()\n",
++    "else:\n",
++    "    print(\"J3 not complete yet: figure 4 skipped\")"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "142432ab",
++   "metadata": {},
++   "source": [
++    "## Figure 5. P1: JEPA-style masked latent predictor on frozen DINOv2 features (drawn only when a P1 summary exists)"
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": null,
++   "id": "b10699aa",
++   "metadata": {},
++   "outputs": [],
++   "source": [
++    "if \"p1\" in IN:\n",
++    "    p1 = pd.read_csv(IN[\"p1\"] / \"primary_all.csv\")\n",
++    "    comps = [c for c in [\"kNN+WV minus kNN-b8\", \"kNN+WV minus kNN-last\", \"WV minus kNN-b8\", \"XV minus WV\", \"XV (all 4 sources) minus XV (no source)\"]\n",
++    "             if c in set(p1.comparison)]\n",
++    "    cats = sorted(p1.category.unique())\n",
++    "    fig, axs = plt.subplots(1, len(comps), figsize=(2.3 * len(comps) + 1.2, 0.45 * len(cats) + 1.4), sharey=True)\n",
++    "    axs = np.atleast_1d(axs)\n",
++    "    for ax, comp in zip(axs, comps):\n",
++    "        sub = p1[p1.comparison == comp].set_index(\"category\").reindex(cats)\n",
++    "        for i, (cat, r) in enumerate(sub.iterrows()):\n",
++    "            if pd.notna(r[\"diff\"]):\n",
++    "                ax.plot([r.ci_lo, r.ci_hi], [i, i], color=BLUE, lw=2); ax.plot(r[\"diff\"], i, \"o\", ms=7, color=BLUE)\n",
++    "        ax.axvline(0, color=INK2, lw=1); ax.set_title(comp.replace(\" minus \", \"\\nminus \"), loc=\"left\", fontsize=8); ax.grid(axis=\"y\", visible=False)\n",
++    "    axs[0].set_yticks(range(len(cats)), cats)\n",
++    "    fig.suptitle(\"P1: paired image-AUROC differences per category (95% id-cluster CI)\", x=0.01, ha=\"left\", fontsize=10)\n",
++    "    fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(OUT / \"fig5_p1.png\", dpi=200); p1.to_csv(OUT / \"fig5_p1.csv\", index=False); plt.show()\n",
++    "else:\n",
++    "    print(\"no P1 summary yet: figure 5 skipped\")"
++   ]
++  },
+   {
+    "cell_type": "code",
+    "execution_count": null,
+-   "id": "588e034c",
++   "id": "bd3bd2ec",
+    "metadata": {},
+    "outputs": [],
+    "source": [
+diff --git a/runs/_j3_train_bottle_cap.log b/runs/_j3_train_bottle_cap.log
+index 6cffd0c..d9a44f9 100644
+--- a/runs/_j3_train_bottle_cap.log
++++ b/runs/_j3_train_bottle_cap.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook jepa_adapt.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 60053 bytes to j3_exec\jepa_adapt_bottle_cap_inv.short.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index 08c4492..bc2d4af 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -662,3 +662,18 @@
+ {"run_id": "20261116T235905Z_j1-adapt-inv_007112", "utc": "2026-11-16T23:59:12.983188+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T234816Z_p1-train-wv_583129", "utc": "2026-11-17T00:01:20.723186+00:00", "name": "p1-train-wv", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 778.9, "peak_gpu_mb": 1657, "error": null}
+ {"run_id": "20261117T000120Z_p1-train-xv_964e70", "utc": "2026-11-17T00:01:36.111167+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T235905Z_j1-adapt-inv_007112", "utc": "2026-11-17T00:17:47.593868+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1114.6, "peak_gpu_mb": 1732, "error": null}
++{"run_id": "20261117T001917Z_j3_640e98", "utc": "2026-11-17T00:19:18.043636+00:00", "name": "j3", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T001917Z_j3_640e98", "utc": "2026-11-17T00:24:55.510348+00:00", "name": "j3", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 337.5, "peak_gpu_mb": 706, "error": null}
++{"run_id": "20261117T002548Z_j1-crops_9be21e", "utc": "2026-11-17T00:25:48.387887+00:00", "name": "j1-crops", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T002548Z_j1-crops_9be21e", "utc": "2026-11-17T00:25:49.996594+00:00", "name": "j1-crops", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 1.6, "peak_gpu_mb": 0, "error": null}
++{"run_id": "20261117T002550Z_j1-adapt-inv_2a990f", "utc": "2026-11-17T00:25:55.980990+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T002550Z_j1-adapt-inv_2a990f", "utc": "2026-11-17T00:44:43.389469+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 1127.4, "peak_gpu_mb": 1732, "error": null}
++{"run_id": "20261117T004517Z_j3_6987e4", "utc": "2026-11-17T00:45:17.694953+00:00", "name": "j3", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T004517Z_j3_6987e4", "utc": "2026-11-17T00:50:38.180816+00:00", "name": "j3", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 320.5, "peak_gpu_mb": 672, "error": null}
++{"run_id": "20261117T005131Z_j1-crops_10a628", "utc": "2026-11-17T00:51:31.743322+00:00", "name": "j1-crops", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T005131Z_j1-crops_10a628", "utc": "2026-11-17T00:51:33.248234+00:00", "name": "j1-crops", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 1.5, "peak_gpu_mb": 0, "error": null}
++{"run_id": "20261117T005133Z_j1-adapt-inv_126163", "utc": "2026-11-17T00:51:38.052556+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T000120Z_p1-train-xv_964e70", "utc": "2026-11-17T00:59:57.778462+00:00", "name": "p1-train-xv", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 3501.7, "peak_gpu_mb": 2845, "error": null}
++{"run_id": "20261117T005957Z_p1-score_7dbee8", "utc": "2026-11-17T01:00:00.116968+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "started"}
++{"run_id": "20261117T005957Z_p1-score_7dbee8", "utc": "2026-11-17T01:01:26.128114+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912", "git_dirty": true, "status": "completed", "seconds": 86.0, "peak_gpu_mb": 373, "error": null}
+ M notebooks/figures.ipynb
+ M runs/_j3_train_bottle_cap.log
+ M runs/ledger.jsonl
+?? notebooks/j3_exec/j3_bottle_cap.ipynb
+?? notebooks/j3_exec/j3_button_battery.ipynb
+?? notebooks/j3_exec/jepa_adapt_bottle_cap_inv.short.ipynb
+?? notebooks/j3_exec/jepa_adapt_button_battery_inv.short.ipynb
+?? results/20261117T002459Z_j3-analysis_786906/
+?? results/20261117T005042Z_j3-analysis_75c685/
+?? runs/20261116T235905Z_j1-adapt-inv_007112/end.json
+?? runs/20261116T235905Z_j1-adapt-inv_007112/history.json
+?? runs/20261116T235905Z_j1-adapt-inv_007112/metrics.json
+?? runs/20261117T000120Z_p1-train-xv_964e70/end.json
+?? runs/20261117T000120Z_p1-train-xv_964e70/history.json
+?? runs/20261117T000120Z_p1-train-xv_964e70/metrics.json
+?? runs/20261117T001917Z_j3_640e98/
+?? runs/20261117T002548Z_j1-crops_9be21e/
+?? runs/20261117T002550Z_j1-adapt-inv_2a990f/
+?? runs/20261117T004517Z_j3_6987e4/
+?? runs/20261117T005131Z_j1-crops_10a628/
+?? runs/20261117T005133Z_j1-adapt-inv_126163/
+?? runs/20261117T005957Z_p1-score_7dbee8/
+?? runs/_j3_chain.done
+?? runs/_j3_deleted.log
+?? runs/_j3_score_bottle_cap.log
+?? runs/_j3_score_button_battery.log
+?? runs/_j3_train_button_battery.log
+?? runs/_j3_train_end_cap.log

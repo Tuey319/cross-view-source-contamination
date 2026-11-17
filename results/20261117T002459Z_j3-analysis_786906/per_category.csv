@@ -1,0 +1,2 @@
+category,polarity,n_test,auc_frozen_last,auc_frozen_d67,auc_adapted_last,j2c_check_ok,adapt_zstd,adapt_collapsed,adapt_run,adapted_minus_frozen_last,ci_lo_last,ci_hi_last,adapted_minus_frozen_d67,ci_lo_d67,ci_hi_d67
+bottle_cap,black,3785,0.9385403341821384,0.9010043339726412,0.9385241095374155,True,1.011595606803894,False,20261116T235905Z_j1-adapt-inv_007112,-1.622464472295082e-05,-0.005401499125355383,0.005218178266655723,0.03751977556477426,0.029991087103087847,0.04502859334530205

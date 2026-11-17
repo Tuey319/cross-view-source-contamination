@@ -1,0 +1,2 @@
+category,polarity,n_test,auc_frozen_last,auc_frozen_d67,auc_adapted_last,j2c_check_ok,adapt_zstd,adapt_collapsed,adapt_run,adapted_minus_frozen_last,ci_lo_last,ci_hi_last,adapted_minus_frozen_d67,ci_lo_d67,ci_hi_d67
+button_battery,white,3790,0.8923950652297221,0.8639032898468519,0.8836297504254113,True,1.0136911869049072,False,20261117T002550Z_j1-adapt-inv_2a990f,-0.008765314804310864,-0.018576602237387423,0.0018267633280249593,0.019726460578559313,0.010159688810572354,0.028944780365196234

@@ -1,0 +1,2 @@
+category,polarity,n_test,auc_frozen_last,auc_frozen_d67,auc_adapted_last,j2c_check_ok,adapt_zstd,adapt_collapsed,adapt_run,adapted_minus_frozen_last,ci_lo_last,ci_hi_last,adapted_minus_frozen_d67,ci_lo_d67,ci_hi_d67
+fire_hood,black,3770,0.867660544842363,0.8516711049892868,0.8337378328741966,True,1.0131077766418457,False,20261117T014159Z_j1-adapt-inv_005ad2,-0.03392271196816643,-0.04353574471208016,-0.023520515455996933,-0.017933272115090215,-0.03136063503322622,-0.003896799102385418

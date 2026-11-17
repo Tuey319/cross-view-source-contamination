@@ -1,0 +1,33 @@
+{
+ "run_id": "20261117T011024Z_j3_0893e3",
+ "name": "j3",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-17T01:10:25.067815+00:00",
+ "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "484d4a7923446e9756c74eb3ea533d3e43d2d85f7395b480a198504289595310",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "protocol": "J3",
+  "category": "end_cap",
+  "release": "realiad_256",
+  "polarity": "white",
+  "adapt_run": "20261117T005133Z_j1-adapt-inv_126163",
+  "encoder_sha256": "9f6512e6b954bb5c179d3820cdfe3380a3936c4df7fcb545dad4000276ccd6de",
+  "frozen": "facebook/dinov2-base",
+  "res": 448,
+  "bank": "10% patches rng 0",
+  "score": "object top-1%",
+  "smoke": false,
+  "n_train": 770,
+  "n_test": 3805
+ }
+}

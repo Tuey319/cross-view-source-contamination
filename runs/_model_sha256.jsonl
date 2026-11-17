@@ -1,3 +1,5 @@
 {"path": "runs/20261116T182739Z_p1-train-wv_69f729/model.pt", "bytes": 48156250, "sha256": "8550cc35b776cae60c338ca4b82a4b0f437346438b39f89f0b7d760f35a8094c"}
 {"path": "runs/20261116T182802Z_p1-train-xv_bf676c/model.pt", "bytes": 48156250, "sha256": "1c6acd8b632349882f7649fefed4fc7c3567f14698d81d13f40ecc02da17117f"}
 {"path": "runs/20261116T234816Z_p1-train-wv_583129/model.pt", "bytes": 48156250, "sha256": "6e40426f2488a1c192ca32e98182e457526a0fb851eb99712dca0515cd4b6dc7"}
+{"path": "runs/20261117T000120Z_p1-train-xv_964e70/model.pt", "bytes": 48156250, "sha256": "65988d35f3ff81cd9874ef1f57a7ebefa0a308658e1443888ad1beb61a7f91a8"}
+{"path": "runs/20261117T011454Z_p1-train-wv_c28172/model.pt", "bytes": 48156250, "sha256": "7a8f7d48773725ee9dc8d9b98064abf1f71c5f22233e4b3216bd6ef8f148c09b"}

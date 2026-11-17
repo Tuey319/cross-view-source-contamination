@@ -1,0 +1,25 @@
+{
+ "run_id": "20261117T014156Z_j1-crops_9ae82a",
+ "name": "j1-crops",
+ "command": "notebooks/realiad.ipynb",
+ "start_utc": "2026-11-17T01:41:56.440759+00:00",
+ "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912",
+ "git_dirty": true,
+ "git_dirty_diff_sha256": "ce76c52dbf7e65c72910c9da1b90d136c6caf47afcead56139ab98d2d1b0d8d7",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+ "numpy": "2.4.6",
+ "transformers": "5.6.2",
+ "sklearn": "1.8.0",
+ "scipy": "1.17.1",
+ "config": {
+  "category": "fire_hood",
+  "release": "realiad_256",
+  "res": 448,
+  "n": 900,
+  "boxes_sha": "71a52a3935106a2992316e9004997e05b6006176e7f57de11df2117dd5d67973"
+ }
+}

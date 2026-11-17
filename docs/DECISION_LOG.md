@@ -307,3 +307,62 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - Reason: B1's secondary check loads about 6 GB of test tokens into RAM, and 8.4 of 31.6 GB was free with P1 and J3 running.
   - The smoke was not run now because of GPU memory (about 3 GB more on top of 5.5 GB risks paging, D032).
 - `runs/*/model.pt` (P1 predictor weights, 48 MB each) is now gitignored. Hashes go in `runs/_model_sha256.jsonl` (`runs/_hash_models.py`). The two smoke-run weights committed earlier stay in history.
+
+### D037 — J3 stopped early for futility (H-J3 can no longer be supported); P1 audiojack result; P1 seed rule; J3 cleanup was a no-op (2026-11-17, 02:25 UTC)
+- **J3 interim, 5 of 16 categories** (J2c list order, alphabetical). Each value is adapted inv.short minus frozen DINOv2-B last-layer kNN, image AUROC, with a paired id-cluster bootstrap 95% CI:
+
+  | Category | Difference [95% CI] |
+  |---|---|
+  | bottle_cap | -0.00002 [-0.005, +0.005] |
+  | button_battery | -0.009 [-0.019, +0.002] |
+  | end_cap | -0.081 [-0.094, -0.067] |
+  | eraser | -0.021 [-0.029, -0.013] |
+  | fire_hood | -0.034 [-0.044, -0.024] |
+
+  - Mean -0.029. Per-category outputs: `results/20261117T0*_j3-analysis_*/`.
+  - All 5 J2c reproducibility checks pass (within 0.002; bottle_cap matches exactly). No collapse: feature std 1.008 to 1.016.
+  - bottle_cap's near-zero difference is not a loading bug:
+    - the adapted weights load and change the scores (max |score difference| 0.40, correlation 0.94);
+    - the largest weight change is 0.041 over 74 tensors, against 0.042 for the audiojack inv.short run.
+- **Futility.** H-J3 needs a one-sided sign test with p < 0.05 over 16 categories, which means at least 12 positive differences (P(X >= 12) = 0.038; P(X >= 11) = 0.105).
+  - All 5 completed differences are non-positive under the registered count (difference > 0), so at most 11 of 16 can be positive.
+  - **H-J3 therefore cannot be supported, whatever the other categories show.**
+  - Even if bottle_cap's -0.00002 were counted in favour, all 11 remaining categories would have to be positive, while 3 of the 5 seen are significantly negative.
+- **Decision (mine, under the user's delegation).** This is a deviation from J3.1, which lists 16 categories and has no stopping rule.
+  - Stop J3 after the 6th category (mounts, which was mid-training). Score mounts, then run the registered analysis over the scored categories; it marks itself incomplete.
+  - Reason: the remaining ~4.5 h of shared GPU would only refine an estimate whose decision is already fixed. J3 also halves P1's speed and delays B1.
+  - Mechanics:
+    - At 02:23 UTC I stopped only the chain loop process (PID 34520, `bash runs/_j3_chain.sh`, identified by its command line). The running mounts training (PID 71280) continued.
+    - A replacement background job then scores mounts, runs the cleanup and runs the final analysis (`notebooks/j3_run.ipynb`). It writes `ALL ... stopped early` in `runs/_j3_chain.done`, which also releases the B1 waiter (B1 still waits for P1).
+  - The 10 remaining categories can be run later with `J3_CATS="<categories>" bash runs/_j3_chain.sh`.
+- **J3 conclusion: H-J3 NOT SUPPORTED** (to be confirmed by the 6-category analysis).
+  - The exploratory audiojack gain of inv.short (D035) did not replicate: 0 of 5 positive, 3 of 5 significantly negative.
+  - Brief invariance adaptation is not a route to beating frozen DINOv2.
+- **The J3 cleanup was a no-op.** The 1,220-step runs write no resume checkpoint: their `checkpoints/` directories are empty, as was the exploratory audiojack run `1d87aa`.
+  - `runs/_j3_deleted.log` therefore records `deleted: null` for every category.
+  - Each category keeps only its 108 MB `encoder.pt` (gitignored; sha256 in `metrics.json`).
+- **P1, audiojack** (1 of 5 categories; eval half, 2,215 images; `results/20261117T011120Z_p1-analyze_655d40/`).
+  - Image AUROC: kNN-b8 0.905, kNN-last 0.862, WV 0.856, XV 0.856, kNN+WV 0.911, kNN+XV 0.911.
+  - **H-P1a**, kNN+WV minus kNN-b8: +0.006 [-0.003, +0.015]. Not above 0.
+  - **H-P1b**, WV minus kNN-b8: -0.049 [-0.066, -0.032]. Below 0.
+  - **P1.5 comparisons against kNN-last:**
+    - kNN+WV +0.048 [+0.034, +0.063];
+    - kNN+XV +0.049 [+0.035, +0.064];
+    - WV -0.006 [-0.026, +0.014].
+  - **H-P1c:**
+    - XV minus WV: +0.00003 [-0.003, +0.002];
+    - XV with 4 sources minus XV with no source: +0.00008 [-0.0002, +0.0004].
+    - The cross-view predictor makes no measurable use of the other cameras.
+  - **H-P1d (E1 on XV):**
+    - suppression stratum +0.00003 [-0.00002, +0.00008] (61 ids, 316 targets);
+    - false-alarm stratum +0.00002 [-0.00002, +0.00007];
+    - clean camera-swap noise proxy 0.00048;
+    - 0.04% of XV's target-defect effect.
+    - Not material contamination.
+  - Every method passes the gate. Pixel AUROC: kNN-b8 0.973, WV 0.975, XV 0.975. AUPRO (FPR 30%): 0.906, 0.904, 0.906.
+  - Exploratory reading (one category): XV ignores its sources, so there is nothing for a source to contaminate. This is the same picture as R1 and the reason B1 forces a leak.
+- **P1 seeds (P1.4 rule).** Seeds 1 and 2 are due "if time allows" for audiojack: H-P1a's lower bound (-0.0027) is within 0.005 of 0.
+  - The 0.005 threshold was written for AUROC differences, while H-P1d is in score units (about 1e-4). Read literally, every category will be borderline on H-P1d, which would mean about 7 h of extra GPU.
+  - I do not reinterpret the rule. Seeds run after B1 (B1 is the thesis-central test): audiojack first, then the other categories as time permits.
+  - Fixed now, before any seed-1/2 output: the P1.3 rules are evaluated on the predictor score averaged per image over seeds 0 to 2, then z-standardised and fused exactly as in P1.1. Per-seed results are reported alongside.
+- **Chain logs.** `runs/_j3_train_bottle_cap.log` and `runs/_p1_audiojack.log` were committed while their runs were still writing (fdd84d5). The later changes only append to them; no run was overwritten.

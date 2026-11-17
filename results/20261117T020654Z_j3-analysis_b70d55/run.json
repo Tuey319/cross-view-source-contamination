@@ -1,0 +1,14 @@
+{
+ "run_id": "20261117T020654Z_j3-analysis_b70d55",
+ "notebook": "notebooks/j3_confirm.ipynb",
+ "git_commit": "fdd84d5b3e7641091152cf643934ef2722de6912",
+ "audit": "20261116T181017Z_bg-audit_49c36f",
+ "git_dirty": true,
+ "categories": [
+  "fire_hood"
+ ],
+ "smoke": false,
+ "complete": false,
+ "H_J3": false,
+ "H_J3_both_layers": false
+}

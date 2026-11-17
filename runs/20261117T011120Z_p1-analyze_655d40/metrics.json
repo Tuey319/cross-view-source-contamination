@@ -1,0 +1,206 @@
+{
+ "primary": [
+  {
+   "category": "audiojack",
+   "comparison": "WV minus kNN-b8",
+   "auroc_a": 0.85575732302171,
+   "auroc_b": 0.904585892283974,
+   "diff": -0.04882856926226398,
+   "ci_lo": -0.06563243202139386,
+   "ci_hi": -0.03163736854570258,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "XV minus kNN-b8",
+   "auroc_a": 0.8557920742032502,
+   "auroc_b": 0.904585892283974,
+   "diff": -0.048793818080723805,
+   "ci_lo": -0.06581606260721276,
+   "ci_hi": -0.031907874416943253,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "XV-nosrc minus kNN-b8",
+   "auroc_a": 0.8557112889890204,
+   "auroc_b": 0.904585892283974,
+   "diff": -0.048874603294953634,
+   "ci_lo": -0.06597904196457412,
+   "ci_hi": -0.03205483264330844,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "kNN+WV minus kNN-b8",
+   "auroc_a": 0.9105612902526997,
+   "auroc_b": 0.904585892283974,
+   "diff": 0.005975397968725704,
+   "ci_lo": -0.002670635864489634,
+   "ci_hi": 0.014886867787283514,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "kNN+XV minus kNN-b8",
+   "auroc_a": 0.9114702367412959,
+   "auroc_b": 0.904585892283974,
+   "diff": 0.006884344457321889,
+   "ci_lo": -0.0015852166958251754,
+   "ci_hi": 0.015676062994244094,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "kNN-last minus kNN-b8",
+   "auroc_a": 0.8622029902263431,
+   "auroc_b": 0.904585892283974,
+   "diff": -0.042382902057630956,
+   "ci_lo": -0.05325579032522522,
+   "ci_hi": -0.031542296897245733,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "XV minus WV",
+   "auroc_a": 0.8557920742032502,
+   "auroc_b": 0.85575732302171,
+   "diff": 3.4751181540171316e-05,
+   "ci_lo": -0.0025877857810983423,
+   "ci_hi": 0.002413710618091552,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "XV (all 4 sources) minus XV (no source)",
+   "auroc_a": 0.8557920742032502,
+   "auroc_b": 0.8557112889890204,
+   "diff": 8.07852142298282e-05,
+   "ci_lo": -0.00019043768450778266,
+   "ci_hi": 0.00038172584578927967,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "kNN+WV minus kNN-last",
+   "auroc_a": 0.9105612902526997,
+   "auroc_b": 0.8622029902263431,
+   "diff": 0.04835830002635666,
+   "ci_lo": 0.03422781419868275,
+   "ci_hi": 0.06317726610493782,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "WV minus kNN-last",
+   "auroc_a": 0.85575732302171,
+   "auroc_b": 0.8622029902263431,
+   "diff": -0.006445667204633021,
+   "ci_lo": -0.025947961406611743,
+   "ci_hi": 0.013947070215353909,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "kNN+XV minus kNN-last",
+   "auroc_a": 0.9114702367412959,
+   "auroc_b": 0.8622029902263431,
+   "diff": 0.049267246514952845,
+   "ci_lo": 0.03523476998039383,
+   "ci_hi": 0.06406142680677902,
+   "n_eval_images": 2215
+  },
+  {
+   "category": "audiojack",
+   "comparison": "XV minus kNN-last",
+   "auroc_a": 0.8557920742032502,
+   "auroc_b": 0.8622029902263431,
+   "diff": -0.00641091602309285,
+   "ci_lo": -0.02662743473349723,
+   "ci_hi": 0.013761447996149567,
+   "n_eval_images": 2215
+  }
+ ],
+ "gates": [
+  {
+   "method": "kNN-b8",
+   "n_ids": 79,
+   "within_set_diff": 0.059508552811463514,
+   "ci_lo": 0.05157236734938279,
+   "ci_hi": 0.06710240011962729,
+   "gate": "PASS"
+  },
+  {
+   "method": "WV",
+   "n_ids": 79,
+   "within_set_diff": 0.0754964805736027,
+   "ci_lo": 0.06409584437634498,
+   "ci_hi": 0.0859945612157919,
+   "gate": "PASS"
+  },
+  {
+   "method": "XV",
+   "n_ids": 79,
+   "within_set_diff": 0.07765452202498577,
+   "ci_lo": 0.06606084490018084,
+   "ci_hi": 0.0884136868069674,
+   "gate": "PASS"
+  },
+  {
+   "method": "XV-nosrc",
+   "n_ids": 79,
+   "within_set_diff": 0.0775857571061863,
+   "ci_lo": 0.06602049638365254,
+   "ci_hi": 0.08834458057540723,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN+WV",
+   "n_ids": 79,
+   "within_set_diff": 2.9371395940520086,
+   "ci_lo": 2.5791046912981597,
+   "ci_hi": 3.2728856042077807,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN+XV",
+   "n_ids": 79,
+   "within_set_diff": 2.918138286255505,
+   "ci_lo": 2.5660368633686637,
+   "ci_hi": 3.2456794679121708,
+   "gate": "PASS"
+  },
+  {
+   "method": "kNN-last",
+   "n_ids": 79,
+   "within_set_diff": 0.08852126930857342,
+   "ci_lo": 0.07785059154284502,
+   "ci_hi": 0.09855175106697775,
+   "gate": "PASS"
+  }
+ ],
+ "e1": [
+  {
+   "stratum": "defective target (suppression)",
+   "n_ids": 61,
+   "n_targets": 316,
+   "mean": 3.060338123802746e-05,
+   "ci_lo": -2.0992568919680715e-05,
+   "ci_hi": 8.1182229126594e-05,
+   "wilcoxon_p": 0.25492430246036146,
+   "noise": 0.00047668877649469587,
+   "pct_of_tde": 0.03940965759621913
+  },
+  {
+   "stratum": "defect-free target in NG set (false alarm)",
+   "n_ids": 79,
+   "n_targets": 706,
+   "mean": 2.422639276912748e-05,
+   "ci_lo": -1.7924017442483428e-05,
+   "ci_hi": 6.729766856903096e-05,
+   "wilcoxon_p": 0.2911477912449021,
+   "noise": 0.00047668877649469587,
+   "pct_of_tde": 0.031197658729175494
+  }
+ ]
+}

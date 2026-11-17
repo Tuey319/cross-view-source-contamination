@@ -1,6 +1,6 @@
 # Status report
 
-Last updated 2026-11-17 (00:05 UTC). Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 and I-JEPA ViT-H/14; M2AD Tube; Real-IAD 5 categories).
+Last updated 2026-11-17 (02:30 UTC). Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 and I-JEPA ViT-H/14; M2AD Tube; Real-IAD 5 categories).
 
 ## Headline (2026-11-16; D023, D024)
 
@@ -30,11 +30,12 @@ The advisor suggested a JEPA approach; the user asked for a JEPA or own method t
 | Diagnosis (exploratory, D035) | Is the damage from VIC or from training length? | Removing VIC is worse (0.595, 0.629). Short JEPA is bad (0.683). **Short invariance (10% of steps) beats frozen: 0.891, +0.022 [+0.011, +0.033]**: 1 of 4 variants, development category, noticed after the fact | same as J1 |
 | J2 (registered, D029) | Does frozen I-JEPA ViT-H beat frozen DINOv2-B (validation-selected layer, 5 categories)? | **No** (0 of 5 above, 3 below). Exploratory pattern: I-JEPA wins at 2/3 depth on black backgrounds | `results/20261116T175136Z_j2-analysis_949a8f/` |
 | J2c (registered, D033) | Does that black-background pattern hold on 16 untouched categories, with DINOv2-L as a size control? | **No.** Black: -0.006 [-0.032, +0.023] vs DINOv2-B and -0.009 [-0.034, +0.018] vs DINOv2-L; 4 of 12 positive. At the last layer I-JEPA loses in 15 of 16 | `results/20261116T233759Z_j2c-analysis_e3e0ae/` |
-| P1 (registered; **running**) | Does a frozen-DINOv2 masked latent predictor (JEPA-style scorer, within-view WV and cross-view XV), alone or fused with kNN, beat DINOv2 kNN? Does XV show contamination? | Started 2026-11-16 23:48 UTC; 5 categories, about 1.5 h each. Must beat both kNN-b8 and kNN-last (P1.5 addendum) | `runs/_p1_chain.done`; summary notebook `notebooks/p1_summary.ipynb` |
-| J3 (registered; **running**) | Does the short-invariance gain replicate on the 16 J2c categories? | Started 2026-11-16 23:59 UTC, alongside P1; about 20 to 30 min per category | `runs/_j3_chain.done`; `notebooks/j3_confirm.ipynb` |
+| P1 (registered; **running**, 1 of 5 done) | Does a frozen-DINOv2 masked latent predictor (JEPA-style scorer, within-view WV and cross-view XV), alone or fused with kNN, beat DINOv2 kNN? Does XV show contamination? | **audiojack (D037):** fusion kNN+WV +0.006 [-0.003, +0.015] vs kNN-b8 (not above 0); +0.048 [+0.034, +0.063] vs kNN-last. WV alone -0.049 vs kNN-b8. Sources add nothing (+0.00008); E1 contamination 0.04% of the target-defect effect, below noise. Must beat **both** kNN-b8 and kNN-last in at least 3 of 5 categories (P1.5) | `results/20261117T011120Z_p1-analyze_655d40/`; `runs/_p1_chain.done`; `notebooks/p1_summary.ipynb` |
+| J3 (registered; **stopped early for futility**, D037) | Does the short-invariance gain replicate on the 16 J2c categories? | **No.** 0 of 5 positive, 3 significantly negative (end_cap -0.081, fire_hood -0.034, eraser -0.021); mean -0.029. The sign test can no longer reach p < 0.05, so H-J3 cannot be supported. Stopped after the 6th category (mounts) | `results/*_j3-analysis_*/`; `runs/_j3_chain.done`; `notebooks/j3_confirm.ipynb` |
 
 **Verified so far:**
-- Frozen DINOv2 is not beaten by any JEPA variant, whether adapted DINOv2 (J1) or frozen I-JEPA (J2, J2c), under registered rules. This includes 16 categories never used in development.
+- Frozen DINOv2 is not beaten by any JEPA variant, whether adapted DINOv2 (J1, J3) or frozen I-JEPA (J2, J2c), under registered rules. This includes 16 categories never used in development.
+- The one exploratory win (short invariance adaptation on audiojack, +0.022) did not replicate on new categories (J3).
 - The J2 to J2c sequence (an exploratory subgroup pattern that failed its registered confirmation) is a negative result worth reporting.
 - The general risk of collapse when adapting pretrained features is known prior art (PANDA, CVPR 2021; Mean-Shifted Contrastive, AAAI 2023; LITERATURE_LOG). The predictive vs invariance comparison under the same budget, and the cross-view case, are not found in this screen.
 
@@ -42,7 +43,10 @@ Figures (reproducible from saved CSVs): `notebooks/figures.ipynb` writes `result
 
 ## To-do (agreed with the user 2026-11-16)
 
-GPU work order: P1 and J3 (running together), then B1 (registered, built, queued automatically: smoke, then full run; `runs/_b1_chain.done`).
+GPU work order:
+1. P1 (running; alone once the last J3 category is scored, about 02:40 UTC; expected to finish about 05:30 UTC).
+2. B1 (registered, built, queued automatically: smoke, then full run; `runs/_b1_chain.done`; expected about 08:00 UTC).
+3. P1 seeds 1 and 2 (P1.4, if time allows; D037).
 
 1. **B1, a predictor that can leak** (protocol B1 registered 2026-11-17; `notebooks/b1_leaky.ipynb`) (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`). The user approved the draft on 2026-11-16 with the proposed thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 threshold = at least half of the leak removed. Register the protocol before running. About 2.5 h of GPU.
 2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h.
