@@ -1,6 +1,6 @@
 # Status report
 
-Last updated 2026-11-16. Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 and I-JEPA ViT-H/14; M2AD Tube; Real-IAD 5 categories).
+Last updated 2026-11-17 (00:05 UTC). Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 and I-JEPA ViT-H/14; M2AD Tube; Real-IAD 5 categories).
 
 ## Headline (2026-11-16; D023, D024)
 
@@ -19,9 +19,30 @@ Last updated 2026-11-16. Everything here is a **PILOT** (frozen DINOv2 ViT-B/14 
 
 Per-category notebooks: `notebooks/realiad_<category>.ipynb` (Findings cell 10 in each); stress test `notebooks/stress.ipynb`; cross-category `notebooks/summary.ipynb`.
 
+## J. JEPA track: can JEPA (or anything) beat frozen DINOv2? (2026-11-16 to 17; D025 to D035)
+
+The advisor suggested a JEPA approach; the user asked for a JEPA or own method that beats DINOv2. Every step was registered in `docs/PROTOCOL.md` before its outputs. kNN image AUROC throughout; paired id-cluster bootstrap 95% CIs.
+
+| Step | Question | Result | Where |
+|---|---|---|---|
+| J1 (registered, D028) | Does adapting DINOv2's last 4 blocks with a JEPA objective beat frozen DINOv2 (audiojack 0.868)? | **No.** Within-view JEPA 0.773 (-0.095 [-0.111, -0.080]); invariance control 0.678; cross-view JEPA **0.304 (below chance)** | `results/20261116T234801Z_j1-analysis_86a937/` |
+| M1 (registered, D030) | Why does adaptation hurt? | Local defect contrast collapses: 4.97 frozen → 1.78 JEPA → 0.47 cross-view JEPA. The view-invariance explanation is not supported (untestable with R; R_xcam unchanged) | `results/20261116T180106Z_m1-mechanism_91fce2/` |
+| Diagnosis (exploratory, D035) | Is the damage from VIC or from training length? | Removing VIC is worse (0.595, 0.629). Short JEPA is bad (0.683). **Short invariance (10% of steps) beats frozen: 0.891, +0.022 [+0.011, +0.033]**: 1 of 4 variants, development category, noticed after the fact | same as J1 |
+| J2 (registered, D029) | Does frozen I-JEPA ViT-H beat frozen DINOv2-B (validation-selected layer, 5 categories)? | **No** (0 of 5 above, 3 below). Exploratory pattern: I-JEPA wins at 2/3 depth on black backgrounds | `results/20261116T175136Z_j2-analysis_949a8f/` |
+| J2c (registered, D033) | Does that black-background pattern hold on 16 untouched categories, with DINOv2-L as a size control? | **No.** Black: -0.006 [-0.032, +0.023] vs DINOv2-B and -0.009 [-0.034, +0.018] vs DINOv2-L; 4 of 12 positive. At the last layer I-JEPA loses in 15 of 16 | `results/20261116T233759Z_j2c-analysis_e3e0ae/` |
+| P1 (registered; **running**) | Does a frozen-DINOv2 masked latent predictor (JEPA-style scorer, within-view WV and cross-view XV), alone or fused with kNN, beat DINOv2 kNN? Does XV show contamination? | Started 2026-11-16 23:48 UTC; 5 categories, about 1.5 h each. Must beat both kNN-b8 and kNN-last (P1.5 addendum) | `runs/_p1_chain.done`; summary notebook `notebooks/p1_summary.ipynb` |
+| J3 (registered; **running**) | Does the short-invariance gain replicate on the 16 J2c categories? | Started 2026-11-16 23:59 UTC, alongside P1; about 20 to 30 min per category | `runs/_j3_chain.done`; `notebooks/j3_confirm.ipynb` |
+
+**Verified so far:**
+- Frozen DINOv2 is not beaten by any JEPA variant, whether adapted DINOv2 (J1) or frozen I-JEPA (J2, J2c), under registered rules. This includes 16 categories never used in development.
+- The J2 to J2c sequence (an exploratory subgroup pattern that failed its registered confirmation) is a negative result worth reporting.
+- The general risk of collapse when adapting pretrained features is known prior art (PANDA, CVPR 2021; Mean-Shifted Contrastive, AAAI 2023; LITERATURE_LOG). The predictive vs invariance comparison under the same budget, and the cross-view case, are not found in this screen.
+
+Figures (reproducible from saved CSVs): `notebooks/figures.ipynb` writes `results/<UTC>_figures_<id>/`.
+
 ## To-do (agreed with the user 2026-11-16)
 
-GPU work runs in this order after the queued J1 runs (A-xjepa evaluation, I-JEPA ViT-H memory probe, D026 diagnosis variants):
+GPU work order: P1 and J3 (running), then B1.
 
 1. **B1, a predictor that can leak** (`docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`). The user approved the draft on 2026-11-16 with the proposed thresholds: instrument check SR(L-unrestricted) > 10%; practical H1 threshold = at least half of the leak removed. Register the protocol before running. About 2.5 h of GPU.
 2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h.

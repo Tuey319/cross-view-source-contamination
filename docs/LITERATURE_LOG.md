@@ -55,6 +55,8 @@ Search log (queries and outcome) is at the bottom. This is a focused screen, not
 | The JEPA Predictor | arXiv:2607.16274 | A frozen JEPA predictor reused to complete masked features of other encoders (CLIP, DINOv2, MAE via linear projection). Not anomaly detection. | search result |
 | SubspaceAD | (2025, venue unverified) | Training-free frozen DINOv2 patch features with a normal-subspace residual. | search result |
 | SwinAD | arXiv:2607.14534 | Critique: Dinomaly's maps are broad (high P-AUROC, lower AP/F1). | search result |
+| PANDA | Reiss, T., Cohen, N., Bergman, L., Hoshen, Y. "PANDA: Adapting Pretrained Features for Anomaly Detection and Segmentation." CVPR 2021, pp. 2806-2814, DOI 10.1109/CVPR46437.2021.00283; arXiv:2010.05903; code github.com/talreiss/PANDA | **Prior art for D035/J3.** Adapting pretrained features to normal data improves AD, but naive adaptation leads to "catastrophic collapse" (feature deterioration). Their fixes are learned early stopping and elastic (EWC-style) regularisation. A short-helps, long-hurts adaptation pattern is therefore expected, not new. | search result (CVF open-access page and arXiv listed; paper text not opened) |
+| Mean-Shifted Contrastive | Reiss, T., Hoshen, Y. "Mean-Shifted Contrastive Loss for Anomaly Detection." AAAI 2023; arXiv:2106.03844 (v1 June 2021, revised Nov 2022) | Same phenomenon: during adaptation feature quality first improves and then degrades. The standard contrastive loss collapses quickly; their mean-shifted loss degrades more slowly; early stopping near about 25 iterations is close to optimal (search-result summary). Mostly semantic one-class benchmarks (CIFAR-10), not multi-view IAD. | search result |
 
 ## C. Novelty position after this screen
 
@@ -63,8 +65,8 @@ Search log (queries and outcome) is at the bottom. This is a focused screen, not
 - **Update 2026-11-16:** PAR now read in full; it tests missing views, not defective ones, and does not cite GLAD. Five further searches (rows 10 to 14) found no source-swap or defective-source-view study. The hedged claim stands: *in this screen, no prior work holds a target view fixed and swaps a clean source view for a defective one.* Still a limited screen (not systematic); GLAD, GeoMAD, VSAD, MATCH, Multi-Flow, MVMCAD not all read end to end.
 - **Update after the 2026-11-16 second screen:** masked feature prediction on frozen features (MMR, MFRNet) and cross-view-guided reconstruction (IMMoE, AAAI 2025 masked-view attention) exist. **P1's architectures are therefore not claimed as novel.** What remains unclaimed in this screen:
   - (i) the fixed-target clean-vs-defective source-swap measurement (R1, R2, S1, P1-E1);
-  - (ii) the finding that JEPA-style adaptation of DINOv2 on in-domain normals destroys defect sensitivity, worst for the cross-view objective (J1, M1);
-  - (iii) the frozen I-JEPA vs DINOv2 comparison by background type (J2, J2c, pending).
+  - (ii) the finding that JEPA-style adaptation of DINOv2 on in-domain normals destroys defect sensitivity, worst for the cross-view objective (J1, M1). The general risk of adaptation collapse is known (PANDA, Mean-Shifted Contrastive). What is unclaimed is the comparison of predictive (JEPA) vs invariance objectives under the same budget, and the cross-view case;
+  - (iii) the frozen I-JEPA vs DINOv2 comparison by background type (J2, J2c). **J2c result (D033): the J2 pattern did not replicate. This is a negative confirmatory result, not a contribution claim.**
 - **JEPA in IAD is not new:** EPAR (WACV 2027) already uses JEPA-style masked embedding prediction to adapt encoders for industrial AD. A JEPA-based contribution must therefore be framed as *cross-view* conditioned latent prediction (absent from EPAR) and compared against EPAR-style within-image adaptation, not claimed as the first JEPA anomaly detector.
 - Reference-based / few-shot AD with a defective reference: one query found no paper testing it directly (closest: adversarial robustness of the support set, arXiv:2510.13643; anomalous samples used deliberately, arXiv:2507.23712). Not conclusive.
 
@@ -88,3 +90,5 @@ Search log (queries and outcome) is at the bottom. This is a focused screen, not
 | 14 | 2026-11-16 web searches (extended): cross-view feature prediction with source defect propagation; defective reference image in reference-based AD | No direct match; Multi-Flow, MVEAD (epipolar fusion, mentions feature leakage; not verified) |
 | 15 | 2026-11-16 full text: PAR (arXiv HTML), EPAR (arXiv PDF) | see sections B and C |
 | 16 | 2026-11-16 venue pages: arXiv abs for GLAD, M2AD, PADFormer; M2AD GitHub README; ACM DL (403); CVF PIAD (403) | see "Venue checks" |
+| 17 | 2026-11-17 web search: PANDA (Reiss et al., CVPR 2021) | Authors, venue, pages, DOI and code confirmed via CVF open access, arXiv 2010.05903, GitHub |
+| 18 | 2026-11-17 web search: Mean-Shifted Contrastive Loss (Reiss and Hoshen) | arXiv 2106.03844; AAAI 2023 copy listed; catastrophic-collapse finding confirmed at search-summary level |

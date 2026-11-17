@@ -1,0 +1,32 @@
+{
+ "run_id": "20261116T234801Z_j1-analysis_86a937",
+ "notebook": "notebooks/j1_analysis.ipynb",
+ "category": "audiojack",
+ "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49",
+ "git_dirty": true,
+ "analyses": {
+  "F0": "20261114T202516Z_riad-analyze_14f6c9",
+  "A-inv": "20261116T125926Z_riad-analyze_182c49",
+  "A-inv.novic": null,
+  "A-inv.short": null,
+  "A-jepa": "20261116T091416Z_riad-analyze_4a5814",
+  "A-jepa.novic": null,
+  "A-jepa.short": null,
+  "A-xjepa": "20261116T165827Z_riad-analyze_f15ce3"
+ },
+ "score_runs": {
+  "F0|knn": "20261114T175218Z_riad-knn_201536",
+  "A-inv|knn": "20261116T103731Z_riad-knn_acf4db",
+  "A-inv.novic|knn": "20261116T234644Z_riad-knn_29ff08",
+  "A-inv.short|knn": "20261116T181713Z_riad-knn_0cda67",
+  "A-jepa|knn": "20261116T065232Z_riad-knn_5785d1",
+  "A-jepa.novic|knn": "20261116T205207Z_riad-knn_f7442f",
+  "A-jepa.short|knn": "20261116T180228Z_riad-knn_4ac1a6",
+  "A-xjepa|knn": "20261116T151916Z_riad-knn_47709f",
+  "F0|unrestricted": "20261114T184328Z_riad-score_b730ea",
+  "A-inv|unrestricted": "20261116T112502Z_riad-score_bed7a2",
+  "A-jepa|unrestricted": "20261116T073954Z_riad-score_971437",
+  "A-xjepa|unrestricted": "20261116T160805Z_riad-score_46660e"
+ },
+ "n_boot": 2000
+}

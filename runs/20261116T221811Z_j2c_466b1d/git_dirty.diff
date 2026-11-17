@@ -1,0 +1,280 @@
+diff --git a/notebooks/j1_analysis_audiojack.ipynb b/notebooks/j1_analysis_audiojack.ipynb
+index 32f784e..92737fa 100644
+--- a/notebooks/j1_analysis_audiojack.ipynb
++++ b/notebooks/j1_analysis_audiojack.ipynb
+@@ -24,10 +24,10 @@
+    "id": "6c050137",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-16T17:00:06.831053Z",
+-     "iopub.status.busy": "2026-11-16T17:00:06.830053Z",
+-     "iopub.status.idle": "2026-11-16T17:00:10.886960Z",
+-     "shell.execute_reply": "2026-11-16T17:00:10.886960Z"
++     "iopub.execute_input": "2026-11-16T18:04:04.318806Z",
++     "iopub.status.busy": "2026-11-16T18:04:04.318806Z",
++     "iopub.status.idle": "2026-11-16T18:04:09.484914Z",
++     "shell.execute_reply": "2026-11-16T18:04:09.484377Z"
+     }
+    },
+    "outputs": [
+@@ -35,13 +35,7 @@
+      "name": "stdout",
+      "output_type": "stream",
+      "text": [
+-      "audiojack realiad_256 white background | encoder facebook/dinov2-base | python 3.11.9 | torch 2.11.0+cu128 | NVIDIA GeForce RTX 5070 Laptop GPU\n"
+-     ]
+-    },
+-    {
+-     "name": "stdout",
+-     "output_type": "stream",
+-     "text": [
++      "audiojack realiad_256 white background | encoder facebook/dinov2-base | python 3.11.9 | torch 2.11.0+cu128 | NVIDIA GeForce RTX 5070 Laptop GPU\n",
+       "dropped 58 training ids that occur in the test set; training sets 170, validation sets 19\n"
+      ]
+     },
+@@ -223,6 +217,11 @@
+        "      <td>20261116T091416Z_riad-analyze_4a5814</td>\n",
+        "    </tr>\n",
+        "    <tr>\n",
++       "      <th>A-jepa.short</th>\n",
++       "      <td>realiad_audiojack_256_adapt-jepa.short-2b0ce8_...</td>\n",
++       "      <td>NaN</td>\n",
++       "    </tr>\n",
++       "    <tr>\n",
+        "      <th>A-xjepa</th>\n",
+        "      <td>realiad_audiojack_256_adapt-xjepa-9402f8_448crop</td>\n",
+        "      <td>20261116T165827Z_riad-analyze_f15ce3</td>\n",
+@@ -232,11 +231,12 @@
+        "</div>"
+       ],
+       "text/plain": [
+-       "                                              feature set                              analysis\n",
+-       "F0                   realiad_audiojack_256_dinov2_448crop  20261114T202516Z_riad-analyze_14f6c9\n",
+-       "A-inv      realiad_audiojack_256_adapt-inv-206718_448crop  20261116T125926Z_riad-analyze_182c49\n",
+-       "A-jepa    realiad_audiojack_256_adapt-jepa-844f6a_448crop  20261116T091416Z_riad-analyze_4a5814\n",
+-       "A-xjepa  realiad_audiojack_256_adapt-xjepa-9402f8_448crop  20261116T165827Z_riad-analyze_f15ce3"
++       "                                                    feature set                              analysis\n",
++       "F0                         realiad_audiojack_256_dinov2_448crop  20261114T202516Z_riad-analyze_14f6c9\n",
++       "A-inv            realiad_audiojack_256_adapt-inv-206718_448crop  20261116T125926Z_riad-analyze_182c49\n",
++       "A-jepa          realiad_audiojack_256_adapt-jepa-844f6a_448crop  20261116T091416Z_riad-analyze_4a5814\n",
++       "A-jepa.short  realiad_audiojack_256_adapt-jepa.short-2b0ce8_...                                   NaN\n",
++       "A-xjepa        realiad_audiojack_256_adapt-xjepa-9402f8_448crop  20261116T165827Z_riad-analyze_f15ce3"
+       ]
+      },
+      "metadata": {},
+@@ -308,10 +308,10 @@
+    "id": "b34b2ab2",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-16T17:00:10.888967Z",
+-     "iopub.status.busy": "2026-11-16T17:00:10.888967Z",
+-     "iopub.status.idle": "2026-11-16T17:00:24.861863Z",
+-     "shell.execute_reply": "2026-11-16T17:00:24.861863Z"
++     "iopub.execute_input": "2026-11-16T18:04:09.485936Z",
++     "iopub.status.busy": "2026-11-16T18:04:09.485936Z",
++     "iopub.status.idle": "2026-11-16T18:04:21.000992Z",
++     "shell.execute_reply": "2026-11-16T18:04:21.000992Z"
+     }
+    },
+    "outputs": [
+@@ -391,6 +391,21 @@
+        "    <tr>\n",
+        "      <th>2</th>\n",
+        "      <td>knn</td>\n",
++       "      <td>A-jepa.short</td>\n",
++       "      <td>True</td>\n",
++       "      <td>3815</td>\n",
++       "      <td>315</td>\n",
++       "      <td>0.8683</td>\n",
++       "      <td>0.6829</td>\n",
++       "      <td>-0.1853</td>\n",
++       "      <td>-0.2044</td>\n",
++       "      <td>-0.1657</td>\n",
++       "      <td>False</td>\n",
++       "      <td>True</td>\n",
++       "    </tr>\n",
++       "    <tr>\n",
++       "      <th>3</th>\n",
++       "      <td>knn</td>\n",
+        "      <td>A-xjepa</td>\n",
+        "      <td>False</td>\n",
+        "      <td>3815</td>\n",
+@@ -404,7 +419,7 @@
+        "      <td>True</td>\n",
+        "    </tr>\n",
+        "    <tr>\n",
+-       "      <th>3</th>\n",
++       "      <th>4</th>\n",
+        "      <td>unrestricted</td>\n",
+        "      <td>A-inv</td>\n",
+        "      <td>False</td>\n",
+@@ -419,7 +434,7 @@
+        "      <td>True</td>\n",
+        "    </tr>\n",
+        "    <tr>\n",
+-       "      <th>4</th>\n",
++       "      <th>5</th>\n",
+        "      <td>unrestricted</td>\n",
+        "      <td>A-jepa</td>\n",
+        "      <td>False</td>\n",
+@@ -434,7 +449,7 @@
+        "      <td>True</td>\n",
+        "    </tr>\n",
+        "    <tr>\n",
+-       "      <th>5</th>\n",
++       "      <th>6</th>\n",
+        "      <td>unrestricted</td>\n",
+        "      <td>A-xjepa</td>\n",
+        "      <td>False</td>\n",
+@@ -453,13 +468,14 @@
+        "</div>"
+       ],
+       "text/plain": [
+-       "          model      arm  exploratory  n_images  n_ids  auroc_f0  auroc_arm    diff   ci_lo   ci_hi  beats_dinov2  inv_available\n",
+-       "0           knn    A-inv        False      3815    315    0.8683     0.6778 -0.1905 -0.2125 -0.1686         False           True\n",
+-       "1           knn   A-jepa        False      3815    315    0.8683     0.7733 -0.0949 -0.1107 -0.0796         False           True\n",
+-       "2           knn  A-xjepa        False      3815    315    0.8683     0.3045 -0.5638 -0.5897 -0.5373         False           True\n",
+-       "3  unrestricted    A-inv        False      3815    315    0.7734     0.5589 -0.2145 -0.2363 -0.1932         False           True\n",
+-       "4  unrestricted   A-jepa        False      3815    315    0.7734     0.6408 -0.1326 -0.1530 -0.1114         False           True\n",
+-       "5  unrestricted  A-xjepa        False      3815    315    0.7734     0.3681 -0.4054 -0.4312 -0.3804         False           True"
++       "          model           arm  exploratory  n_images  n_ids  auroc_f0  auroc_arm    diff   ci_lo   ci_hi  beats_dinov2  inv_available\n",
++       "0           knn         A-inv        False      3815    315    0.8683     0.6778 -0.1905 -0.2125 -0.1686         False           True\n",
++       "1           knn        A-jepa        False      3815    315    0.8683     0.7733 -0.0949 -0.1107 -0.0796         False           True\n",
++       "2           knn  A-jepa.short         True      3815    315    0.8683     0.6829 -0.1853 -0.2044 -0.1657         False           True\n",
++       "3           knn       A-xjepa        False      3815    315    0.8683     0.3045 -0.5638 -0.5897 -0.5373         False           True\n",
++       "4  unrestricted         A-inv        False      3815    315    0.7734     0.5589 -0.2145 -0.2363 -0.1932         False           True\n",
++       "5  unrestricted        A-jepa        False      3815    315    0.7734     0.6408 -0.1326 -0.1530 -0.1114         False           True\n",
++       "6  unrestricted       A-xjepa        False      3815    315    0.7734     0.3681 -0.4054 -0.4312 -0.3804         False           True"
+       ]
+      },
+      "metadata": {},
+@@ -535,10 +551,10 @@
+    "id": "17d2da38",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-16T17:00:24.864003Z",
+-     "iopub.status.busy": "2026-11-16T17:00:24.862963Z",
+-     "iopub.status.idle": "2026-11-16T17:00:24.940364Z",
+-     "shell.execute_reply": "2026-11-16T17:00:24.939762Z"
++     "iopub.execute_input": "2026-11-16T18:04:21.001996Z",
++     "iopub.status.busy": "2026-11-16T18:04:21.001996Z",
++     "iopub.status.idle": "2026-11-16T18:04:21.067160Z",
++     "shell.execute_reply": "2026-11-16T18:04:21.067160Z"
+     }
+    },
+    "outputs": [
+@@ -1034,10 +1050,10 @@
+    "id": "323b7128",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-11-16T17:00:24.941439Z",
+-     "iopub.status.busy": "2026-11-16T17:00:24.941439Z",
+-     "iopub.status.idle": "2026-11-16T17:00:25.242539Z",
+-     "shell.execute_reply": "2026-11-16T17:00:25.241455Z"
++     "iopub.execute_input": "2026-11-16T18:04:21.068163Z",
++     "iopub.status.busy": "2026-11-16T18:04:21.068163Z",
++     "iopub.status.idle": "2026-11-16T18:04:21.147270Z",
++     "shell.execute_reply": "2026-11-16T18:04:21.147270Z"
+     }
+    },
+    "outputs": [
+@@ -1045,7 +1061,7 @@
+      "name": "stdout",
+      "output_type": "stream",
+      "text": [
+-      "saved C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)\\results\\20261116T170024Z_j1-analysis_2a3ff3\n"
++      "saved C:\\Users\\tueyc\\CMKL\\Year 3\\[URD-401] - Honors Undergraduate Research Thesis (1)\\results\\20261116T180421Z_j1-analysis_dd1b37\n"
+      ]
+     }
+    ],
+diff --git a/runs/_j1_diag.done b/runs/_j1_diag.done
+index 9e66675..11ea600 100644
+--- a/runs/_j1_diag.done
++++ b/runs/_j1_diag.done
+@@ -2,3 +2,5 @@ train audiojack jepa.short 0 2026-11-16T17:58:48Z
+ eval audiojack jepa.short 0 20261116T175206Z_j1-adapt-jepa_2b0ce8 2026-11-16T18:03:07Z
+ train audiojack inv.short 0 2026-11-16T18:12:30Z
+ eval audiojack inv.short 0 20261116T180405Z_j1-adapt-inv_1d87aa 2026-11-16T18:18:12Z
++train audiojack jepa.novic 0 2026-11-16T20:46:56Z
++eval audiojack jepa.novic 0 20261116T181832Z_j1-adapt-jepa_500be3 2026-11-16T20:53:09Z
+diff --git a/runs/_j1_train_audiojack_jepa.novic.log b/runs/_j1_train_audiojack_jepa.novic.log
+index 6cffd0c..ef9f25a 100644
+--- a/runs/_j1_train_audiojack_jepa.novic.log
++++ b/runs/_j1_train_audiojack_jepa.novic.log
+@@ -1,3 +1,4 @@
+ [NbConvertApp] Converting notebook jepa_adapt.ipynb to notebook
+ C:\Users\tueyc\AppData\Roaming\Python\Python311\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+   self._get_loop()
++[NbConvertApp] Writing 269410 bytes to jepa_adapt_audiojack_jepa.novic.ipynb
+diff --git a/runs/ledger.jsonl b/runs/ledger.jsonl
+index fc28504..1c7de38 100644
+--- a/runs/ledger.jsonl
++++ b/runs/ledger.jsonl
+@@ -610,3 +610,32 @@
+ {"run_id": "20261116T183602Z_p1-score_a95049", "utc": "2026-11-16T18:51:59.157607+00:00", "name": "p1-score", "command": "notebooks/realiad.ipynb", "git_commit": "7d486c44cad9d9708d55ce0841e0837c3ec85d92", "git_dirty": true, "status": "completed", "seconds": 954.2, "peak_gpu_mb": 614, "error": null}
+ {"run_id": "20261116T185217Z_p1-analyze_73ae0a", "utc": "2026-11-16T18:52:18.145990+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "7d486c44cad9d9708d55ce0841e0837c3ec85d92", "git_dirty": true, "status": "started"}
+ {"run_id": "20261116T185217Z_p1-analyze_73ae0a", "utc": "2026-11-16T18:52:18.231009+00:00", "name": "p1-analyze", "command": "notebooks/realiad.ipynb", "git_commit": "7d486c44cad9d9708d55ce0841e0837c3ec85d92", "git_dirty": true, "status": "completed", "seconds": 0.1, "peak_gpu_mb": 18, "error": null}
++{"run_id": "20261116T184601Z_j2c_0ec456", "utc": "2026-11-16T19:07:14.469359+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "7d486c44cad9d9708d55ce0841e0837c3ec85d92", "git_dirty": true, "status": "completed", "seconds": 1269.1, "peak_gpu_mb": 2092, "error": null}
++{"run_id": "20261116T190714Z_j2c_50197c", "utc": "2026-11-16T19:07:15.797358+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T190714Z_j2c_50197c", "utc": "2026-11-16T19:26:06.329732+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1130.5, "peak_gpu_mb": 2071, "error": null}
++{"run_id": "20261116T192606Z_j2c_fc2b33", "utc": "2026-11-16T19:26:07.056058+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T192606Z_j2c_fc2b33", "utc": "2026-11-16T19:45:43.317814+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1176.3, "peak_gpu_mb": 2101, "error": null}
++{"run_id": "20261116T194543Z_j2c_8837b2", "utc": "2026-11-16T19:45:43.905511+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T194543Z_j2c_8837b2", "utc": "2026-11-16T20:04:51.835860+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1147.9, "peak_gpu_mb": 2092, "error": null}
++{"run_id": "20261116T200451Z_j2c_ac54ee", "utc": "2026-11-16T20:04:52.318245+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T200451Z_j2c_ac54ee", "utc": "2026-11-16T20:23:00.616041+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1088.3, "peak_gpu_mb": 2027, "error": null}
++{"run_id": "20261116T202300Z_j2c_c802d0", "utc": "2026-11-16T20:23:02.938106+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T202300Z_j2c_c802d0", "utc": "2026-11-16T20:42:41.754828+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1178.8, "peak_gpu_mb": 2121, "error": null}
++{"run_id": "20261116T204241Z_j2c_4a8e97", "utc": "2026-11-16T20:42:42.435834+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T181832Z_j1-adapt-jepa_500be3", "utc": "2026-11-16T20:46:52.596381+00:00", "name": "j1-adapt-jepa", "command": "notebooks/realiad.ipynb", "git_commit": "9c4d8e40814c2530a150c237c45b78736a00531c", "git_dirty": true, "status": "completed", "seconds": 8900.2, "peak_gpu_mb": 2343, "error": null}
++{"run_id": "20261116T204727Z_riad-extract_387efe", "utc": "2026-11-16T20:47:33.036918+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T204727Z_riad-extract_387efe", "utc": "2026-11-16T20:50:06.903674+00:00", "name": "riad-extract", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 153.9, "peak_gpu_mb": 890, "error": null}
++{"run_id": "20261116T205008Z_riad-prep_e60667", "utc": "2026-11-16T20:50:12.241438+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T205008Z_riad-prep_e60667", "utc": "2026-11-16T20:52:06.994811+00:00", "name": "riad-prep", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 114.8, "peak_gpu_mb": 892, "error": null}
++{"run_id": "20261116T205207Z_riad-knn_f7442f", "utc": "2026-11-16T20:52:10.168727+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T205207Z_riad-knn_f7442f", "utc": "2026-11-16T20:53:05.236449+00:00", "name": "riad-knn", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 55.1, "peak_gpu_mb": 518, "error": null}
++{"run_id": "20261116T205327Z_j1-adapt-inv_7f392a", "utc": "2026-11-16T20:53:27.387668+00:00", "name": "j1-adapt-inv", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T204241Z_j2c_4a8e97", "utc": "2026-11-16T21:00:53.503574+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1091.1, "peak_gpu_mb": 2115, "error": null}
++{"run_id": "20261116T210053Z_j2c_f1eedb", "utc": "2026-11-16T21:00:54.586823+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T210053Z_j2c_f1eedb", "utc": "2026-11-16T21:19:33.982743+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1119.4, "peak_gpu_mb": 2036, "error": null}
++{"run_id": "20261116T211934Z_j2c_9ca307", "utc": "2026-11-16T21:19:34.664880+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T211934Z_j2c_9ca307", "utc": "2026-11-16T21:39:34.009496+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1199.3, "peak_gpu_mb": 2108, "error": null}
++{"run_id": "20261116T213934Z_j2c_47f24e", "utc": "2026-11-16T21:39:35.638096+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T213934Z_j2c_47f24e", "utc": "2026-11-16T21:58:43.031099+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1147.4, "peak_gpu_mb": 2057, "error": null}
++{"run_id": "20261116T215843Z_j2c_78c126", "utc": "2026-11-16T21:58:43.816903+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "started"}
++{"run_id": "20261116T215843Z_j2c_78c126", "utc": "2026-11-16T22:18:11.384356+00:00", "name": "j2c", "command": "notebooks/realiad.ipynb", "git_commit": "525f518cf10e5ae964076b898a254a0a07e40d49", "git_dirty": true, "status": "completed", "seconds": 1167.6, "peak_gpu_mb": 2092, "error": null}
+ M notebooks/j1_analysis_audiojack.ipynb
+ M runs/_j1_diag.done
+ M runs/_j1_train_audiojack_jepa.novic.log
+ M runs/ledger.jsonl
+?? notebooks/jepa_adapt_audiojack_inv.short.ipynb
+?? notebooks/jepa_adapt_audiojack_jepa.novic.ipynb
+?? notebooks/jepa_adapt_audiojack_jepa.short.ipynb
+?? notebooks/realiad_j1_audiojack_inv.short.ipynb
+?? notebooks/realiad_j1_audiojack_jepa.novic.ipynb
+?? notebooks/realiad_j1_audiojack_jepa.short.ipynb
+?? results/20261116T091416Z_riad-analyze_4a5814/
+?? results/20261116T125926Z_riad-analyze_182c49/
+?? results/20261116T165827Z_riad-analyze_f15ce3/
+?? results/20261116T180421Z_j1-analysis_dd1b37/
+?? runs/20261116T181832Z_j1-adapt-jepa_500be3/end.json
+?? runs/20261116T181832Z_j1-adapt-jepa_500be3/history.json
+?? runs/20261116T181832Z_j1-adapt-jepa_500be3/metrics.json
+?? runs/20261116T184601Z_j2c_0ec456/end.json
+?? runs/20261116T184601Z_j2c_0ec456/results.json
+?? runs/20261116T190714Z_j2c_50197c/
+?? runs/20261116T192606Z_j2c_fc2b33/
+?? runs/20261116T194543Z_j2c_8837b2/
+?? runs/20261116T200451Z_j2c_ac54ee/
+?? runs/20261116T202300Z_j2c_c802d0/
+?? runs/20261116T204241Z_j2c_4a8e97/
+?? runs/20261116T204727Z_riad-extract_387efe/
+?? runs/20261116T205008Z_riad-prep_e60667/
+?? runs/20261116T205207Z_riad-knn_f7442f/
+?? runs/20261116T205327Z_j1-adapt-inv_7f392a/
+?? runs/20261116T210053Z_j2c_f1eedb/
+?? runs/20261116T211934Z_j2c_9ca307/
+?? runs/20261116T213934Z_j2c_47f24e/
+?? runs/20261116T215843Z_j2c_78c126/
+?? runs/_j1_eval_audiojack_jepa.novic.log
+?? runs/_j1_train_audiojack_inv.novic.log

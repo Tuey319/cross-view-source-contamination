@@ -241,3 +241,54 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - P1 smoke on audiojack (40 training steps; tagged `smoke`): `notebooks/p1_smoke.ipynb`, analysis `results/20261116T185217Z_p1-analyze_73ae0a/`. Every stage ran (block-8 extraction, kNN-b8, WV and XV training, tile-pass scoring with all source configurations, gate, fusion, E1, pixel metrics). The 40-step predictors are untrained (validation loss 1.00 to 0.87, AUROC about 0.48); their numbers carry no information.
 - kNN on block-8 features, audiojack eval half: image AUROC **0.905** (last-layer kNN was 0.868 on the full test). The P1 baseline is the stronger block-8 kNN.
 - With three GPU jobs running, total VRAM reached 7.5 of 8 GB and XV training slowed to about 6.8 s/step, consistent with Windows WDDM paging GPU memory into system RAM. **Decision: the full P1 chain (`runs/_p1_chain.sh`, 5 categories) starts only after both J2c and the J1 diagnosis variants have finished.**
+
+### D033 — J2c result: H1 not supported; the J2 background pattern does not replicate, and I-JEPA does not beat DINOv2 on 16 untouched categories
+- Runs: 16 `j2c` runs (`runs/20261116T184601Z_j2c_0ec456` to `runs/20261116T231642Z_j2c_422eae`); analysis `results/20261116T233759Z_j2c-analysis_e3e0ae/` (`per_category.csv`, `category_level.csv`); executed notebook `notebooks/j2c_run.ipynb`; log `runs/_j2c_full.log`. All 16 categories completed (exit 0, 23:38 UTC).
+- **H1 (registered, 12 black-background categories, I-JEPA-H d67 minus reference d67):**
+  - vs DINOv2-B: mean -0.006 [-0.032, +0.023]; 4 of 12 positive; sign p = 0.93.
+  - vs DINOv2-L: mean -0.009 [-0.034, +0.018]; 4 of 12 positive; sign p = 0.93.
+  - **NOT SUPPORTED.** The exploratory J2 pattern (I-JEPA wins on black backgrounds) is dropped as a chance pattern of 5 categories.
+- **H2 (4 white-background categories, descriptive):** vs DINOv2-B -0.009 [-0.030, +0.011]; vs DINOv2-L -0.015 [-0.034, +0.005]; 2 of 4 positive.
+- **Per category at d67:** the I-JEPA-minus-DINOv2-B interval is above 0 in 4 categories and below 0 in 9; it is the same for DINOv2-L.
+  - Wins: bottle_cap +0.040, eraser +0.013, fire_hood +0.019, toy_brick +0.114.
+  - Largest losses: regulator -0.082, vcpill -0.065, toy -0.041.
+- **Secondary, last layer:** I-JEPA is below both DINOv2 models in 15 of 16 categories (interval below 0) and above in none. Mean AUROC: DINOv2-B 0.897, DINOv2-L 0.888, I-JEPA 0.829.
+- **Descriptive (not registered):**
+  - I-JEPA's d67 layer beats its own last layer in **16 of 16** categories (mean +0.057). Its final-layer patch features suit kNN poorly.
+  - For DINOv2-B, d67 vs last is mixed: d67 better in 9 of 16, mean -0.005. The J2 observation that middle layers help DINOv2 kNN does not generalise.
+  - Size control: DINOv2-L is not better than DINOv2-B (d67 +0.0035, better in 11 of 16; last -0.010, better in 1 of 16).
+  - With the better of the two layers per encoder (chosen on test, optimistic for every encoder), mean AUROC is DINOv2-B 0.906, DINOv2-L 0.903, I-JEPA 0.885. I-JEPA's best is above DINOv2-B's best in 5 of 16 categories.
+- **Decision:** the thesis reports frozen I-JEPA as **not better** than frozen DINOv2 for patch-kNN anomaly detection on Real-IAD. Evidence:
+  - J2: 5 categories, registered rule.
+  - J2c: 16 untouched categories, registered rule.
+  - Two references, including the larger DINOv2-L.
+  - The J2-to-J2c sequence (exploratory pattern, then registered confirmation that fails) is itself reportable as a guard against post hoc subgroup claims.
+
+### D034 — P1 addendum P1.5 registered before any full P1 output: kNN-last added as a second DINOv2 baseline
+- Reason: D033 shows block 8 is not reliably better than the last layer for DINOv2-B kNN, so beating kNN-b8 alone would not show that P1 beats DINOv2 kNN.
+- Change (PROTOCOL P1.5):
+  - `notebooks/p1_masked.ipynb` also loads the R1 last-layer kNN scores of the same category (`kNN-last`) and reports kNN+WV, WV, kNN+XV and XV minus kNN-last with the same paired bootstrap.
+  - `image_scores.csv` now also stores label, id and the eval flag, so every comparison can be recomputed from saved data.
+  - `notebooks/p1_summary.ipynb` applies the P1.3 rule to the new comparisons and states "beats DINOv2 kNN" only if the rule holds against both baselines.
+- The kNN-last lookup was checked for all 5 categories before the chain started (runs `..._riad-knn_201536`, `_de1ceb`, `_c365fe`, `_d49692`, `_5007b1`; test indices identical to P1's).
+- Nothing was trained or scored in making this change. Only the 40-step smoke output existed.
+
+### D035 — Diagnosis variants (exploratory): removing VIC makes adaptation worse; a short invariance run beats frozen DINOv2 on audiojack; protocol J3 registered to confirm it
+- Runs (audiojack; kNN-only evaluation as D026; analysis `results/20261116T234801Z_j1-analysis_86a937/`):
+
+| Variant (exploratory) | Training run | Steps | Feature std at end | kNN image AUROC | Minus frozen DINOv2 (0.868) [95% CI] |
+|---|---|---|---|---|---|
+| jepa.short | `j1-adapt-jepa_2b0ce8` | 1,220 | 1.02 | 0.683 | -0.185 [-0.204, -0.166] |
+| **inv.short** | `j1-adapt-inv_1d87aa` | 1,220 | 1.01 | **0.891** | **+0.022 [+0.011, +0.033]** |
+| jepa.novic | `j1-adapt-jepa_500be3` | 12,200 | 0.18 | 0.595 | -0.273 [-0.290, -0.256] |
+| inv.novic | `j1-adapt-inv_7f392a` | 12,200 | 0.77 | 0.629 | -0.239 [-0.259, -0.219] |
+
+- Readings:
+  - **VIC is not what damages the features.** Without it, both objectives end lower: jepa.novic 0.595 vs A-jepa 0.773, and inv.novic 0.629 vs A-inv 0.678. Without VIC, feature spread shrinks (std 0.18 and 0.77, against about 1.0 with VIC), although neither run crossed the collapse flag. The D026 hypothesis (VIC dominates the early steps and causes the damage) is not supported.
+  - **The predictive (JEPA) objective damages defect sensitivity fast:** at 10% of the steps it is already at 0.683. The invariance objective at 10% of the steps *improves* kNN (+0.022), and at full length it hurts (-0.190).
+  - This short-helps, long-hurts pattern matches the feature-adaptation literature (PANDA and Mean-Shifted Contrastive; added to LITERATURE_LOG after checking the primary papers). Brief adaptation of pretrained features to normal data can help, and longer adaptation erodes them. This makes the observation plausible, not new.
+- **Status:** one category (the development category), 1 of 4 variants, noticed after the fact. A hypothesis, not a finding. It is also the J1 control objective, not a JEPA objective.
+- **Decision (autonomous):** register Protocol J3 (PROTOCOL.md, before any J3 output). It tests inv.short, unchanged, against frozen DINOv2-B on the 16 untouched J2c categories, scored with the J2c code path (no feature caches, so disk stays within limits).
+  - Engineering needed: `J1_LITE=1` computes crop boxes and object masks directly instead of reading the frozen-feature cache.
+  - The polarity rule in `realiad.ipynb` for categories outside the original 5 now comes from the background audit (the J2c rule). The original 5 are unchanged.
+- **Scheduling:** J3 runs alongside P1. J3 training peaked at 1.7 GB and P1 at 2.9 GB, against the 7.5 GB at which paging appeared (D032). P1's step rate is monitored, and J3 is paused if P1 slows beyond 2.5×.

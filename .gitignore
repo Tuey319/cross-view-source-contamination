@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 runs/*/encoder.pt
 realiad_knn_only.ipynb
+runs/*/model.pt

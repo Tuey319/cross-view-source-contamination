@@ -325,3 +325,47 @@ Code: `notebooks/p1_masked.ipynb` (one category per execution). Motivation: the 
 
 ## P1.4 Known limits
 One seed in this protocol (seeds 1 and 2 only if time allows, decided before seeing seed-0 results: they are added for any category where H-P1a or H-P1d is borderline, i.e. an interval within 0.005 of 0). DINOv2-B only. The block-8 layer was suggested by J2 test tables (exploratory), which favours kNN-b8 and the predictor equally.
+
+## P1.5 Addendum (registered 2026-11-17, after J2c and before any full P1 output; only the smoke run existed)
+J2c (D033) showed that block 8 is not reliably better than the last layer for DINOv2-B kNN (better in 9 of 16 untouched categories). kNN-b8 alone is therefore not a safe stand-in for "DINOv2 kNN".
+- **Added comparator `kNN-last`:** the R1 last-layer DINOv2-B kNN run on the same crop, bank rule and test images (newest completed `riad-knn` run with feature set `realiad_<category>_256_dinov2_448crop`), restricted to the same eval images.
+- **Added comparisons:** kNN+WV, WV, kNN+XV and XV, each minus kNN-last. The P1.3 rule applies (CI above 0 in ≥ 3 of 5 categories, below 0 in none).
+- **Claim rule:** a P1 method may be described as beating DINOv2 kNN only if the rule holds against **both** kNN-b8 and kNN-last.
+- kNN-last has no validation-image scores, so it is not fused. The registered fusion stays kNN-b8 + predictor.
+
+# Protocol J3 — Confirmatory test of brief invariance adaptation (`inv.short`) vs frozen DINOv2 on untouched categories (registered 2026-11-17, before any J3 output)
+
+Code: training by `notebooks/jepa_adapt.ipynb` (variant `inv:short`, with `J1_LITE=1` so no frozen-feature cache is written); scoring and analysis by `notebooks/j3_confirm.ipynb`; chain `runs/_j3_chain.sh`.
+
+**Origin:** the exploratory D026 diagnosis variant `inv.short` beat frozen DINOv2-B kNN on audiojack: 0.891 vs 0.868, +0.022 [+0.011, +0.033] (D035).
+- inv.short = the J1 A-inv objective at 10% of the J1 steps, i.e. 1,220.
+- It was 1 of 4 variants, on the development category, and noticed after the fact. It is a hypothesis, not a finding.
+
+## J3.1 Design
+- **Categories:** the 16 J2c categories (12 black-background, 4 white-background; polarity from the background audit `results/20261116T181017Z_bg-audit_49c36f/`). None was used for any adaptation before. Audiojack (development) is excluded.
+- **Method (fixed; identical to run `20261116T180405Z_j1-adapt-inv_1d87aa` except for the category):**
+  - J1 A-inv objective; blocks 8 to 11 and the final norm of DINOv2-B are trained.
+  - 1,220 steps, batch 12, seed 0.
+  - Training data: the category's normal training-split images, with validation ids held out as in J1.
+  - Features come from the EMA teacher.
+- **Scoring (J2c code path, unchanged):** 448 px object crop; kNN bank of 10% of the patches of each training image (rng 0); patch score 1 − max cosine; image score = mean of the top 1% of object patches.
+  - Adapted last layer (post-norm) vs frozen DINOv2-B last layer, both computed in the same run per category.
+  - Frozen DINOv2-B d67 (hidden state 8, identical for both models because blocks 0 to 7 are frozen) is computed as a secondary reference.
+- **Reproducibility check:** frozen DINOv2-B last-layer AUROC must match the saved J2c value within 0.002. A category that fails is flagged and reported.
+
+## J3.2 Hypotheses and decision rules
+- **Per category:** paired image-AUROC difference (adapted minus frozen, last layer); 95% id-cluster bootstrap, 2,000 resamples.
+- **H-J3 (primary):** over the 16 categories, the mean difference has a 95% bootstrap-over-categories interval above 0 **and** a one-sided sign test gives p < 0.05.
+- **Secondary:**
+  - Adapted last minus frozen d67, same rule ("beats DINOv2-B kNN at both layers").
+  - Black and white subsets (descriptive).
+  - Training diagnostics: feature std and the collapse flag.
+- **Claim rule:**
+  - "Brief invariance adaptation improves DINOv2 kNN" only if H-J3 holds.
+  - "Beats DINOv2-B kNN at either layer" only if the secondary rule also holds.
+  - Either way the result is about the J1 *control* objective, not a JEPA objective.
+
+## J3.3 Known limits and operations
+- One seed; one step budget (1,220, not tuned); kNN detector only; DINOv2-B only.
+- **Disk:** after a category's training run completes **and** its scoring succeeds, that run's resume checkpoint `checkpoints/last.pt` (about 0.97 GB) is deleted. The final EMA teacher `encoder.pt`, whose sha256 is in `metrics.json`, is kept. Each deletion is logged in `runs/_j3_deleted.log`.
+- **Scheduling:** J3 runs alongside P1; together they use about 5 GB of the 8 GB GPU. J3 is paused if P1's training rate drops below 1/2.5 of its rate when running alone (sign of memory paging, D032).

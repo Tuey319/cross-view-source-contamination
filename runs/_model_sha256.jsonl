@@ -1,0 +1,3 @@
+{"path": "runs/20261116T182739Z_p1-train-wv_69f729/model.pt", "bytes": 48156250, "sha256": "8550cc35b776cae60c338ca4b82a4b0f437346438b39f89f0b7d760f35a8094c"}
+{"path": "runs/20261116T182802Z_p1-train-xv_bf676c/model.pt", "bytes": 48156250, "sha256": "1c6acd8b632349882f7649fefed4fc7c3567f14698d81d13f40ecc02da17117f"}
+{"path": "runs/20261116T234816Z_p1-train-wv_583129/model.pt", "bytes": 48156250, "sha256": "6e40426f2488a1c192ca32e98182e457526a0fb851eb99712dca0515cd4b6dc7"}

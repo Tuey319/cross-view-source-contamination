@@ -1,0 +1,2 @@
+category,polarity,n_test,auc_frozen_last,auc_frozen_d67,auc_adapted_last,j2c_check_ok,adapt_zstd,adapt_collapsed,adapt_run,adapted_minus_frozen_last,ci_lo_last,ci_hi_last,adapted_minus_frozen_d67,ci_lo_d67,ci_hi_d67
+audiojack,white,96,0.788693234476367,0.8832252085264134,0.8447636700648748,,1.0133533477783203,False,20261116T180405Z_j1-adapt-inv_1d87aa,0.05607043558850788,-0.008119215554560345,0.13636465278907137,-0.03846153846153855,-0.1606494945298435,0.061447290454643345
