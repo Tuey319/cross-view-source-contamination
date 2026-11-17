@@ -1,6 +1,17 @@
 Draft reply to Dr. Etienne's 2026-11-16 message (he suggested a JEPA-style predictor). Not sent yet. Every number is from `docs/STATUS.md` and the result folders it cites. Fill in the brackets, attach the slide PDF (deck: Share › Export › PDF), then send.
 
-## Short version (recommended; works as email or chat)
+## Slack reply (to his Slack message: proposal praise, "lean more into JEPA ... will probably outperform DINOv2", "What are you currently working on? Should we have a call soon?")
+
+Thank you! Yes, a call would be great. Would [time 1] or [time 2] ([time zone]) work for you?
+
+Quick update: the experiments are done and I'm preparing the final presentation. What you describe is what I tested: predict the normal target representation from the source in frozen DINOv2 feature space, score by prediction error, and restrict the prediction to normal prototypes. I also tried JEPA training of the encoder and frozen I-JEPA.
+• On real defects (Real-IAD), a defective source didn't measurably change the target score, so the prototype part had nothing to fix.
+• No variant beat plain DINOv2 kNN (one early exploratory win didn't replicate).
+• A sizeable leak only appeared in a synthetic test where I gave the predictor a direct copy path from the source.
+
+I'd value your view on presenting this as a measurement study with a negative result. Slides attached.
+
+## Short email version
 
 Subject: Thesis update and a call before the final presentation
 
