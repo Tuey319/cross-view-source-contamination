@@ -547,7 +547,7 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
 - **Context.** The user said "you decide and delete it" about the caches that D041 kept for the remaining experiments.
 - **Decisions (autonomous, under that delegation).**
   - **P1 seeds 1 and 2 (P1.4): closed, not run.** They were registered as "if time allows" behind B1 and the presentation. D038 judged a verdict change very unlikely: it would need porcelain_doll's fusion to go from -0.028 to non-negative and two more categories to move above 0. The P1 result stands on seed 0 with that limitation stated.
-  - **J1 replication on wooden_beads and mint (J1.3): closed, not run.** D025 postponed it because it would cost about 27 h of GPU to confirm a large negative; J3 then failed to replicate the one exploratory positive on 6 new categories. Report J1 as audiojack-only.
+  - **J1 replication on wooden_beads and mint (J1.3): closed, not run.** D028 postponed it because it would cost about 27 h of GPU to confirm a large negative; J3 then failed to replicate the one exploratory positive on 6 new categories. Report J1 as audiojack-only.
   - **A-ijepa stays open.** It needs the frozen audiojack DINOv2 baseline cache re-extracted first.
 - **Deleted** (101.5 GB; paths and sizes appended to `docs/cleanup/deleted_2026-11-26.jsonl`): `data/features/p1_{audiojack,wooden_beads,mint,porcelain_doll,switch}_256_dinov2b_b8` and `data/features/realiad_{audiojack,wooden_beads,mint,porcelain_doll,switch}_256_dinov2_448crop`.
   - All of them rebuild from `data/raw/realiad` (all 30 categories are kept) when their notebook runs. Extraction takes 1.5 to 4 minutes per category, plus prep.
