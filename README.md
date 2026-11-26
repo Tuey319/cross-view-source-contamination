@@ -21,6 +21,8 @@ Runs before decision D019 (2026-11-14) were produced by command-line scripts tha
 
 ## Rerun
 
+Some feature caches were deleted to free disk space on 2026-11-26. They rebuild automatically when their notebook runs, except the J1 adapted caches and the full-frame Tube cache; see D041 in `docs/DECISION_LOG.md`.
+
 Environment used: Python 3.11.9, torch 2.11.0+cu128, transformers 5.6.2, numpy 2.4.6, scipy 1.17.1, pandas 3.0.2, matplotlib 3.10.8, nbconvert (exact versions are in every `runs/*/run.json`). One 8 GB GPU, 32 GB RAM, about 40 GB disk.
 
 1. Data (Apache-2.0, 16.7 GB + 1 MB), pinned revision:

@@ -53,6 +53,10 @@ The advisor suggested a JEPA approach; the user asked for a JEPA or own method t
 
 Figures (reproducible from saved CSVs): `notebooks/figures.ipynb` writes `results/<UTC>_figures_<id>/`.
 
+## Deleted caches (2026-11-26, D041)
+
+To free disk space, ten regenerable feature caches were deleted: the seven J1 adapted audiojack caches, `Tube_dinov2_448`, `realiad_audiojack_512_dinov2_448crop` and `realiad_audiojack_256_ijepa_448crop`. No reported number changes, because results are read from saved predictions. Rerunning `j1_analysis.ipynb` or `mechanism.ipynb` now stops with an assertion until the adapted caches are regenerated (D041 lists how). Also deleted: training-resume and failed/smoke-run checkpoints in `runs/` (18.3 GB), the M2AD Tube crop cache, `Tube.zip` and the S1 caches; 72.1 GB freed in total. `best.pt` and the P1/J1 caches are kept until the remaining experiments are decided.
+
 ## To-do (agreed with the user 2026-11-16)
 
 GPU work order (nothing running):

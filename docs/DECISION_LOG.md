@@ -512,3 +512,32 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
     | `b1-*` | `b1_leaky.ipynb`, except the three `b1-score` runs of family `queryonly` (`ca2972`, `27f6ab`, `16cb16`), launched by `b1_addendum.ipynb` |
     | `b1q-*` | `b1_addendum.ipynb` |
   - My call, under the user's delegation: no further B1 arms. The registered rule has settled the question this control was built for.
+
+### D041 — Disk cleanup: seven J1 adapted caches, the full-frame Tube cache and two R2 caches deleted; checkpoint cleanup proposed, not done (2026-11-26)
+
+- **What was deleted (by another session on 2026-11-26, because C: was 100% full).** Feature caches under `data/features/`, all regenerable by re-running feature extraction:
+  - the seven J1 adapted caches `realiad_audiojack_256_adapt-<arm>-<run>_448crop`: `inv-206718`, `inv.novic-7f392a`, `inv.short-1d87aa`, `jepa-844f6a`, `jepa.novic-500be3`, `jepa.short-2b0ce8`, `xjepa-9402f8`;
+  - `Tube_dinov2_448` (M2AD protocol v1, full frame; `Tube_dinov2_448crop` is kept);
+  - `realiad_audiojack_512_dinov2_448crop` (R2) and `realiad_audiojack_256_ijepa_448crop` (R1-IJ).
+- **Nothing that a reported number depends on was lost.** Every result is computed from per-target scores saved under `runs/*/predictions/` and from the tables in `results/`; neither was touched.
+- **How to regenerate.** The extraction cells rebuild a cache when `meta.json` or `done.npy` is missing:
+  - adapted caches: `notebooks/realiad_j1_audiojack_<arm>.ipynb`, from the kept `encoder.pt` of j1-adapt runs `206718`, `7f392a`, `1d87aa`, `844f6a`, `500be3`, `2b0ce8` and `9402f8` (about 2 minutes each);
+  - `Tube_dinov2_448`: the current notebook only builds crop caches. The full-frame v1 cache came from `src/extract_features.py --category Tube --res 448` (removed in D019; last present at commit `96cd3c0`, run `20261113T062049Z_extract_45fbe0`, 289 s). It needs `data/raw/m2ad/Tube.zip`.
+    - Only protocol v1 used it, and v1 is kept as history in STATUS.
+  - the 512 px and I-JEPA caches: `notebooks/realiad_audiojack_512.ipynb` and `notebooks/realiad_ijepa.ipynb`.
+  - A regenerated cache is not guaranteed to be bit-identical to the original (GPU kernels), so treat any re-scored number as a reproduction, not the original.
+- **Code that assumed the caches exist.**
+  - `notebooks/j1_analysis.ipynb` and `notebooks/mechanism.ipynb` find adapted arms by globbing `data/features/realiad_*_adapt-*`. With the caches gone they would silently drop those arms.
+  - Both now `assert` the caches are present and name the regeneration notebook.
+  - `notebooks/summary.ipynb` names the 512 px and I-JEPA caches only as labels for saved analyses and still runs.
+- **Checkpoint cleanup (tiers 1 and 2 done on 2026-11-26, user: "delete what u think u can delete").** 33.8 of the 35.4 GB in `runs/` are model checkpoints. Per-run detail is in `docs/cleanup/runs_checkpoints_2026-11-26.csv`. Run folders themselves stay, because the ledger and predictions are the record of every run.
+  - Tier 1, 14.0 GB: `last.pt` wherever `best.pt` exists. It is training-resume state for finished runs; every scoring cell loads `best.pt`. J3 already drops it after training.
+  - Tier 2, 4.4 GB: all checkpoints of killed, failed, interrupted and smoke runs (15 runs).
+  - Tier 3, 13.4 GB: `best.pt` of the remaining 99 completed predictors. Only needed to re-score with new sources; **kept**; delete once results are final.
+  - Always kept: `encoder.pt` of completed j1-adapt runs (the only copy of the adapted encoders), P1 predictor weights (48 MB each), predictions, logs and `run.json`.
+- **Also deleted on 2026-11-26 (my call under the same delegation).** No remaining experiment needs these:
+  - `data/features/Tube_dinov2_448crop`, 24.2 GB (M2AD work is closed);
+  - `data/raw/m2ad/Tube.zip`, 16.7 GB (re-download at the pinned revision, with the sha256 in README);
+  - the four `s1_*` files in `realiad_audiojack_256_dinov2_448crop`, 12.9 GB (S1 is done; `stress.ipynb` rebuilds them in about 4 minutes).
+  - Total freed: 72.1 GB. Every deleted path and its size is in `docs/cleanup/deleted_2026-11-26.jsonl`.
+- **Kept until the remaining experiments are decided.** The `p1_*` caches and the porcelain_doll and switch DINOv2 caches (P1 seeds 1–2 only); the wooden_beads, mint and audiojack DINOv2 caches (J1 replication, A-ijepa); and tier 3.
