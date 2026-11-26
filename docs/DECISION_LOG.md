@@ -541,3 +541,19 @@ Because same-specimen pre/post-defect captures do not exist in M2AD, four swap d
   - the four `s1_*` files in `realiad_audiojack_256_dinov2_448crop`, 12.9 GB (S1 is done; `stress.ipynb` rebuilds them in about 4 minutes).
   - Total freed: 72.1 GB. Every deleted path and its size is in `docs/cleanup/deleted_2026-11-26.jsonl`.
 - **Kept until the remaining experiments are decided.** The `p1_*` caches and the porcelain_doll and switch DINOv2 caches (P1 seeds 1–2 only); the wooden_beads, mint and audiojack DINOv2 caches (J1 replication, A-ijepa); and tier 3.
+
+### D042 — P1 seeds and the J1 replication closed without running; all remaining DINOv2 and P1 feature caches deleted; best.pt kept (2026-11-26)
+
+- **Context.** The user said "you decide and delete it" about the caches that D041 kept for the remaining experiments.
+- **Decisions (autonomous, under that delegation).**
+  - **P1 seeds 1 and 2 (P1.4): closed, not run.** They were registered as "if time allows" behind B1 and the presentation. D038 judged a verdict change very unlikely: it would need porcelain_doll's fusion to go from -0.028 to non-negative and two more categories to move above 0. The P1 result stands on seed 0 with that limitation stated.
+  - **J1 replication on wooden_beads and mint (J1.3): closed, not run.** D025 postponed it because it would cost about 27 h of GPU to confirm a large negative; J3 then failed to replicate the one exploratory positive on 6 new categories. Report J1 as audiojack-only.
+  - **A-ijepa stays open.** It needs the frozen audiojack DINOv2 baseline cache re-extracted first.
+- **Deleted** (101.5 GB; paths and sizes appended to `docs/cleanup/deleted_2026-11-26.jsonl`): `data/features/p1_{audiojack,wooden_beads,mint,porcelain_doll,switch}_256_dinov2b_b8` and `data/features/realiad_{audiojack,wooden_beads,mint,porcelain_doll,switch}_256_dinov2_448crop`.
+  - All of them rebuild from `data/raw/realiad` (all 30 categories are kept) when their notebook runs. Extraction takes 1.5 to 4 minutes per category, plus prep.
+  - Rebuilt caches may not be bit-identical to the originals, so any re-scored number is a reproduction, not the original.
+- **Kept on purpose:**
+  - `best.pt` of the 99 completed predictors (13.4 GB): re-training them would cost on the order of 50 GPU hours, against minutes for any cache;
+  - the `*_crops448` caches, `data/raw/realiad` and `data/models` (user instruction);
+  - all predictions, logs and run records.
+- **Disk.** C: free space went from 130 GB before D041 to 293 GB.

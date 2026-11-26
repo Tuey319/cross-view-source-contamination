@@ -55,18 +55,18 @@ Figures (reproducible from saved CSVs): `notebooks/figures.ipynb` writes `result
 
 ## Deleted caches (2026-11-26, D041)
 
-To free disk space, ten regenerable feature caches were deleted: the seven J1 adapted audiojack caches, `Tube_dinov2_448`, `realiad_audiojack_512_dinov2_448crop` and `realiad_audiojack_256_ijepa_448crop`. No reported number changes, because results are read from saved predictions. Rerunning `j1_analysis.ipynb` or `mechanism.ipynb` now stops with an assertion until the adapted caches are regenerated (D041 lists how). Also deleted: training-resume and failed/smoke-run checkpoints in `runs/` (18.3 GB), the M2AD Tube crop cache, `Tube.zip` and the S1 caches; 72.1 GB freed in total. `best.pt` and the P1/J1 caches are kept until the remaining experiments are decided.
+To free disk space, ten regenerable feature caches were deleted: the seven J1 adapted audiojack caches, `Tube_dinov2_448`, `realiad_audiojack_512_dinov2_448crop` and `realiad_audiojack_256_ijepa_448crop`. No reported number changes, because results are read from saved predictions. Rerunning `j1_analysis.ipynb` or `mechanism.ipynb` now stops with an assertion until the adapted caches are regenerated (D041 lists how). Also deleted: training-resume and failed/smoke-run checkpoints in `runs/` (18.3 GB), the M2AD Tube crop cache, `Tube.zip` and the S1 caches; 72.1 GB freed in total. A second round (D042) deleted every remaining DINOv2 and P1 feature cache (101.5 GB). Only the `*_crops448` caches remain; any re-analysis must re-extract first (minutes per category, from `data/raw/realiad`). `best.pt` checkpoints are kept, because re-training 99 predictors would cost far more than the 13.4 GB.
 
 ## To-do (agreed with the user 2026-11-16)
 
 GPU work order (nothing running):
-1. P1 seeds 1 and 2 (P1.4; optional, needs code changes, very unlikely to change the verdict; D038).
+1. ~~P1 seeds 1 and 2 (P1.4)~~ closed, not run (D042).
 
 P1, J3, B1 and its control B1.4 are done (D037 to D040).
 
 1. **B1, a predictor that can leak: DONE (D039; headline item 5).** Protocol B1 registered 2026-11-17; `notebooks/b1_leaky.ipynb`; design `docs/superpowers/specs/2026-11-16-leaky-predictor-design.md`, approved by the user on 2026-11-16 with the thresholds used (instrument check 10%; at least half of the leak removed). Control arm B1.4 done (D040): the leak came from the copy path.
-2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h.
-3. **J1 replication on wooden_beads and mint** (registered in J1.3). About 12 to 14 h per category with the full pipeline.
+2. **Real I-JEPA ViT-H fine-tuning (A-ijepa)**, if the memory probe shows it fits on 8 GB (otherwise on Apex). Register as a J1 addition before running. About 3 to 6 h, plus re-extracting the frozen audiojack DINOv2 baseline cache (D042).
+3. ~~**J1 replication on wooden_beads and mint** (J1.3)~~ closed, not run (D042).
 4. **Own same-part before/after capture (user, physical).** Photograph the same parts clean and then with a real defect, from fixed camera positions, plus repeated clean captures for a true re-capture noise floor. Claude writes the capture protocol; the user takes the photos.
 
 ## R. Real-IAD view swap, protocol R1 (D021)

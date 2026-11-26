@@ -122,3 +122,13 @@
 {"utc": "2026-11-26T09:30:18.762127+00:00", "tier": "s1-cache", "path": "data/features/realiad_audiojack_256_dinov2_448crop/s1_train_aug.f16", "bytes": 2972713088}
 {"utc": "2026-11-26T09:30:18.794585+00:00", "tier": "tube-crop-cache", "path": "data/features/Tube_dinov2_448crop", "bytes": 24168765915}
 {"utc": "2026-11-26T09:30:18.866733+00:00", "tier": "tube-raw-zip", "path": "data/raw/m2ad/Tube.zip", "bytes": 16709077850}
+{"utc": "2026-11-26T09:36:43.719942+00:00", "tier": "feature-cache-round2", "path": "data/features/p1_audiojack_256_dinov2b_b8", "bytes": 9358541303}
+{"utc": "2026-11-26T09:36:43.770299+00:00", "tier": "feature-cache-round2", "path": "data/features/p1_wooden_beads_256_dinov2b_b8", "bytes": 9260237306}
+{"utc": "2026-11-26T09:36:43.803794+00:00", "tier": "feature-cache-round2", "path": "data/features/p1_mint_256_dinov2b_b8", "bytes": 9712435698}
+{"utc": "2026-11-26T09:36:43.893628+00:00", "tier": "feature-cache-round2", "path": "data/features/p1_porcelain_doll_256_dinov2b_b8", "bytes": 8926003708}
+{"utc": "2026-11-26T09:36:44.040185+00:00", "tier": "feature-cache-round2", "path": "data/features/p1_switch_256_dinov2b_b8", "bytes": 9043968500}
+{"utc": "2026-11-26T09:36:44.131965+00:00", "tier": "feature-cache-round2", "path": "data/features/realiad_audiojack_256_dinov2_448crop", "bytes": 11466748976}
+{"utc": "2026-11-26T09:36:44.257795+00:00", "tier": "feature-cache-round2", "path": "data/features/realiad_wooden_beads_256_dinov2_448crop", "bytes": 10935162902}
+{"utc": "2026-11-26T09:36:44.523116+00:00", "tier": "feature-cache-round2", "path": "data/features/realiad_mint_256_dinov2_448crop", "bytes": 11517349420}
+{"utc": "2026-11-26T09:36:44.896183+00:00", "tier": "feature-cache-round2", "path": "data/features/realiad_porcelain_doll_256_dinov2_448crop", "bytes": 11145659342}
+{"utc": "2026-11-26T09:36:45.299959+00:00", "tier": "feature-cache-round2", "path": "data/features/realiad_switch_256_dinov2_448crop", "bytes": 10125083886}
