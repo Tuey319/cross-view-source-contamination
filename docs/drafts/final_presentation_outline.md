@@ -17,7 +17,7 @@ Draft of 2026-11-17, built from `docs/STATUS.md` and the result folders listed u
 
 ### 1. Title (30 s)
 **Title:** When the helper camera is broken: source contamination in cross-view industrial anomaly detection
-**On slide:** [your name] · URD-401 Honors Undergraduate Research Thesis · Advisor: Dr. Etienne · CMKL University · November 2026
+**On slide:** [your name] · URD-401 Honors Undergraduate Research Thesis · Advisor: Dr. Etienne Mueller · CMKL University · November 2026
 **Say:** "Factories check parts with several cameras at once. My thesis asks what happens when the camera that is supposed to help is itself looking at a defect."
 
 ### 2. Factories inspect each part from several cameras (1 min)
@@ -111,7 +111,7 @@ target is clean     + source shows defect  ->  score rises?  = false alarm
 - The restriction has a cost: the defect signal is 14% smaller (0.095 against 0.110), and about half the useful help from the source is lost (exploratory).
 **Say:** A fair test of the defence needs a control that differs only in the prototype restriction. That control leaked 5.1%, under the threshold we fixed before running it, so by our own rule the defence's main test could not be run. We can claim that a predictor restricted to normal prototypes cannot contain a copy path, and leaks far less than one that has it. We cannot claim that the restriction is needed by models without a copy path. With real other-camera sources, neither version leaks.
 
-### 11. JEPA track, the advisor's suggestion: no JEPA variant beats frozen DINOv2 (1 min)
+### 11. JEPA track: no JEPA variant beats frozen DINOv2 (1 min)
 **Show:** figure 1, `fig1_j1_adaptation.png` (blue dots are the registered arms).
 **On slide:**
 - J1: adapting DINOv2 with a JEPA objective lowers image AUROC from 0.868 to 0.773 (within-view) and to 0.304 (cross-view, below chance).
