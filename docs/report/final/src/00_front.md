@@ -4,7 +4,7 @@ Many factories inspect each part with several cameras at the same time, and some
 
 # Acknowledgements
 
-I would like to thank my advisor, Dr. Etienne, for his feedback on the proposal and for suggesting the JEPA direction, which became a large part of this semester's work. I also thank the AI and Computer Engineering program at CMKL University for the chance to do an honors research project, and for the computing resources and support that made it possible.
+I would like to thank my advisor, Dr. Etienne Mueller, for his feedback on the proposal and for suggesting the JEPA direction, which became a large part of this semester's work. I also thank the AI and Computer Engineering program at CMKL University for the chance to do an honors research project, and for the computing resources and support that made it possible.
 
 I am grateful to the authors of the Real-IAD and M2AD datasets for releasing their data publicly. Without multi-view datasets with per-view labels, the experiments in this report could not have been done. Thanks also go to the open-source communities behind PyTorch, Hugging Face Transformers, NumPy, pandas, scikit-learn and Jupyter, and to the teams who released the DINOv2 and I-JEPA model weights.
 

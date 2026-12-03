@@ -49,7 +49,7 @@ COVER = {  # template placeholder text -> report text
 }
 INFO = [("Project Title: ", "Source Contamination in Cross-View Industrial Anomaly Detection"),
         ("Student: ", "Mr. Chirayu Sukhum"),
-        ("Advisor: ", "Dr. Etienne"),
+        ("Advisor: ", "Dr. Etienne Mueller"),
         ("Institution: ", "CMKL University, Bangkok, Thailand")]
 
 
