@@ -179,7 +179,7 @@ Two thresholds were fixed and approved before the run. The **instrument check** 
 
 ## 3.9 The JEPA Track
 
-The advisor suggested to frame the predictor in JEPA terms and expected that this could beat DINOv2. The goal of the JEPA track was to test this fairly. Three routes were tried: adapt DINOv2 with a JEPA objective (J1, with M1 to explain the result and J3 to confirm a later variant), use frozen I-JEPA features instead of DINOv2 (J2 and J2c), and train a JEPA-style masked predictor on frozen DINOv2 features (P1).
+The cross-view predictor can also be framed in JEPA terms, and a JEPA model could in principle learn better features than DINOv2. The goal of the JEPA track was to test this fairly. Three routes were tried: adapt DINOv2 with a JEPA objective (J1, with M1 to explain the result and J3 to confirm a later variant), use frozen I-JEPA features instead of DINOv2 (J2 and J2c), and train a JEPA-style masked predictor on frozen DINOv2 features (P1).
 
 ### 3.9.1 J1: adapting DINOv2 with a JEPA objective
 
@@ -211,7 +211,7 @@ After J1, four exploratory diagnosis variants were run on audiojack. One of them
 
 ### 3.9.5 P1: a JEPA-style masked predictor on frozen features
 
-P1 tested the advisor's idea without adapting the encoder. A 6-layer transformer (width 384, 6 heads) receives the frozen DINOv2 block-8 tokens of a target with some positions replaced by a learned mask token, and predicts the hidden features. The within-view version (WV) sees only the target. The cross-view version (XV) also receives between zero and four other cameras of the same capture set, each average-pooled to 256 tokens and never masked. Training ran for 6,000 steps with random block masks. At scoring time the grid is covered with 4 by 4 patch tiles, and in four passes each tile parity is hidden once, so every patch is predicted exactly once with its whole tile hidden ({fig:p1mask}). The patch score is the cosine distance between the prediction and the real feature.
+P1 tested the JEPA idea without adapting the encoder. A 6-layer transformer (width 384, 6 heads) receives the frozen DINOv2 block-8 tokens of a target with some positions replaced by a learned mask token, and predicts the hidden features. The within-view version (WV) sees only the target. The cross-view version (XV) also receives between zero and four other cameras of the same capture set, each average-pooled to 256 tokens and never masked. Training ran for 6,000 steps with random block masks. At scoring time the grid is covered with 4 by 4 patch tiles, and in four passes each tile parity is hidden once, so every patch is predicted exactly once with its whole tile hidden ({fig:p1mask}). The patch score is the cosine distance between the prediction and the real feature.
 
 !fig docs/report/final/figures/fig_p1_masking.png | Masking in P1 (schematic). During training random blocks are hidden; at scoring time four tile passes hide every patch exactly once, so the predictor never sees the patch it has to predict. | 15.5 | p1mask
 

@@ -56,7 +56,7 @@ The second family is the **Joint-Embedding Predictive Architecture** (JEPA). I-J
 
 Self-supervised training has one classic failure mode called **collapse**, where all inputs map to the same feature and the loss becomes trivially small. JEPA and DINO avoid it with the EMA teacher and other tricks. In our adaptation experiments we also added a VIC regulariser, which is the variance and covariance part of VICReg [@vicreg]. The variance term keeps each feature dimension spread out across samples, and the covariance term pushes different dimensions to carry different information.
 
-The advisor's idea connects JEPA directly to anomaly detection: predict the normal target representation from the source, and use the prediction error as the anomaly score. This is very close to a cross-view predictor, but described in JEPA language. Chapter 3 explains how we tested this idea in several ways.
+One way to connect JEPA directly to anomaly detection is to predict the normal target representation from the source, and use the prediction error as the anomaly score. This is very close to a cross-view predictor, but described in JEPA language. Chapter 3 explains how we tested this idea in several ways.
 
 ### 2.1.6 Memory-bank anomaly detection
 

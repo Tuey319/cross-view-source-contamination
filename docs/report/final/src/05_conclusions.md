@@ -21,7 +21,7 @@ The second obstacle was that the instrument did not work at first. The M2AD pilo
 
 The third obstacle came from the results themselves. Because real data showed no contamination, the proposed defence had nothing to fix and could not be tested there. We solved this with synthetic stress tests, first S1 and then B1, which created a real leak by design. But the control arm B1.4 showed that the leak came mostly from the copy path we built, so the defence's main test could not be run under our own rules. This was disappointing, but changing the rule after seeing the result would have made the conclusion unreliable.
 
-The hardware was also a constant limit. With one 8 GB laptop GPU, I-JEPA ViT-H could not be fully fine-tuned, several tests used only one seed, and long jobs ran overnight. Running two jobs at the same time sometimes slowed both down because of memory paging, so jobs had to be scheduled carefully. Near the end of the semester the disk was full completely, and regenerable feature caches and training checkpoints had to be deleted in a recorded way. Finally, the advisor was not reachable for about three weeks in the middle of the project, so many decisions had to be made without feedback. Writing every decision and its reason in the log made this manageable.
+The hardware was also a constant limit. With one 8 GB laptop GPU, I-JEPA ViT-H could not be fully fine-tuned, several tests used only one seed, and long jobs ran overnight. Running two jobs at the same time sometimes slowed both down because of memory paging, so jobs had to be scheduled carefully. Near the end of the semester the disk was full completely, and regenerable feature caches and training checkpoints had to be deleted in a recorded way. Writing every decision and its reason in the log helped to keep the project on track.
 
 ## 5.3 Future Directions
 
@@ -41,7 +41,7 @@ I also learned to think about the unit of analysis. Treating patches or images a
 
 On the engineering side, strict record keeping paid off. Unique run ids, saved configurations and predictions, and a ledger that includes failed runs made it possible to answer questions weeks later, to regenerate every figure, and to delete large caches safely when the disk was full. Working with limited hardware also taught me to plan experiments by memory and time budgets, to use smoke tests before long runs, and to schedule overnight jobs.
 
-Finally, I learned something about research communication. The advisor's expectation was that a JEPA approach would probably outperform DINOv2, and it was tempting to keep trying variants until something looked good. Reporting that it did not, with the evidence and the reasons, is less exciting but it is a stronger basis for the next step, and it is what the data actually supports.
+Finally, I learned something about research communication. The expectation at the start was that a JEPA approach would probably outperform DINOv2, and it was tempting to keep trying variants until something looked good. Reporting that it did not, with the evidence and the reasons, is less exciting but it is a stronger basis for the next step, and it is what the data actually supports.
 
 # References
 
