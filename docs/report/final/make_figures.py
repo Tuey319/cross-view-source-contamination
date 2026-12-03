@@ -19,6 +19,8 @@ import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from PIL import Image
 
+import diagrams
+
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(exist_ok=True)
@@ -37,22 +39,9 @@ def save(fig, name):
     print("wrote", name)
 
 
-def box(ax, x, y, w, h, text, fc=LIGHT, ec=INK, fs=9, bold=False, tc=INK, r=0.02):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0.005,rounding_size={r}",
-                                fc=fc, ec=ec, lw=1.2))
-    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs,
-            fontweight="bold" if bold else "normal", color=tc, wrap=True)
-
-
 def arrow(ax, x0, y0, x1, y1, color=INK, ls="-", lw=1.4):
     ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=12,
                                  color=color, lw=lw, linestyle=ls))
-
-
-def canvas(w=10, h=4):
-    fig, ax = plt.subplots(figsize=(w, h))
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-    return fig, ax
 
 
 def raw_img(z, path):
@@ -114,29 +103,6 @@ def fig_crop_pipeline():
     save(fig, "fig_crop_pipeline.png")
 
 
-def fig_patch_grid():
-    im = Image.open(CAMS / "realiad_audiojack_0023_BX_C1.png").convert("RGB").resize((448, 448))
-    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.3), gridspec_kw={"width_ratios": [1, 1.05]})
-    ax = axes[0]
-    ax.imshow(im)
-    for k in range(0, 449, 14):
-        ax.axhline(k - 0.5, color="white", lw=0.35, alpha=0.8); ax.axvline(k - 0.5, color="white", lw=0.35, alpha=0.8)
-    r, c = 13, 9
-    ax.add_patch(Rectangle((c * 14 - 0.5, r * 14 - 0.5), 14, 14, fill=False, ec=BLUE, lw=2))
-    ax.set_title("448 x 448 crop = 32 x 32 patches of 14 x 14 px", fontsize=9)
-    ax.set_xticks([]); ax.set_yticks([])
-    ax = axes[1]; ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-    box(ax, 0.02, 0.62, 0.26, 0.2, "one patch\n(14 x 14 x 3 pixels)", fc="white", ec=BLUE)
-    arrow(ax, 0.29, 0.72, 0.355, 0.72)
-    box(ax, 0.36, 0.55, 0.32, 0.34, "ViT-B/14 encoder\n(12 transformer blocks,\nself-attention over\nall 1,024 patches)", fc=LIGHT, fs=8.5)
-    arrow(ax, 0.685, 0.72, 0.74, 0.72)
-    vec = np.random.default_rng(0).normal(size=(24, 1))
-    ax.imshow(vec, extent=(0.76, 0.80, 0.45, 0.98), cmap="coolwarm", aspect="auto")
-    ax.text(0.82, 0.72, "768-d feature\n(token)", fontsize=9, va="center")
-    ax.text(0.02, 0.33, "Every image becomes a 32 x 32 x 768 grid of features.\nAnomaly detectors in this project work on this grid,\n"
-            "never on raw pixels. Scores are cosine distances\nbetween feature vectors.", fontsize=9, va="center")
-    fig.tight_layout()
-    save(fig, "fig_patch_grid.png")
 
 
 def fig_cases():
@@ -176,53 +142,8 @@ def fig_bg_audit():
 
 
 # ---------------------------------------------------------------- diagrams
-def fig_pipeline():
-    fig, ax = canvas(11, 3.6)
-    steps = [("Real-IAD /\nM2AD images", "white"), ("object crop\n448 px", LIGHT), ("frozen encoder\nDINOv2 / I-JEPA", LIGHT),
-             ("32x32x768\npatch features", LIGHT), ("detectors\nkNN + 3 predictors", LIGHT), ("score every\ntarget x source", LIGHT)]
-    w, gap = 0.135, 0.028
-    for k, (t, fc) in enumerate(steps):
-        x = 0.01 + k * (w + gap)
-        box(ax, x, 0.58, w, 0.28, t, fc=fc)
-        if k:
-            arrow(ax, x - gap + 0.002, 0.72, x - 0.002, 0.72)
-    box(ax, 0.20, 0.08, 0.2, 0.26, "validity gate\n(can the model see the\ntarget's own defect?)", fc="#FFF1EA", ec=ORANGE)
-    box(ax, 0.47, 0.08, 0.2, 0.26, "paired source-swap\nanalysis (E1)\nonly if gate = PASS", fc="#EAF2FC", ec=BLUE)
-    box(ax, 0.74, 0.08, 0.22, 0.26, "id-level bootstrap,\nnoise proxy, standard\nmetrics, decision rule", fc=LIGHT)
-    arrow(ax, 0.92, 0.58, 0.32, 0.34)
-    arrow(ax, 0.405, 0.21, 0.465, 0.21); arrow(ax, 0.675, 0.21, 0.735, 0.21)
-    ax.text(0.5, 0.97, "Every experiment uses the same pipeline; the protocol fixes each choice before scores exist",
-            ha="center", fontsize=10, fontweight="bold")
-    save(fig, "fig_pipeline.png")
 
 
-def fig_detectors():
-    fig, axes = plt.subplots(1, 4, figsize=(12, 4.2))
-    specs = [("kNN memory bank", "single view",
-              ["target patch feature", "nearest of 10% stored\nnormal patches", "score = 1 - max cos"], None),
-             ("No-source predictor", "control",
-              ["position + camera\nembeddings only", "4-layer transformer\n(width 384)", "linear head -> 768-d"], None),
-             ("Unrestricted cross-view", "free output",
-              ["queries: position +\ncamera embeddings", "cross-attention to\nsource tokens", "linear head -> any\n768-d vector"], "source"),
-             ("Normal-prototype (proposed)", "restricted output",
-              ["queries: position +\ncamera embeddings", "cross-attention to\nsource tokens", "softmax weights over\n2,048 normal prototypes"], "source")]
-    for ax, (title, sub, rows, src) in zip(axes, specs):
-        ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-        ec = ORANGE if "proposed" in title else (BLUE if src else INK)
-        ax.text(0.5, 0.97, title, ha="center", fontsize=10, fontweight="bold")
-        ax.text(0.5, 0.90, sub, ha="center", fontsize=8.5, color=GREY)
-        for k, r in enumerate(rows):
-            y = 0.66 - k * 0.24
-            box(ax, 0.12, y, 0.76, 0.17, r, fc=LIGHT if k else "white", ec=ec, fs=8.5)
-            if k:
-                arrow(ax, 0.5, y + 0.24 - 0.065, 0.5, y + 0.172)
-        if src:
-            box(ax, 0.62, 0.03, 0.36, 0.1, "source view\nfeatures", fc="#FFF1EA", ec=ORANGE, fs=8)
-            arrow(ax, 0.80, 0.13, 0.80, 0.42, color=ORANGE)
-        ax.text(0.5, 0.0 if not src else -0.06, "patch score = 1 - cos(pred, real)" if "kNN" not in title else "",
-                ha="center", fontsize=8, color=GREY)
-    fig.tight_layout()
-    save(fig, "fig_detectors.png")
 
 
 def fig_prototype_toy():
@@ -245,65 +166,10 @@ def fig_prototype_toy():
     save(fig, "fig_prototype_toy.png")
 
 
-def fig_swap_design():
-    fig, ax = canvas(10.5, 4.2)
-    box(ax, 0.02, 0.62, 0.17, 0.22, "target view T\n(kept fixed)", fc="white", ec=INK, bold=True)
-    box(ax, 0.02, 0.18, 0.17, 0.2, "source S_clean\n(defect not visible)", fc="#EAF2FC", ec=BLUE)
-    box(ax, 0.22, 0.18, 0.17, 0.2, "source S_defective\n(defect visible)", fc="#FFF1EA", ec=ORANGE)
-    box(ax, 0.46, 0.45, 0.17, 0.25, "same trained\npredictor", fc=LIGHT)
-    arrow(ax, 0.19, 0.73, 0.455, 0.62); arrow(ax, 0.105, 0.38, 0.47, 0.5, color=BLUE); arrow(ax, 0.305, 0.38, 0.5, 0.46, color=ORANGE)
-    box(ax, 0.68, 0.62, 0.31, 0.16, "a(T | S_clean)  and\na(T | S_defective)", fc="white")
-    arrow(ax, 0.63, 0.6, 0.695, 0.68)
-    box(ax, 0.70, 0.30, 0.27, 0.22, "Δ = a(T | S_def) - a(T | S_clean)\nminus camera-pair mean on\nnormal sets (adjustment)", fc=LIGHT)
-    arrow(ax, 0.835, 0.62, 0.835, 0.525)
-    ax.text(0.835, 0.17, "defective T: Δ < 0 means suppression\nclean T: Δ > 0 means false alarm\n"
-            "compare |Δ| with the clean camera-swap noise proxy", ha="center", va="center", fontsize=9)
-    ax.text(0.5, 0.96, "Paired source-swap test: one target, two sources, one model", ha="center", fontsize=10.5, fontweight="bold")
-    save(fig, "fig_swap_design.png")
 
 
-def fig_jepa():
-    fig, ax = canvas(10.5, 4.0)
-    g = np.zeros((8, 8)); g[1:4, 4:7] = 2; g[5:7, 1:3] = 2
-    for i in range(8):
-        for j in range(8):
-            c = ORANGE if g[i, j] == 2 else LIGHT
-            ax.add_patch(Rectangle((0.03 + j * 0.028, 0.72 - i * 0.07), 0.026, 0.065, fc=c, ec="white"))
-    ax.text(0.14, 0.86, "image patches: context (grey)\nand hidden target blocks (orange)", ha="center", fontsize=8.5)
-    box(ax, 0.32, 0.55, 0.16, 0.2, "context encoder\n(student)", fc=LIGHT)
-    box(ax, 0.32, 0.12, 0.16, 0.2, "target encoder\n(EMA teacher)", fc="#EAF2FC", ec=BLUE)
-    box(ax, 0.55, 0.55, 0.16, 0.2, "predictor\n(+ target positions)", fc=LIGHT)
-    box(ax, 0.78, 0.33, 0.19, 0.24, "loss in FEATURE space:\npredicted vs teacher\nfeatures of hidden blocks", fc="#FFF1EA", ec=ORANGE)
-    arrow(ax, 0.26, 0.6, 0.315, 0.65); arrow(ax, 0.26, 0.4, 0.315, 0.22, color=BLUE)
-    arrow(ax, 0.485, 0.65, 0.545, 0.65); arrow(ax, 0.715, 0.62, 0.775, 0.52); arrow(ax, 0.485, 0.22, 0.775, 0.4, color=BLUE)
-    ax.text(0.40, 0.04, "teacher weights = moving average of the student (no gradient)", ha="center", fontsize=8.5, color=GREY)
-    ax.text(0.5, 0.97, "Joint-Embedding Predictive Architecture (JEPA): predict features of hidden parts, not pixels",
-            ha="center", fontsize=10.5, fontweight="bold")
-    save(fig, "fig_jepa.png")
 
 
-def fig_copy_path():
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
-    for ax, title, proto in [(axes[0], "L-unrestricted (B1): has a copy path", False),
-                             (axes[1], "L-prototype (B1): no copy path possible", True)]:
-        ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
-        ax.text(0.5, 0.96, title, ha="center", fontsize=10.5, fontweight="bold", color=BLUE if proto else ORANGE)
-        box(ax, 0.03, 0.62, 0.25, 0.18, "aligned source\ntoken src[p]", fc="#FFF1EA", ec=ORANGE)
-        box(ax, 0.38, 0.62, 0.26, 0.18, "query[p] = pos[p] +\ncam + W·src[p]", fc=LIGHT)
-        box(ax, 0.38, 0.32, 0.26, 0.18, "decoder\n(cross-attention)", fc=LIGHT)
-        arrow(ax, 0.28, 0.71, 0.375, 0.71); arrow(ax, 0.51, 0.62, 0.51, 0.505)
-        if proto:
-            box(ax, 0.70, 0.30, 0.28, 0.22, "softmax(head(h)/τ)\n· 2,048 normal\nprototypes", fc="#EAF2FC", ec=BLUE)
-            arrow(ax, 0.645, 0.41, 0.695, 0.41)
-            ax.text(0.5, 0.1, "the output is always a mix of normal features,\nso a defect cannot be copied through", ha="center", fontsize=9)
-        else:
-            box(ax, 0.70, 0.30, 0.28, 0.22, "pred[p] = U·src[p]\n+ head(h[p])\n(U starts as identity)", fc="#FFF1EA", ec=ORANGE)
-            arrow(ax, 0.645, 0.41, 0.695, 0.41)
-            arrow(ax, 0.155, 0.62, 0.78, 0.525, color=ORANGE, ls="--")
-            ax.text(0.5, 0.1, "dashed path: the source token, including a defect,\ncan be copied straight into the prediction",
-                    ha="center", fontsize=9)
-    fig.tight_layout()
-    save(fig, "fig_copy_path.png")
 
 
 def fig_p1_masking():
@@ -418,6 +284,35 @@ def fig_timeline():
     fig.tight_layout()
     save(fig, "fig_timeline.png")
     print(st.to_dict(), len(d))
+
+
+# ---------------------------------------------------------------- schematic diagrams (drawn by diagrams.py)
+def _cam(c, size=300):
+    return Image.open(CAMS / f"realiad_audiojack_0023_BX_{c}.png").convert("RGB").resize((size, size))
+
+
+def fig_patch_grid():
+    diagrams.patch_grid(OUT / "fig_patch_grid.png", _cam("C1", 448)); print("wrote fig_patch_grid.png")
+
+
+def fig_pipeline():
+    diagrams.pipeline(OUT / "fig_pipeline.png"); print("wrote fig_pipeline.png")
+
+
+def fig_detectors():
+    diagrams.detectors(OUT / "fig_detectors.png"); print("wrote fig_detectors.png")
+
+
+def fig_swap_design():
+    diagrams.swap_design(OUT / "fig_swap_design.png", {c: _cam(c) for c in ("C1", "C2", "C3")}); print("wrote fig_swap_design.png")
+
+
+def fig_jepa():
+    diagrams.jepa(OUT / "fig_jepa.png", _cam("C1", 448)); print("wrote fig_jepa.png")
+
+
+def fig_copy_path():
+    diagrams.copy_path(OUT / "fig_copy_path.png"); print("wrote fig_copy_path.png")
 
 
 if __name__ == "__main__":

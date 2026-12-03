@@ -128,7 +128,7 @@ def add_inline(p, text, refs_order, labels, size=12, italic_all=False):
         if key not in labels:
             raise KeyError(f"unknown reference {key}")
         word = {"fig": "Figure", "tab": "Table", "eq": "Equation"}[m.group(1)]
-        return f"{word} {labels[key]}" if m.group(1) != "eq" else f"({labels[key]})"
+        return f"{word} {labels[key]}"
     text = re.sub(r"\{(fig|tab|eq):([\w\-]+)\}", xref, text)
     if "—" in text or "–" in text.replace("1–", "").replace("0–", ""):
         pass
