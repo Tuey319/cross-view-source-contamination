@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "results\\20261115T223822Z_riad-summary_fdc319\\e1_by_dataset.csv": "0ecbdf8a257388a3e8f34946c6bc3469bea21166bb00e72d56c11d074fd11058",
+    "results\\20261117T101719Z_figures_b6b0f5\\fig6_b1_leak.csv": "6c7658d1933550bcc9e00024143dbf31b4cb32360d6a8c80cbacdf84da85dd6f"
+  },
+  "rows_real": 28,
+  "synthetic_labels": [
+    "19.1%",
+    "5.1%",
+    "1.06%"
+  ],
+  "changes": "Typography, palette, marker shapes and direct labelling only. Original CSV values, intervals, noise-band rule and axis ranges preserved."
+}

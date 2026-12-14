@@ -1,0 +1,31 @@
+﻿{
+  "date": "2026-11-20",
+  "status": "Uncommitted; awaiting explicit user approval of preview",
+  "design_id": "DAHbYTaUsQs",
+  "edit_url": "https://www.canva.com/d/9P9R95OZ7qnJujL",
+  "transaction_id": "7675782349698498355",
+  "source_design": "DAHbYNm6gBM",
+  "intermediate_copy": "DAHbYdw2hSU",
+  "dimensions": {
+    "width": 1587,
+    "height": 2245
+  },
+  "text_verification": {
+    "count": 35,
+    "missing": [],
+    "unexpected": []
+  },
+  "limitations": [
+    "Font family unsupported: apply Space Grotesk and Inter manually.",
+    "[Your name] retained verbatim."
+  ],
+  "assets": [
+    "MAHbYfkb01g",
+    "MAHbYV9LH0w",
+    "MAHbYZLdqL4",
+    "MAHbYccluPc",
+    "MAHbYQJVXb8",
+    "MAHbYS0UWPA",
+    "MAHbYeQzOyY"
+  ]
+}

@@ -1,0 +1,475 @@
+﻿{
+    "date":  "2026-11-20",
+    "design_id":  "DAHbYTaUsQs",
+    "transaction_id":  "6332583810236826448",
+    "status":  "Committed after explicit user approval; saved design read back and verified.",
+    "texts":  [
+                  {
+                      "key":  "title",
+                      "text":  "When the Helper Camera Is Broken",
+                      "x":  70,
+                      "y":  42,
+                      "w":  1447,
+                      "formatting":  {
+                                         "font_size":  80,
+                                         "color":  "#FFFFFF",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "subtitle",
+                      "text":  "Does a defective source view contaminate a cross-view anomaly score?",
+                      "x":  70,
+                      "y":  157,
+                      "w":  1320,
+                      "formatting":  {
+                                         "font_size":  34,
+                                         "color":  "#FFFFFF",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "byline",
+                      "text":  "[Your name]  ·  Honors Undergraduate Research Thesis (URD-401)  ·  CMKL University  ·  Advisor: Dr. Etienne",
+                      "x":  70,
+                      "y":  248,
+                      "w":  1447,
+                      "formatting":  {
+                                         "font_size":  20,
+                                         "color":  "#CDDCD5",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "problem",
+                      "text":  "01  The problem",
+                      "x":  70,
+                      "y":  328,
+                      "w":  360,
+                      "formatting":  {
+                                         "font_size":  36,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "problemBody",
+                      "text":  "Factories inspect each part with several cameras at once. Cross-view models use one camera (the source) to help judge another (the target).",
+                      "x":  450,
+                      "y":  325,
+                      "w":  1067,
+                      "formatting":  {
+                                         "font_size":  26,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "risk",
+                      "text":  "Risk: a defective source can hide a real defect (suppression) or flag a clean target (false alarm).",
+                      "x":  450,
+                      "y":  410,
+                      "w":  1067,
+                      "formatting":  {
+                                         "font_size":  26,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "camera0",
+                      "text":  "C1 · defect visible",
+                      "x":  70,
+                      "y":  758,
+                      "w":  260,
+                      "formatting":  {
+                                         "font_size":  22,
+                                         "color":  "#9B416F",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "camera1",
+                      "text":  "C2 · looks clean",
+                      "x":  366.75,
+                      "y":  758,
+                      "w":  260,
+                      "formatting":  {
+                                         "font_size":  22,
+                                         "color":  "#147D78",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "camera2",
+                      "text":  "C3 · defect visible",
+                      "x":  663.5,
+                      "y":  758,
+                      "w":  260,
+                      "formatting":  {
+                                         "font_size":  22,
+                                         "color":  "#9B416F",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "camera3",
+                      "text":  "C4 · looks clean",
+                      "x":  960.25,
+                      "y":  758,
+                      "w":  260,
+                      "formatting":  {
+                                         "font_size":  22,
+                                         "color":  "#147D78",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "camera4",
+                      "text":  "C5 · defect visible",
+                      "x":  1257,
+                      "y":  758,
+                      "w":  260,
+                      "formatting":  {
+                                         "font_size":  22,
+                                         "color":  "#9B416F",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "caption",
+                      "text":  "One part, five cameras, one moment. The defect is visible in C1, C3 and C5, not in C2 and C4.",
+                      "x":  70,
+                      "y":  808,
+                      "w":  1447,
+                      "formatting":  {
+                                         "font_size":  24,
+                                         "color":  "#536966",
+                                         "font_weight":  "normal",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "test",
+                      "text":  "02  The test",
+                      "x":  70,
+                      "y":  877,
+                      "w":  330,
+                      "formatting":  {
+                                         "font_size":  36,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "stepnumber0",
+                      "text":  "1",
+                      "x":  90,
+                      "y":  956,
+                      "w":  48,
+                      "formatting":  {
+                                         "font_size":  27,
+                                         "color":  "#FFFFFF",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "step0",
+                      "text":  "Keep the target fixed.",
+                      "x":  154,
+                      "y":  947,
+                      "w":  345,
+                      "formatting":  {
+                                         "font_size":  26,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "stepnumber1",
+                      "text":  "2",
+                      "x":  586,
+                      "y":  956,
+                      "w":  48,
+                      "formatting":  {
+                                         "font_size":  27,
+                                         "color":  "#FFFFFF",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "step1",
+                      "text":  "Swap only the source: clean vs defective.",
+                      "x":  650,
+                      "y":  947,
+                      "w":  345,
+                      "formatting":  {
+                                         "font_size":  26,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "stepnumber2",
+                      "text":  "3",
+                      "x":  1082,
+                      "y":  956,
+                      "w":  48,
+                      "formatting":  {
+                                         "font_size":  27,
+                                         "color":  "#FFFFFF",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "step2",
+                      "text":  "Measure the score change.",
+                      "x":  1146,
+                      "y":  947,
+                      "w":  345,
+                      "formatting":  {
+                                         "font_size":  26,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "note",
+                      "text":  "Every model must first pass a validity gate (it can see the target\u0027s own defect). Effects are compared with a clean camera-swap noise proxy.",
+                      "x":  70,
+                      "y":  1048,
+                      "w":  1447,
+                      "formatting":  {
+                                         "font_size":  24,
+                                         "color":  "#536966",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "results",
+                      "text":  "03  Key results",
+                      "x":  70,
+                      "y":  1138,
+                      "w":  1447,
+                      "formatting":  {
+                                         "font_size":  38,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Atitle",
+                      "text":  "Real defects · Real-IAD, 5 categories",
+                      "x":  100,
+                      "y":  1220,
+                      "w":  800,
+                      "formatting":  {
+                                         "font_size":  32,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Anum",
+                      "text":  "28 of 28",
+                      "x":  100,
+                      "y":  1287,
+                      "w":  330,
+                      "formatting":  {
+                                         "font_size":  84,
+                                         "color":  "#147D78",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Abody",
+                      "text":  "effects between -1.1% and +3.7% of the defect signal, all below noise. Intervals rule out suppression above 2.2% and false alarms above 1.9% (DINOv2).",
+                      "x":  100,
+                      "y":  1412,
+                      "w":  300,
+                      "formatting":  {
+                                         "font_size":  25,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Bpill",
+                      "text":  "SYNTHETIC",
+                      "x":  990,
+                      "y":  1220,
+                      "w":  165,
+                      "formatting":  {
+                                         "font_size":  21,
+                                         "color":  "#FFFFFF",
+                                         "font_weight":  "bold",
+                                         "text_align":  "center"
+                                     }
+                  },
+                  {
+                      "key":  "Btitle",
+                      "text":  "A predictor built to leak",
+                      "x":  990,
+                      "y":  1274,
+                      "w":  497,
+                      "formatting":  {
+                                         "font_size":  32,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Bbody",
+                      "text":  "With a built-in copy path the leak was 19.1%. The normal-prototype predictor leaked 1.06%. Without the copy path the leak was 5.1%, below the preset 10% threshold, so the defence was not shown to be needed.",
+                      "x":  990,
+                      "y":  1335,
+                      "w":  497,
+                      "formatting":  {
+                                         "font_size":  22,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Ctitle",
+                      "text":  "JEPA track",
+                      "x":  100,
+                      "y":  1862,
+                      "w":  360,
+                      "formatting":  {
+                                         "font_size":  32,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Cbody",
+                      "text":  "No variant beat frozen DINOv2 kNN under the registered rules.",
+                      "x":  100,
+                      "y":  1922,
+                      "w":  370,
+                      "formatting":  {
+                                         "font_size":  24,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Clabel1",
+                      "text":  "Adaptation erased defect contrast",
+                      "x":  530,
+                      "y":  1865,
+                      "w":  420,
+                      "formatting":  {
+                                         "font_size":  23,
+                                         "color":  "#536966",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Cnum1",
+                      "text":  "4.97 → 0.47",
+                      "x":  530,
+                      "y":  1920,
+                      "w":  420,
+                      "formatting":  {
+                                         "font_size":  60,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Cnum2",
+                      "text":  "+0.022 → -0.026",
+                      "x":  1030,
+                      "y":  1860,
+                      "w":  447,
+                      "formatting":  {
+                                         "font_size":  48,
+                                         "color":  "#163F3E",
+                                         "font_weight":  "bold",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "Clabel2",
+                      "text":  "One early +0.022 win did not replicate (-0.026 on new categories).",
+                      "x":  1030,
+                      "y":  1935,
+                      "w":  447,
+                      "formatting":  {
+                                         "font_size":  23,
+                                         "color":  "#536966",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "takeaway",
+                      "text":  "Contamination needs a model that copies aligned local detail. Frozen-feature predictors on real camera pairs do not, so the contribution is a measurement method, a data audit and honest negative results.",
+                      "x":  100,
+                      "y":  2080,
+                      "w":  1387,
+                      "formatting":  {
+                                         "font_size":  28,
+                                         "color":  "#FFFFFF",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  },
+                  {
+                      "key":  "footer",
+                      "text":  "416 runs logged (including failures)  ·  Rules registered before each test  ·  Real-IAD images CC BY-NC-SA 4.0 (Wang et al., CVPR 2024)",
+                      "x":  70,
+                      "y":  2204,
+                      "w":  1447,
+                      "formatting":  {
+                                         "font_size":  18,
+                                         "color":  "#536966",
+                                         "font_weight":  "normal",
+                                         "text_align":  "start"
+                                     }
+                  }
+              ],
+    "chart_assets":  [
+                         "MAHbbPNUtdw",
+                         "MAHbbO-Acho"
+                     ],
+    "verification":  {
+                         "text_count":  35,
+                         "mismatches":  [
+
+                                        ]
+                     },
+    "chart_script":  "docs/poster/poster_charts_teal_plum.py",
+    "font_note":  "Canva font family cannot be set; charts fell back to Segoe UI."
+}

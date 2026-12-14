@@ -6,3 +6,10 @@ __pycache__/
 runs/*/encoder.pt
 realiad_knn_only.ipynb
 runs/*/model.pt
+# LaTeX build output and local scratch for docs/report
+docs/report/*.aux
+docs/report/*.log
+docs/report/*.out
+docs/report/*.toc
+docs/report/build*.txt
+docs/report/Internship ReportTemplate*.docx
